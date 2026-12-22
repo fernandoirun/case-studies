@@ -2,18 +2,18 @@
 
 # A purchasing desk for a school department
 
-**Client:** the head of a department at a vocational school. Described here without identifying the person or the school.
-**Status:** in use.
+**Client:** the head of a department at a vocational school. Described here without identifying the person or the school.  
+**Status:** in use.  
 **Team:** built by Daniel Alarcón. Fernando Irún contributed early automation experiments.
 
 <p>
-  <img src="../assets/purchasing-desk/orders.png" width="540" alt="Every purchase with its seven steps, who asked for it and what comes next">
-  <img src="../assets/purchasing-desk/orders-mobile.png" width="155" alt="The same list on a phone">
+  <img src="../assets/purchasing-desk/orders.png" align="top" width="540" alt="Every purchase with its seven steps, who asked for it and what comes next">
+  <img src="../assets/purchasing-desk/orders-mobile.png" align="top" width="155" alt="The same list on a phone">
 </p>
 
 <p>
-  <img src="../assets/purchasing-desk/today.png" width="345" alt="The start page: today, this week and the drafts waiting">
-  <img src="../assets/purchasing-desk/inbox.png" width="345" alt="The inbox: what each email asks for and the draft prepared">
+  <img src="../assets/purchasing-desk/today.png" align="top" width="345" alt="The start page: today, this week and the drafts waiting">
+  <img src="../assets/purchasing-desk/inbox.png" align="top" width="345" alt="The inbox: what each email asks for and the draft prepared">
 </p>
 
 <sub>The app's real screens, run without its server and fed with invented teachers, suppliers and purchases. The names of the department and the user have been replaced too.</sub>

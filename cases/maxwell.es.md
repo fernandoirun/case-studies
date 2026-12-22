@@ -2,23 +2,23 @@
 
 # Maxwell: la oficina técnica de un instalador eléctrico
 
-**Cliente:** MAXWELL, S.L., una empresa familiar de instalaciones eléctricas de Madrid, en activo desde 1974. Primer cliente de Legium.
-**Estado:** en producción. La herramienta de esquemas funciona desde julio de 2026 y la aplicación web completa desde septiembre de 2026.
+**Cliente:** MAXWELL, S.L., una empresa familiar de instalaciones eléctricas de Madrid, en activo desde 1974. Primer cliente de Legium.  
+**Estado:** en producción. La herramienta de esquemas funciona desde julio de 2026 y la aplicación web completa desde septiembre de 2026.  
 **Equipo:** construida y dirigida por Daniel Alarcón. Fernando Irún en los presupuestos de mantenimiento, la documentación y la parte comercial.
 
 <p>
-  <img src="../assets/maxwell/sketch-to-plan.png" width="530" alt="A la derecha, un esquema unifilar dibujado a mano; a la izquierda, el plano limpio que hizo la aplicación">
-  <img src="../assets/maxwell/diagram-review-mobile.png" width="150" alt="Revisar un plano desde el móvil: darlo por bueno o pedir una corrección">
+  <img src="../assets/maxwell/sketch-to-plan.png" align="top" width="530" alt="A la derecha, un esquema unifilar dibujado a mano; a la izquierda, el plano limpio que hizo la aplicación">
+  <img src="../assets/maxwell/diagram-review-mobile.png" align="top" width="150" alt="Revisar un plano desde el móvil: darlo por bueno o pedir una corrección">
 </p>
 
 <p>
-  <img src="../assets/maxwell/official-form.png" width="345" alt="Una memoria técnica oficial rellenada por la aplicación, con la lista de lo que está hecho y lo que falta">
-  <img src="../assets/maxwell/building.png" width="345" alt="Un edificio con mantenimiento anual: fecha de la próxima revisión, viviendas, cuadros y precio">
+  <img src="../assets/maxwell/official-form.png" align="top" width="345" alt="Una memoria técnica oficial rellenada por la aplicación, con la lista de lo que está hecho y lo que falta">
+  <img src="../assets/maxwell/building.png" align="top" width="345" alt="Un edificio con mantenimiento anual: fecha de la próxima revisión, viviendas, cuadros y precio">
 </p>
 
 <p>
-  <img src="../assets/maxwell/quotes.png" width="345" alt="Presupuestos en curso, con su estado y la siguiente llamada pendiente">
-  <img src="../assets/maxwell/assistant.png" width="345" alt="El asistente abierto junto a la lista de obras">
+  <img src="../assets/maxwell/quotes.png" align="top" width="345" alt="Presupuestos en curso, con su estado y la siguiente llamada pendiente">
+  <img src="../assets/maxwell/assistant.png" align="top" width="345" alt="El asistente abierto junto a la lista de obras">
 </p>
 
 <sub>La aplicación de verdad en una copia local, con una empresa inventada («Instalaciones Ejemplo») y clientes, obras e importes inventados. El NIF del formulario está tapado.</sub>

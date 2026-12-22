@@ -2,18 +2,18 @@
 
 # Una mesa de compras para un departamento de instituto de FP
 
-**Cliente:** la jefatura de un departamento de un instituto de FP. Se describe aquí sin identificar a la persona ni al centro.
-**Estado:** en uso.
+**Cliente:** la jefatura de un departamento de un instituto de FP. Se describe aquí sin identificar a la persona ni al centro.  
+**Estado:** en uso.  
 **Equipo:** construido por Daniel Alarcón. Fernando Irún aportó los primeros experimentos de automatización.
 
 <p>
-  <img src="../assets/purchasing-desk/orders.png" width="540" alt="Cada compra con sus siete pasos, quién la pidió y lo siguiente que toca">
-  <img src="../assets/purchasing-desk/orders-mobile.png" width="155" alt="La misma lista en un móvil">
+  <img src="../assets/purchasing-desk/orders.png" align="top" width="540" alt="Cada compra con sus siete pasos, quién la pidió y lo siguiente que toca">
+  <img src="../assets/purchasing-desk/orders-mobile.png" align="top" width="155" alt="La misma lista en un móvil">
 </p>
 
 <p>
-  <img src="../assets/purchasing-desk/today.png" width="345" alt="La página de inicio: hoy, esta semana y los borradores que esperan">
-  <img src="../assets/purchasing-desk/inbox.png" width="345" alt="La bandeja: lo que pide cada correo y el borrador preparado">
+  <img src="../assets/purchasing-desk/today.png" align="top" width="345" alt="La página de inicio: hoy, esta semana y los borradores que esperan">
+  <img src="../assets/purchasing-desk/inbox.png" align="top" width="345" alt="La bandeja: lo que pide cada correo y el borrador preparado">
 </p>
 
 <sub>Las pantallas de verdad de la aplicación, sin su servidor y con profesorado, proveedores y compras inventados. También se han cambiado el nombre del departamento y el de la persona.</sub>

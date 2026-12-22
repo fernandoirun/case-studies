@@ -2,13 +2,13 @@
 
 # Nexo: el back office propio de Legium
 
-**Cliente:** nosotros mismos. Nexo es la aplicación interna sobre la que funciona Legium.
-**Estado:** en uso diario.
+**Cliente:** nosotros mismos. Nexo es la aplicación interna sobre la que funciona Legium.  
+**Estado:** en uso diario.  
 **Equipo:** diseñado y construido sobre todo por Daniel Alarcón. Fernando Irún construyó dos funciones, una de ellas aún sin unir a la versión principal, y después arreglos en el bloqueo de la aplicación y en las demos de voz.
 
 <p>
-  <img src="../assets/nexo/project.png" width="345" alt="El proyecto de un cliente y sus ocho fases">
-  <img src="../assets/nexo/site-check.png" width="345" alt="La lista de comprobaciones de una web antes de la revisión">
+  <img src="../assets/nexo/project.png" align="top" width="345" alt="El proyecto de un cliente y sus ocho fases">
+  <img src="../assets/nexo/site-check.png" align="top" width="345" alt="La lista de comprobaciones de una web antes de la revisión">
 </p>
 
 <sub>La aplicación de verdad en una copia local, con clientes y proyectos inventados.</sub>
@@ -31,7 +31,7 @@ Un estudio pequeño con varios clientes pierde cosas en los huecos: una decisió
 ### Resumen diario
 
 <p>
-  <img src="../assets/nexo/daily-summary.png" width="700" alt="El resumen del día: lo que se ha hecho hoy y lo que se propone para mañana, lo más urgente primero">
+  <img src="../assets/nexo/daily-summary.png" align="top" width="700" alt="El resumen del día: lo que se ha hecho hoy y lo que se propone para mañana, lo más urgente primero">
 </p>
 
 Una pantalla que responde a «¿cómo vamos?»: qué se ha hecho hoy en los distintos proyectos, qué está esperando a alguien y los siguientes pasos sugeridos para mañana, incluidos los seguimientos de clientes del CRM. Backend, página y pruebas. Nadie lo rellena: se construye con lo que la aplicación ya registra. Los días pasados guardan una foto de lo que había pendiente entonces. Una función posterior, la actividad del equipo en directo, reutiliza una parte.

@@ -15,14 +15,14 @@ Each case covers the problem, what we built, how it is put together, what I did 
 | [legium.studio](cases/legium-studio.md) | Public website | Live | Search and AI-assistant visibility, first version of the trade pages |
 
 <p>
-  <a href="cases/maxwell.md"><img src="assets/maxwell/sketch-to-plan.png" width="345" alt="Maxwell: a hand sketch turned into a clean electrical diagram"></a>
-  <a href="cases/purchasing-desk.md"><img src="assets/purchasing-desk/orders.png" width="295" alt="Purchasing desk: every purchase with its seven steps"></a>
+  <a href="cases/maxwell.md"><img src="assets/maxwell/sketch-to-plan.png" align="top" width="345" alt="Maxwell: a hand sketch turned into a clean electrical diagram"></a>
+  <a href="cases/purchasing-desk.md"><img src="assets/purchasing-desk/orders.png" align="top" width="295" alt="Purchasing desk: every purchase with its seven steps"></a>
 </p>
 
 <p>
-  <a href="cases/nexo.md"><img src="assets/nexo/daily-summary.png" width="310" alt="Nexo: the daily summary"></a>
-  <a href="cases/legium-studio.md"><img src="assets/legium-studio/home.png" width="295" alt="legium.studio: the home page"></a>
-  <a href="cases/angela-diaz-estetica.md"><img src="assets/angela-diaz-estetica/today-mobile.png" width="86" alt="Ángela Díaz Estética: the day on a phone"></a>
+  <a href="cases/nexo.md"><img src="assets/nexo/daily-summary.png" align="top" width="310" alt="Nexo: the daily summary"></a>
+  <a href="cases/legium-studio.md"><img src="assets/legium-studio/home.png" align="top" width="295" alt="legium.studio: the home page"></a>
+  <a href="cases/angela-diaz-estetica.md"><img src="assets/angela-diaz-estetica/today-mobile.png" align="top" width="86" alt="Ángela Díaz Estética: the day on a phone"></a>
 </p>
 
 ## What you will not find here

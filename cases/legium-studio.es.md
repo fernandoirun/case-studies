@@ -2,17 +2,17 @@
 
 # legium.studio: la web pública
 
-**Sitio:** [legium.studio](https://legium.studio)
-**Estado:** publicada.
+**Sitio:** [legium.studio](https://legium.studio)  
+**Estado:** publicada.  
 **Equipo:** diseñada y construida sobre todo por Daniel Alarcón. Fernando Irún trabajó en que la encuentren: la capa de buscadores y asistentes de IA, y la primera versión de las páginas de servicios, por oficio y por pregunta.
 
 <p>
-  <img src="../assets/legium-studio/home.png" width="520" alt="Portada: haz lo que solo tú sabes hacer, Legium hace lo demás">
-  <img src="../assets/legium-studio/home-mobile.png" width="150" alt="La portada en un móvil">
+  <img src="../assets/legium-studio/home.png" align="top" width="520" alt="Portada: haz lo que solo tú sabes hacer, Legium hace lo demás">
+  <img src="../assets/legium-studio/home-mobile.png" align="top" width="150" alt="La portada en un móvil">
 </p>
 
 <p>
-  <img src="../assets/legium-studio/how-we-work.png" width="520" alt="Cómo trabajamos, en cuatro pasos">
+  <img src="../assets/legium-studio/how-we-work.png" align="top" width="520" alt="Cómo trabajamos, en cuatro pasos">
 </p>
 
 <sub>La web pública tal como estaba el 22 de diciembre de 2026.</sub>
