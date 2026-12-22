@@ -4,7 +4,7 @@
 
 **Client:** MAXWELL, S.L., a family electrical installation company in Madrid, working since 1974. Legium's first client.
 **Status:** in production. The diagram tool has run since July 2026 and the full web app since September 2026.
-**Team:** built and led by Daniel Alarcón. Fernando Irún on product and the commercial side.
+**Team:** built and led by Daniel Alarcón. Fernando Irún on maintenance quoting, documentation and the commercial side.
 
 ## The problem
 
@@ -61,8 +61,9 @@ It is skilled work wrapped in hours of retyping.
 
 **Fernando Irún:**
 - Joined once the project was under way, first learning the client's process and the codebase.
-- Product input on the quoting workflow.
-- The commercial proposal to offer the yearly-maintenance module to other installers: plan, one-page offer and pricing tool.
+- Helped develop and document the quoting side for low-voltage maintenance contracts, including a prototype that works out the yearly price from the floors, electrical panels and homes in a building.
+- Followed the planned reform of Spain's low-voltage regulation (REBT). The draft would require maintenance contracts for more buildings; it is not in force yet.
+- The commercial proposal to offer the yearly-maintenance module to other installers: plan and one-page offer.
 
 ## Results
 

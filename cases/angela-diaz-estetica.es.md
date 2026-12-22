@@ -3,7 +3,7 @@
 # Ángela Díaz Estética: del papel a una aplicación
 
 **Cliente:** Ángela Díaz · Belleza y Medicina Estética, un centro de belleza y medicina estética cerca de Madrid.
-**Estado:** en piloto con el centro. La versión 1.0 se entregó el 24 de noviembre de 2026; la versión 1.7 es del 16 de diciembre de 2026.
+**Estado:** el centro ya la usa, y sigue en desarrollo. La versión 1.0 se entregó el 24 de noviembre de 2026; la versión 1.7 es del 16 de diciembre de 2026.
 **Equipo:** Fernando Irún y Daniel Alarcón (Legium).
 
 <p>

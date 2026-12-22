@@ -4,7 +4,7 @@
 
 **Cliente:** MAXWELL, S.L., una empresa familiar de instalaciones eléctricas de Madrid, en activo desde 1974. Primer cliente de Legium.
 **Estado:** en producción. La herramienta de esquemas funciona desde julio de 2026 y la aplicación web completa desde septiembre de 2026.
-**Equipo:** construido y dirigido por Daniel Alarcón. Fernando Irún en producto y en la parte comercial.
+**Equipo:** construida y dirigida por Daniel Alarcón. Fernando Irún en los presupuestos de mantenimiento, la documentación y la parte comercial.
 
 ## El problema
 
@@ -61,8 +61,9 @@ Es un trabajo cualificado envuelto en horas de reescribir.
 
 **Fernando Irún:**
 - Se incorporó con el proyecto ya en marcha, aprendiendo primero el proceso del cliente y el código.
-- Aportaciones de producto al flujo de presupuestos.
-- La propuesta comercial para ofrecer el módulo de mantenimiento anual a otros instaladores: plan, oferta de una página y herramienta de precios.
+- Ayudé a desarrollar y documentar la parte de presupuestos para los contratos de mantenimiento de baja tensión, con un prototipo que calcula el precio anual según las plantas, los cuadros eléctricos y las viviendas del edificio.
+- Seguí la reforma prevista del Reglamento Electrotécnico para Baja Tensión (REBT). El borrador exigiría contrato de mantenimiento a más edificios; todavía no está en vigor.
+- La propuesta comercial para ofrecer el módulo de mantenimiento anual a otros instaladores: plan y oferta de una página.
 
 ## Resultados
 

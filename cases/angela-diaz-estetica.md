@@ -3,7 +3,7 @@
 # Ángela Díaz Estética: from paper to an app
 
 **Client:** Ángela Díaz · Belleza y Medicina Estética, a beauty and aesthetic medicine centre near Madrid.
-**Status:** in pilot with the centre. Version 1.0 was delivered on 24 November 2026; version 1.7 is dated 16 December 2026.
+**Status:** in use at the centre, and still in development. Version 1.0 was delivered on 24 November 2026; version 1.7 is dated 16 December 2026.
 **Team:** Fernando Irún and Daniel Alarcón (Legium).
 
 <p>
