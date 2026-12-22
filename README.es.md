@@ -8,11 +8,11 @@ Cada caso cuenta el problema, lo que construimos, cómo está montado, qué hice
 
 | Caso | Sector | Estado | Mi papel |
 |---|---|---|---|
-| [Ángela Díaz Estética](cases/angela-diaz-estetica.es.md) | Clínica de belleza y medicina estética | En producción desde noviembre de 2026 | Codesarrollo: asistente, WhatsApp, voz, versiones |
+| [Ángela Díaz Estética](cases/angela-diaz-estetica.es.md) | Clínica de belleza y medicina estética | En piloto desde noviembre de 2026 | Codesarrollo: asistente, WhatsApp, respuestas habladas, versiones |
 | [Maxwell](cases/maxwell.es.md) | Instalador eléctrico, oficina técnica | En producción desde julio de 2026 | Producto y parte comercial |
 | [Mesa de compras de un departamento de instituto de FP](cases/purchasing-desk.es.md) | Instituto de FP | En uso | Proyecto de Legium; hice los primeros flujos de automatización |
-| [Nexo, el back office propio de Legium](cases/nexo.es.md) | Herramienta interna | En uso diario | Dos funciones: resumen diario y respuestas de correo preparadas |
-| [legium.studio](cases/legium-studio.es.md) | Web pública | Publicada | Visibilidad en buscadores y asistentes de IA, páginas por oficio |
+| [Nexo, el back office propio de Legium](cases/nexo.es.md) | Herramienta interna | En uso diario | Resumen diario, respuestas de correo preparadas (aún sin unir) y arreglos del bloqueo y de las demos de voz |
+| [legium.studio](cases/legium-studio.es.md) | Web pública | Publicada | Visibilidad en buscadores y asistentes de IA, primera versión de las páginas por oficio |
 
 ## Lo que no vas a encontrar aquí
 

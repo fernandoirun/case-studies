@@ -4,34 +4,41 @@
 
 **Cliente:** nosotros mismos. Nexo es la aplicación interna sobre la que funciona Legium.
 **Estado:** en uso diario.
-**Equipo:** diseñado y construido sobre todo por Daniel Alarcón. Fernando Irún construyó dos funciones.
+**Equipo:** diseñado y construido sobre todo por Daniel Alarcón. Fernando Irún construyó dos funciones, una de ellas aún sin unir a la versión principal, y después arreglos en el bloqueo de la aplicación y en las demos de voz.
 
 ## El problema
 
-Un estudio de dos personas con varios clientes pierde cosas en los huecos: una decisión tomada en una llamada, un correo de un cliente que necesita respuesta, lo que hizo cada uno ayer. Queríamos un único sitio que reuniera todos los proyectos de clientes y siguiera el mismo método cada vez.
+Un estudio pequeño con varios clientes pierde cosas en los huecos: una decisión tomada en una llamada, un correo de un cliente que necesita respuesta, lo que hizo cada uno ayer. Queríamos un único sitio que reuniera todos los proyectos de clientes y siguiera el mismo método cada vez.
 
 ## Qué hace
 
 - **Proyectos por cliente**, cada uno con etapas y comprobaciones, siguiendo el método de Legium.
 - **Captura desde el móvil**: una nota, una nota de voz, una foto o un documento va directo al proyecto correcto. La voz se transcribe en nuestro propio servidor.
 - **Decisiones, tareas e incidencias**, con cambios que necesitan la autorización de una persona.
-- **Un estándar de seguridad por proyecto**: una lista de comprobación con la que se puntúa cada despliegue para un cliente.
+- **Un estándar de seguridad**: un mínimo por escrito con el que se revisan los sistemas de clientes.
 - **Un asistente interno** que responde preguntas sobre un proyecto y cita de dónde sale cada respuesta.
 - **Clientes y bandeja de entrada** (un CRM pequeño).
 
-## Las dos funciones que construí
+## Lo que construí
 
 ### Resumen diario
 
-Una pantalla que responde a «¿cómo vamos?»: qué se ha hecho hoy en los distintos proyectos, qué está esperando a alguien y los siguientes pasos sugeridos para mañana, incluidos los seguimientos de clientes del CRM. Backend, página y pruebas.
+Una pantalla que responde a «¿cómo vamos?»: qué se ha hecho hoy en los distintos proyectos, qué está esperando a alguien y los siguientes pasos sugeridos para mañana, incluidos los seguimientos de clientes del CRM. Backend, página y pruebas. Nadie lo rellena: se construye con lo que la aplicación ya registra. Los días pasados guardan una foto de lo que había pendiente entonces. Una función posterior, la actividad del equipo en directo, reutiliza una parte.
 
 ### Respuestas de correo preparadas por el asistente
 
-Cuando llega un correo de un cliente, Nexo elige una de 23 plantillas de respuesta, la rellena con el contexto del proyecto y muestra el borrador. Una persona lo lee y pulsa «Sí, enviar». Si no, no sale nada.
+Nexo está pensado para mirar el buzón cada 15 minutos y leer solo los correos con una etiqueta concreta. Para cada uno, el asistente elige una de 23 plantillas de respuesta, la rellena con el contexto del proyecto y muestra el borrador. Una persona lo lee y pulsa «Sí, enviar». Si queda un hueco sin rellenar, el servidor no deja enviar.
 
-Esta función está terminada y probada en su propia rama, y está en revisión antes de unirse a la versión principal.
+Esta función está construida, con pruebas, en su propia rama. Todavía no está unida a la versión principal: esta ha avanzado y antes hay que poner la rama al día.
 
 La misma idea, reconstruida desde cero como demo pública que puedes ejecutar: [approval-inbox-agent](https://github.com/fernandoirun/approval-inbox-agent).
+
+### Arreglos en el bloqueo de la aplicación y en las demos de voz
+
+La entrada con huella o cara, el bloqueo y las demos de voz ya existían, y las demos las construyó Daniel. En diciembre de 2026 trabajé en dos problemas:
+
+- **El bloqueo cortaba el trabajo en marcha.** En las cuentas que activan el bloqueo, al volver tras una ausencia corta se pide otra vez la huella, la cara o un código, pero lo que ya estaba en marcha puede seguir un tiempo limitado. Los límites los aplica el servidor, no solo la pantalla.
+- **El agente de voz a veces se quedaba callado.** En 2 de 12 llamadas de prueba a uno de los papeles de una demo, el modelo terminó su turno sin hablar ni actuar. Ahora el servidor lo detecta y le pide que conteste, con un límite. En esa demo, si el agente dice «apuntado» sin guardar, el servidor guarda la respuesta. Los dos casos tienen pruebas.
 
 ## Cómo está montado
 
@@ -45,14 +52,14 @@ La misma idea, reconstruida desde cero como demo pública que puedes ejecutar: [
   └──► notificaciones
 ```
 
-- **Stack:** Python y FastAPI, SQLite, React con TypeScript, modelos Claude, Docker.
-- **Pruebas:** más de 1.500 pruebas automáticas de backend.
+- **Stack:** Python y FastAPI, SQLite, React con TypeScript, modelos Claude para el asistente, Gemini Live para las demos de voz en directo, Docker.
+- **Pruebas:** más de 1.700 funciones de prueba de backend en todo el proyecto (contadas en el código, diciembre de 2026).
 
 ## Quién hizo qué
 
 **Daniel Alarcón** es el autor principal: la arquitectura, el método, el asistente, el flujo de publicación y la mayoría de las funciones.
 
-**Fernando Irún:** el resumen diario y las respuestas de correo preparadas, además de su documentación. Por número de commits es una parte pequeña de un proyecto grande, y es la parte que se describe en detalle arriba.
+**Fernando Irún:** el resumen diario, las respuestas de correo preparadas (aún sin unir) y los arreglos del bloqueo y de la voz, con su documentación. 10 de los 1.121 commits de la versión principal llevan mi nombre. Es una parte pequeña de un proyecto grande, y es la que se describe en detalle arriba.
 
 ## Lo que aprendí
 

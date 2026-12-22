@@ -4,34 +4,41 @@
 
 **Client:** ourselves. Nexo is the internal app Legium runs on.
 **Status:** in daily use.
-**Team:** designed and built mainly by Daniel Alarcón. Fernando Irún built two features.
+**Team:** designed and built mainly by Daniel Alarcón. Fernando Irún built two features, one of them not merged yet, and later fixes to the app lock and the voice demos.
 
 ## The problem
 
-A two-person studio with several clients loses things in the gaps: a decision made on a call, a client email that needs an answer, what each of us did yesterday. We wanted one place that holds every client project and follows the same method each time.
+A small studio with several clients loses things in the gaps: a decision made on a call, a client email that needs an answer, what each of us did yesterday. We wanted one place that holds every client project and follows the same method each time.
 
 ## What it does
 
 - **Projects per client**, each with stages and checks, following Legium's method.
 - **Capture from the phone**: a note, a voice memo, a photo or a document goes straight into the right project. Voice is transcribed on our own server.
 - **Decisions, tasks and incidents**, with changes that need a person's authorisation.
-- **A security standard per project**: a checklist every client deployment is scored against.
+- **A security standard**: a written minimum that client systems are reviewed against.
 - **An internal assistant** that answers questions about a project and cites where each answer comes from.
 - **Clients and inbox** (a small CRM).
 
-## The two features I built
+## What I built
 
 ### Daily summary
 
-One screen that answers "where are we?": what was done today across projects, what is waiting on someone, and suggested next steps for tomorrow, including client follow-ups from the CRM. Backend, page and tests.
+One screen that answers "where are we?": what was done today across projects, what is waiting on someone, and suggested next steps for tomorrow, including client follow-ups from the CRM. Backend, page and tests. Nobody fills it in: it is built from what the app already records. Past days keep a snapshot of what was pending then. A later feature, the live team activity feed, reuses part of it.
 
 ### Email replies prepared by the assistant
 
-When a client email arrives, Nexo picks one of 23 reply templates, fills it in from the project's context, and shows the draft. A person reads it and presses "Yes, send". Nothing goes out otherwise.
+Nexo is designed to check the mailbox every 15 minutes and read only the emails under one label. For each one the assistant picks one of 23 reply templates, fills it in from the project's context and shows the draft. A person reads it and presses "Yes, send". If a placeholder is still empty, the server refuses to send.
 
-This feature is finished and tested on its own branch, and is in review before it joins the main version.
+This feature is built, with tests, on its own branch. It is not merged yet: the main version has moved on and the branch needs updating first.
 
 The same idea, rebuilt from scratch as a public demo you can run: [approval-inbox-agent](https://github.com/fernandoirun/approval-inbox-agent).
+
+### Fixes to the app lock and the voice demos
+
+The fingerprint and face sign-in, the app lock and the voice demos already existed, and Daniel built the demos. In December 2026 I worked on two problems:
+
+- **The lock interrupted running work.** For accounts that turn the lock on, coming back after a short absence asks for fingerprint, face or a code again, but work already running can continue for a limited time. The server enforces the limits, not only the screen.
+- **The voice agent sometimes went quiet.** In 2 of 12 test calls to one role in a demo, the model ended its turn without speaking or acting. The server now detects that and prompts it to answer, with a limit. In that demo, if the agent says "noted" without saving, the server saves the answer itself. Both cases have tests.
 
 ## How it is put together
 
@@ -45,14 +52,14 @@ The same idea, rebuilt from scratch as a public demo you can run: [approval-inbo
   └──► notifications
 ```
 
-- **Stack:** Python and FastAPI, SQLite, React with TypeScript, Claude models, Docker.
-- **Tests:** more than 1,500 automated backend tests.
+- **Stack:** Python and FastAPI, SQLite, React with TypeScript, Claude models for the assistant, Gemini Live for the live voice demos, Docker.
+- **Tests:** more than 1,700 backend test functions across the whole project (counted in the code, December 2026).
 
 ## Who did what
 
 **Daniel Alarcón** is the main author: the architecture, the method, the assistant, the publishing pipeline and most of the features.
 
-**Fernando Irún:** the daily summary and the prepared email replies, plus their documentation. By commit count that is a small part of a large project, and it is the part described in detail above.
+**Fernando Irún:** the daily summary, the prepared email replies (not merged yet) and the lock and voice fixes, with their documentation. 10 of the 1,121 commits in the main version carry my name. It is a small part of a large project, and it is the part described in detail above.
 
 ## What I learned
 

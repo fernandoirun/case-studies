@@ -26,7 +26,7 @@ Es un trabajo cualificado envuelto en horas de reescribir.
 - **Mantenimiento anual** de instalaciones de baja tensión, con su propio calendario.
 - **Roles**: Dirección, Oficina y Obra ven cada uno lo que necesita.
 - **Un asistente** que hace tareas de oficina con un botón y corrige esquemas.
-- **Del boceto al esquema.** La foto de un esquema unifilar dibujado a mano vuelve como un dibujo limpio (PDF y DXF) en el formato propio de la empresa, aprendido de unos 530 dibujos oficiales suyos. Tarda alrededor de tres minutos, y una persona lo aprueba antes de que llegue al cliente.
+- **Del boceto al esquema.** La foto de un esquema unifilar dibujado a mano vuelve como un dibujo limpio (PDF y DXF). Sigue el formato de los cerca de 530 planos oficiales de la empresa y reutiliza geometría exacta sacada de los ficheros CAD originales. Generar uno tardaba unos tres minutos cuando lo medimos, con un modelo anterior. Una persona lo aprueba antes de enviarlo, y sigue siendo un borrador hasta que la oficina del cliente lo acepta.
 
 ## Cómo está montado
 
@@ -36,19 +36,24 @@ Es un trabajo cualificado envuelto en horas de reescribir.
         ▼
  ┌──────────────────────┐      ┌────────────────────────┐
  │ web                  │◄────►│ worker                 │
- │ obras · presupuestos │      │ ejecuta las tareas del │
- │ trámites · roles     │      │ asistente y el motor   │
- └──────────────────────┘      │ de diagramas           │
-                               └───────────┬────────────┘
-                                           │ red cerrada
-                                           ▼
-                               proxy con lista de destinos ──► modelo de lenguaje
+ │ obras · presupuestos │      │ ejecuta las tareas     │
+ │ trámites · roles     │      │ del asistente          │
+ └──────────▲───────────┘      └───────────┬────────────┘
+            │                              │ red cerrada
+            │ registro de esquemas         ▼
+            │                  proxy de acceso ──► modelo de lenguaje
+ ┌──────────┴───────────┐
+ │ bot de esquemas      │
+ │ servicio aparte en   │──► PDF + DXF ──► lo revisa una persona
+ │ el mismo servidor    │
+ └──────────────────────┘
 ```
 
 - **Stack:** Python, un motor de diagramas construido sobre PyMuPDF, Docker Compose en un único servidor, Claude como modelo principal con un segundo motor que se puede elegir desde la pantalla de administración.
-- **El asistente funciona en una red cerrada.** Solo puede llegar a internet a través de un proxy con una lista fija de destinos, y las búsquedas web pasan por un filtro de datos personales.
+- **El asistente de la aplicación web funciona en una red cerrada.** Solo sale a internet por un proxy que decide el acceso sitio a sitio, las búsquedas web pasan por un filtro de datos personales y el modelo arranca con una lista limitada de herramientas.
 - **Pruebas:** 3.056 pruebas automáticas a noviembre de 2026, más un conjunto de regresión de 25 casos para el motor de diagramas.
-- **Una auditoría de seguridad y usabilidad** en septiembre de 2026 dio 40 hallazgos, todos corregidos.
+- **Una auditoría interna** en septiembre de 2026 revisó seguridad, funcionamiento, aspecto y facilidad de uso. Sus 40 hallazgos se corrigieron, y el trabajo de seguridad continúa.
+- **El bot de esquemas se recupera solo.** Si un trabajo falla por la infraestructura, espera en una cola, y una petición pequeña y barata comprueba que el servicio ha vuelto antes de lanzar una cara.
 
 ## Quién hizo qué
 
@@ -63,14 +68,14 @@ Es un trabajo cualificado envuelto en horas de reescribir.
 
 Lo que podemos afirmar hoy:
 
-- La oficina trabaja con la aplicación todos los días, y sustituyó al programa de escritorio anterior en septiembre de 2026.
-- Un boceto a mano se convierte en un esquema limpio en unos tres minutos de máquina, revisado por una persona.
-- En móvil, las páginas cargan un 24 % más rápido tras la optimización de noviembre de 2026 (medido antes y después sobre las mismas páginas).
+- La oficina usa la aplicación, y recibe mejoras casi todas las semanas. Tomó el relevo de nuestra propia versión anterior para Windows, congelada en septiembre de 2026.
+- Un boceto a mano se convierte en un esquema limpio en minutos (unos tres cuando lo medimos, con un modelo anterior), revisado por una persona.
+- En móvil, las páginas cargaban cerca de un 24 % más rápido tras la optimización de noviembre de 2026, según nuestra propia medición.
 
 Lo que todavía no podemos afirmar: el total de horas ahorradas por semana. No lo hemos medido, así que no damos ninguna cifra.
 
 ## Lo que aprendí
 
-- **El primer cliente enseña el método.** Cómo entrevistamos, cómo mapeamos la semana y cómo entregamos en versiones pequeñas viene de este proyecto.
+- **El primer cliente enseña el método.** Este proyecto dio forma a cómo entrevistamos, cómo mapeamos la semana y cómo entregamos en versiones pequeñas.
 - **El formato del sector importa más que la calidad del modelo.** Los esquemas se aceptaron porque se parecen exactamente a los dibujos de la propia empresa.
 - **Ser la segunda persona en un proyecto es una habilidad.** Leer el código y al cliente antes de proponer cambios nos evitó arreglar lo que no estaba roto.

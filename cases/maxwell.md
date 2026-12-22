@@ -26,7 +26,7 @@ It is skilled work wrapped in hours of retyping.
 - **Yearly maintenance** for low-voltage installations, with its own calendar.
 - **Roles**: Management, Office and Site each see what they need.
 - **An assistant** that does office tasks at the press of a button and corrects diagrams.
-- **Sketch to diagram.** A photo of a hand-drawn single-line diagram comes back as a clean drawing (PDF and DXF) in the company's own format, learned from about 530 of its official drawings. It takes around three minutes, and a person approves it before it goes to the client.
+- **Sketch to diagram.** A photo of a hand-drawn single-line diagram comes back as a clean drawing (PDF and DXF). It follows the format of the company's roughly 530 official drawings and reuses exact geometry taken from the original CAD files. Generating one took about three minutes when we measured it, with an earlier model. A person approves it before it is sent, and it stays a draft until the client's office accepts it.
 
 ## How it is put together
 
@@ -37,18 +37,23 @@ It is skilled work wrapped in hours of retyping.
  ┌──────────────────────┐      ┌────────────────────────┐
  │ web                  │◄────►│ worker                 │
  │ jobs · quotes ·      │      │ runs the assistant's   │
- │ paperwork · roles    │      │ tasks and the diagram  │
- └──────────────────────┘      │ engine                 │
-                               └───────────┬────────────┘
-                                           │ closed network
-                                           ▼
-                               allow-list proxy ──► language model
+ │ paperwork · roles    │      │ tasks                  │
+ └──────────▲───────────┘      └───────────┬────────────┘
+            │                              │ closed network
+            │ diagram records              ▼
+            │                  access proxy ──► language model
+ ┌──────────┴───────────┐
+ │ diagram bot          │
+ │ separate service on  │──► PDF + DXF ──► a person reviews it
+ │ the same server      │
+ └──────────────────────┘
 ```
 
 - **Stack:** Python, a diagram engine built on PyMuPDF, Docker Compose on a single server, Claude as the main model with a second engine that can be selected from the admin screen.
-- **The assistant runs in a closed network.** It can only reach the internet through a proxy with a fixed list of destinations, and web searches pass through a filter for personal data.
+- **The web app's assistant runs in a closed network.** It reaches the internet only through a proxy that decides access site by site, web searches pass through a filter for personal data, and the model starts with a restricted list of tools.
 - **Tests:** 3,056 automated tests as of November 2026, plus a 25-case regression set for the diagram engine.
-- **A security and usability audit** in September 2026 produced 40 findings, all fixed.
+- **An internal audit** in September 2026 covered security, function, look and ease of use. Its 40 findings were fixed, and security work continues.
+- **The diagram bot recovers on its own.** If a job fails because of infrastructure, it waits in a queue, and a small, cheap request checks that the service is back before an expensive one is made.
 
 ## Who did what
 
@@ -63,14 +68,14 @@ It is skilled work wrapped in hours of retyping.
 
 What we can state today:
 
-- The office works on the app every day, and it replaced the previous desktop program in September 2026.
-- A hand sketch becomes a clean diagram in about three minutes of machine time, reviewed by a person.
-- On mobile, pages load about 24% faster after the November 2026 optimisation (measured before and after on the same pages).
+- The office uses the app, and it gets improvements most weeks. It took over from our own earlier Windows version, frozen in September 2026.
+- A hand sketch becomes a clean diagram in minutes (about three when measured, with an earlier model), reviewed by a person.
+- On mobile, pages loaded about 24% faster after the November 2026 optimisation, by our own measurement.
 
 What we cannot state yet: total hours saved per week. We have not measured it, so we do not quote a figure.
 
 ## What I learned
 
-- **The first client teaches the method.** How we interview, map the week and ship in small versions all comes from this project.
+- **The first client teaches the method.** How we interview, map the week and ship in small versions was shaped by this project.
 - **Domain format matters more than model quality.** The diagrams were accepted because they look exactly like the company's own drawings.
 - **Being the second person on a project is a skill.** Reading the code and the client before proposing changes saved us from fixing what was not broken.

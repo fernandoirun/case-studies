@@ -8,11 +8,11 @@ Each case covers the problem, what we built, how it is put together, what I did 
 
 | Case | Sector | Status | My role |
 |---|---|---|---|
-| [Ángela Díaz Estética](cases/angela-diaz-estetica.md) | Beauty and aesthetic medicine clinic | In production since November 2026 | Co-developer: assistant, WhatsApp, voice, releases |
+| [Ángela Díaz Estética](cases/angela-diaz-estetica.md) | Beauty and aesthetic medicine clinic | Pilot since November 2026 | Co-developer: assistant, WhatsApp, voice replies, releases |
 | [Maxwell](cases/maxwell.md) | Electrical installer, technical office | In production since July 2026 | Product input and commercial side |
 | [Purchasing desk for a school department](cases/purchasing-desk.md) | Vocational school | In use | Legium project; I built early automation flows |
-| [Nexo, Legium's own back office](cases/nexo.md) | Internal tool | In daily use | Two features: daily summary, prepared email replies |
-| [legium.studio](cases/legium-studio.md) | Public website | Live | Search and AI-assistant visibility, trade pages |
+| [Nexo, Legium's own back office](cases/nexo.md) | Internal tool | In daily use | Daily summary, prepared email replies (not merged yet), fixes to the app lock and voice demos |
+| [legium.studio](cases/legium-studio.md) | Public website | Live | Search and AI-assistant visibility, first version of the trade pages |
 
 ## What you will not find here
 

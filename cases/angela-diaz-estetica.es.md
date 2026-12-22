@@ -1,9 +1,9 @@
 **[Read in English](angela-diaz-estetica.md)** · [Todos los casos](../README.es.md)
 
-# Ángela Díaz Estética: un centro que funcionaba en papel
+# Ángela Díaz Estética: del papel a una aplicación
 
 **Cliente:** Ángela Díaz · Belleza y Medicina Estética, un centro de belleza y medicina estética cerca de Madrid.
-**Estado:** en producción desde el 24 de noviembre de 2026. La versión 1.7 salió el 16 de diciembre de 2026.
+**Estado:** en piloto con el centro. La versión 1.0 se entregó el 24 de noviembre de 2026; la versión 1.7 es del 16 de diciembre de 2026.
 **Equipo:** Fernando Irún y Daniel Alarcón (Legium).
 
 <p>
@@ -22,7 +22,7 @@
 
 ## El problema
 
-El centro funcionaba en papel: la agenda, las fichas de clientes y todo lo que había entre medias.
+Cuando empezamos, el centro funcionaba en papel: la agenda, las fichas de clientes y todo lo que había entre medias.
 
 - Encontrar un hueco libre o el historial de una clienta o un cliente obligaba a buscar a mano.
 - Quienes decían «ya te llamo» para reservar su siguiente sesión, en su mayoría no llamaban, y nadie tenía tiempo de ir detrás.
@@ -31,26 +31,26 @@ El centro funcionaba en papel: la agenda, las fichas de clientes y todo lo que h
 
 ## Lo que construimos
 
-Una aplicación web instalable que el equipo usa desde el móvil, con un asistente llamado Angi.
+Una aplicación web instalable, pensada para el móvil del equipo, con un asistente llamado Angi.
 
 - **Agenda** por persona y por cabina, con bloqueos, días cerrados, lista de espera y avisos de solapamiento.
 - **Fichas de clientes** con etiquetas e historial de tratamientos. Las notas de salud están cifradas.
-- **Caja**, bonos, tarjetas regalo, deudas y gastos.
+- **Caja**, bonos de sesiones, vales, tarjetas regalo, deudas y gastos. La caja, la lista de deudas y la lista de espera están construidas, pero apagadas en la configuración de producción, para empezar con menos pantallas.
 - **«Los números»**: ingresos y clientes por periodo, cuánto se llena la agenda, clientes que han vuelto e informe en PDF.
 - **Seguimiento**: dos listas, «Les toca volver» y «Ya te llamo». Cada entrada trae un mensaje de WhatsApp ya escrito. La aplicación no prepara dos recordatorios de «volver» para la misma persona en siete días.
-- **Angi, el asistente.** Se le puede escribir, hablar o enviar una foto. «Pasa a Marta al jueves a las cinco», o la foto de una ficha escrita a mano, se convierte en una acción preparada.
+- **Angi, el asistente.** Se le puede escribir, hablar o enviar una foto. «Pasa a Marta al jueves a las cinco», o la foto de una ficha de papel, se convierte en una acción preparada.
 
 ### WhatsApp, de dos maneras
 
 El centro ya vivía en WhatsApp Business, así que la aplicación trabaja con él y no a su alrededor.
 
-1. **Un toque, enviado por una persona (en uso).** La aplicación redacta el mensaje a partir de plantillas que el centro puede editar y abre WhatsApp con él listo. La dueña lo lee y pulsa enviar. Los envíos masivos salen por tandas.
-2. **La API oficial de WhatsApp Business (construida, a la espera de activación).** Las plantillas y los webhooks mediante la Cloud API de Meta están implementados y apagados hasta que aprueben la cuenta de empresa del centro.
+1. **Un toque, enviado por una persona (ya en la aplicación).** La aplicación redacta el mensaje a partir de plantillas que el centro puede editar y abre WhatsApp con él listo. La dueña lo lee y pulsa enviar. Los envíos masivos salen por tandas.
+2. **La API oficial de WhatsApp Business (construida, apagada).** Las plantillas y los webhooks mediante la Cloud API de Meta están implementados. De momento solo se han probado contra una simulación del servicio de Meta, no contra el real.
 
 ### Voz y fotos
 
 - La voz se transcribe en el propio servidor de la aplicación, no en un servicio externo, y el audio se borra después.
-- Angi puede contestar en voz alta. Nada relacionado con la salud se lee nunca en voz alta.
+- Angi puede contestar en voz alta. En producción está pensado para usar un servicio de voz en la nube en una región de la UE. Los mensajes marcados o detectados como de salud se sustituyen por una frase fija antes de llegar a él. El texto del asistente lo procesa un modelo de IA externo.
 - A las fotos se les quitan los metadatos de ubicación y de dispositivo antes de guardarlas.
 
 ## Cómo está montado
@@ -76,23 +76,26 @@ El centro ya vivía en WhatsApp Business, así que la aplicación trabaja con é
 ```
 
 - **Stack:** Python y FastAPI, SQLite, React con TypeScript como aplicación instalable, modelos Claude (uno más grande para la conversación y uno pequeño para mensajes cortos), empaquetado con Docker.
-- **El asistente nunca toca la base de datos.** Solo puede proponer acciones de una lista fija. Cada una se valida, se muestra a la persona, se confirma con un toque y se puede deshacer.
-- **Un escudo contra la manipulación.** El texto que aparece dentro de una foto o de un mensaje de un cliente se trata como datos. Una batería de ataques de prueba se ejecuta como parte de la suite de pruebas.
+- **El asistente nunca escribe directamente en la base de datos.** Solo puede proponer acciones de una lista cerrada de 66 tipos. El servidor valida cada una con los permisos de quien habla. Por defecto, cada una se confirma con un toque. Nueve tipos pequeños, como crear una cita o una etiqueta, pueden hacerse sin preguntar si la persona lo activa. Mover o anular citas, cambiar los datos de una clienta, la salud y el dinero siempre preguntan antes. Lo aplicado se puede deshacer durante un tiempo limitado, salvo un aviso a soporte.
+- **Un escudo contra la manipulación.** El texto que aparece dentro de una foto o de un mensaje de un cliente se trata como datos. Las pruebas automáticas cubren la parte del escudo que vive en el servidor. Aparte, una batería de 33 ataques se lanza a mano contra el modelo real; los 33 se superaron en preproducción el 9 de diciembre de 2026. Lo tratamos como una prueba rápida, no como una garantía.
 - **Dos entornos.** Una copia de preproducción con datos inventados, donde se prueba cada cambio antes de que lo vea el centro.
 - **Pruebas:** unas 950 pruebas automáticas, que cubren permisos, dinero que no debe contarse dos veces y ataques al asistente.
 
 ## Quién hizo qué
 
-**Fernando Irún** (304 de los 540 commits del historial de la aplicación):
-- Las 17 habilidades de Angi, el nuevo prompt y el escudo contra la manipulación.
+**Fernando Irún** (308 de los 540 commits de todas las ramas; 152 de 291 en la rama de producción, contando fusiones):
+- El nuevo prompt de Angi, su sistema de habilidades y el escudo contra la manipulación. La versión de producción tiene 13 habilidades; otras 17 se añadieron en preproducción el 9 de diciembre.
 - Que Angi sepa en qué pantalla estás, y la navegación tipo «llévame a…».
 - Los envíos masivos y el canal de WhatsApp, con tutoriales dentro de la aplicación.
-- Tarjetas regalo, bonos, la caja y el catálogo de productos.
-- La salida de voz y la exportación a Excel. El modo manos libres y rellenar una ficha a partir de una foto están en pruebas.
-- Los números de versión y las «Novedades» dentro de la aplicación en las versiones de la 1.1 a la 1.7.
+- Los vales de cumpleaños y de tarjeta de sellos, las deudas, los gastos, la lista de espera y el catálogo de servicios. También amplié la caja y las tarjetas regalo, que empezó Daniel.
+- Las respuestas habladas de Angi, el modo manos libres y la exportación a Excel. Rellenar una ficha de tratamiento a partir de una foto está en preproducción.
+- Un registro de actividad que delata cualquier cambio: cada línea va firmada y encadenada a la anterior, y la cadena se comprueba cada noche.
+- La regla de que la cuenta de administración de Legium no puede ver datos de salud, con una prueba que lo comprueba.
+- Los números de versión y las «Novedades» dentro de la aplicación en las versiones de la 1.1 a la 1.7. Las versiones llevan trabajo de los dos.
 
 **Daniel Alarcón:**
-- La primera versión y el diseño general.
+- La primera versión, con el primer asistente, y el diseño general.
+- La primera versión de la caja, las tarjetas regalo y los bonos de sesiones, y el motor que pasa la voz a texto.
 - La arquitectura de seguridad y la protección de datos (notas de salud y chat cifrados).
 - El despliegue, el entorno de preproducción, la monitorización y las alertas.
 - El diseño visual, la integración con Instagram y el panel de mejoras.
@@ -101,13 +104,13 @@ El centro ya vivía en WhatsApp Business, así que la aplicación trabaja con é
 
 Lo que podemos afirmar hoy:
 
-- El centro trabaja con la aplicación desde el 24 de noviembre de 2026, y en tres semanas salieron siete versiones a partir de lo que pidió el equipo.
-- En una comparación a ciegas con un mismo conjunto de peticiones del día a día, el asistente actual sacó 51 puntos sobre 54 frente a los 44 sobre 54 del anterior. Es una evaluación interna nuestra, no una referencia externa.
+- La versión 1.0 se entregó al centro el 24 de noviembre de 2026. Después salieron siete versiones más, con fecha del 1 al 16 de diciembre, algunas a partir de peticiones de la propia dueña.
+- En preproducción comparamos el asistente con y sin las habilidades nuevas en 17 peticiones del día a día, una pasada cada una, puntuadas a ciegas por otro modelo de IA: 51 sobre 54 con ellas y 44 sobre 54 sin ellas. Nueve peticiones sacaron la nota máxima de las dos formas. Es una evaluación interna pequeña, no una referencia externa.
 
-Lo que todavía no podemos afirmar: horas ahorradas ni clientes recuperados. La aplicación registra los clientes que vuelven y estima el tiempo ahorrado, y publicaremos esas cifras cuando haya un trimestre completo de uso real detrás.
+Lo que todavía no podemos afirmar: horas ahorradas, clientes recuperados ni cuánto lo usa el equipo. Publicaremos cifras cuando haya un trimestre completo de uso real detrás.
 
 ## Lo que aprendí
 
-- **Un asistente se gana la confianza si se puede deshacer.** El equipo empezó a dictarle a Angi cuando vio que cualquier acción se podía revertir.
-- **Ve a donde la gente ya está.** Abrir WhatsApp con el mensaje escrito funcionó mejor que cualquier integración «más lista» desde el primer día.
+- **Lo que hace un asistente se tiene que poder deshacer.** Confirmar antes y deshacer después es lo que hace razonable dejar que un modelo prepare cambios en una agenda.
+- **Ve a donde la gente ya está.** Abrir WhatsApp con el mensaje ya escrito no pide aprender nada nuevo ni esperar la aprobación de Meta.
 - **Los datos de salud cambian cada decisión.** Qué se registra, qué se lee en voz alta y qué puede ver el modelo fueron preguntas de diseño antes de ser código.

@@ -25,7 +25,7 @@ Dozens of these run in parallel through one inbox. The usual failure is simple: 
 A mail desk with an assistant.
 
 - **The inbox, sorted.** Each email is classified by which purchase and which step it belongs to.
-- **Drafts, never sends.** The assistant prepares the reply or the quote request and leaves it as a draft. The department head reads it and sends it.
+- **Drafts first, sent by a person.** The assistant prepares the reply or the quote request as a real draft in the mailbox. It goes out only when the department head presses Send, and the app first checks that it is exactly the draft they read.
 - **Order sheets filled in** from the request and the chosen offer.
 - **One spreadsheet per school year** where every item carries a code (request and line), so each box can be traced back to the teacher who asked.
 - **Dictation** for notes and replies.
@@ -43,14 +43,16 @@ A mail desk with an assistant.
 ```
 
 - **Stack:** Python with its own small web server, Claude as the model, Whisper for dictation, nightly backups.
-- **History:** it started as a chain of n8n flows with a chat bot, and moved to a single web app once the process was clear.
-- **Guardrail:** the assistant has no permission to send mail or place orders. It writes drafts and fills in documents.
+- **History:** it started as a chain of n8n flows with a chat bot, and its core moved to a Python web app once the process was clear.
+- **Guardrail:** the assistant writes drafts and fills in documents. Sending is always a button pressed by a person.
+- **Checked against planted instructions.** In October 2026 one prompt-injection test was run on the real mail triage, and it did not follow the planted instructions. One test is not proof of immunity.
+- **The user can ask for changes to the app.** The assistant works on a separate copy and the change waits for approval. Protected parts, such as sending mail, need Daniel.
 
 ## Who did what
 
 **Daniel Alarcón** designed and built it.
 
-**Fernando Irún** built some of the early n8n flows while we were working out how to automate the process. None of that code is in the current version, which is why this case is here as Legium's work rather than mine.
+**Fernando Irún** built some of the early n8n flows while we were working out how to automate the process. The application is Daniel's, which is why this case is here as Legium's work rather than mine.
 
 ## Results
 

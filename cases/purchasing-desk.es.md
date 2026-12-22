@@ -25,7 +25,7 @@ Decenas de estas cadenas avanzan en paralelo por una sola bandeja de entrada. El
 Una mesa de correo con un asistente.
 
 - **La bandeja de entrada, ordenada.** Cada correo se clasifica según a qué compra y a qué paso pertenece.
-- **Borradores, nunca envíos.** El asistente prepara la respuesta o la petición de presupuesto y la deja como borrador. Quien lleva la jefatura la lee y la envía.
+- **Primero borrador, y lo envía una persona.** El asistente prepara la respuesta o la petición de presupuesto como un borrador real en el buzón. Solo sale cuando quien lleva la jefatura pulsa Enviar, y la aplicación comprueba antes que es exactamente el borrador que ha leído.
 - **Hojas de pedido rellenadas** a partir de la petición y de la oferta elegida.
 - **Una hoja de cálculo por curso escolar** en la que cada artículo lleva un código (petición y línea), de modo que cada caja se puede rastrear hasta quien la pidió.
 - **Dictado** para notas y respuestas.
@@ -43,14 +43,16 @@ Una mesa de correo con un asistente.
 ```
 
 - **Stack:** Python con su propio servidor web pequeño, Claude como modelo, Whisper para el dictado y copias de seguridad nocturnas.
-- **Historia:** empezó como una cadena de flujos de n8n con un chatbot y pasó a una única aplicación web cuando el proceso estuvo claro.
-- **Salvaguarda:** el asistente no tiene permiso para enviar correo ni hacer pedidos. Escribe borradores y rellena documentos.
+- **Historia:** empezó como una cadena de flujos de n8n con un chatbot y su núcleo pasó a una aplicación web en Python cuando el proceso estuvo claro.
+- **Salvaguarda:** el asistente escribe borradores y rellena documentos. Enviar es siempre un botón que pulsa una persona.
+- **Probado contra instrucciones escondidas.** En octubre de 2026 se hizo una prueba de inyección de instrucciones sobre la clasificación real del correo, y no siguió las instrucciones plantadas. Una prueba no demuestra que sea inmune.
+- **Quien la usa puede pedir cambios en la aplicación.** El asistente trabaja en una copia aparte y el cambio espera una aprobación. Las partes protegidas, como el envío de correo, necesitan a Daniel.
 
 ## Quién hizo qué
 
 **Daniel Alarcón** lo diseñó y lo construyó.
 
-**Fernando Irún** construyó algunos de los primeros flujos de n8n mientras averiguábamos cómo automatizar el proceso. Nada de ese código está en la versión actual, y por eso este caso figura aquí como trabajo de Legium y no mío.
+**Fernando Irún** construyó algunos de los primeros flujos de n8n mientras averiguábamos cómo automatizar el proceso. La aplicación es de Daniel, y por eso este caso figura aquí como trabajo de Legium y no mío.
 
 ## Resultados
 
