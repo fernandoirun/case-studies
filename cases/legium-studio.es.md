@@ -6,6 +6,17 @@
 **Estado:** publicada.
 **Equipo:** diseñada y construida sobre todo por Daniel Alarcón. Fernando Irún trabajó en que la encuentren: la capa de buscadores y asistentes de IA, y la primera versión de las páginas de servicios, por oficio y por pregunta.
 
+<p>
+  <img src="../assets/legium-studio/home.png" width="520" alt="Portada: haz lo que solo tú sabes hacer, Legium hace lo demás">
+  <img src="../assets/legium-studio/home-mobile.png" width="150" alt="La portada en un móvil">
+</p>
+
+<p>
+  <img src="../assets/legium-studio/how-we-work.png" width="520" alt="Cómo trabajamos, en cuatro pasos">
+</p>
+
+<sub>La web pública tal como estaba el 22 de diciembre de 2026.</sub>
+
 ## El problema
 
 Un estudio nuevo todavía no tiene reputación. El dueño de una pequeña empresa que llega a la web tiene una sola pregunta, «¿esto es para alguien como yo?», y unos diez segundos de paciencia. Antes de eso, tiene que encontrar la web, y cada vez más a menudo lo hace preguntando a un asistente de IA en lugar de a un buscador.

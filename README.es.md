@@ -14,10 +14,21 @@ Cada caso cuenta el problema, lo que construimos, cómo está montado, qué hice
 | [Nexo, el back office propio de Legium](cases/nexo.es.md) | Herramienta interna | En uso diario | Resumen diario, respuestas de correo preparadas (aún sin unir) y arreglos del bloqueo y de las demos de voz |
 | [legium.studio](cases/legium-studio.es.md) | Web pública | Publicada | Visibilidad en buscadores y asistentes de IA, primera versión de las páginas por oficio |
 
+<p>
+  <a href="cases/maxwell.es.md"><img src="assets/maxwell/sketch-to-plan.png" width="345" alt="Maxwell: un boceto a mano convertido en un plano eléctrico limpio"></a>
+  <a href="cases/purchasing-desk.es.md"><img src="assets/purchasing-desk/orders.png" width="295" alt="Mesa de compras: cada compra con sus siete pasos"></a>
+</p>
+
+<p>
+  <a href="cases/nexo.es.md"><img src="assets/nexo/daily-summary.png" width="310" alt="Nexo: el resumen del día"></a>
+  <a href="cases/legium-studio.es.md"><img src="assets/legium-studio/home.png" width="295" alt="legium.studio: la portada"></a>
+  <a href="cases/angela-diaz-estetica.es.md"><img src="assets/angela-diaz-estetica/today-mobile.png" width="86" alt="Ángela Díaz Estética: el día en el móvil"></a>
+</p>
+
 ## Lo que no vas a encontrar aquí
 
 - **Código de clientes.** Es de los clientes y sigue siendo privado.
-- **Datos reales.** Todas las capturas se hicieron sobre una copia local con personas, citas e importes inventados.
+- **Datos reales.** Las pantallas de las aplicaciones son las de verdad, en copias locales con personas, empresas e importes inventados. Solo legium.studio sale tal como está publicada.
 - **Números inventados.** Donde tenemos una medición, se cita con cómo se tomó. Donde todavía no la tenemos, el caso lo dice.
 
 Maxwell y Ángela Díaz Estética aceptaron aparecer aquí con su nombre. El otro cliente se describe sin identificarlo.

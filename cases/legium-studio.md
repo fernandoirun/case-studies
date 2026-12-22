@@ -6,6 +6,17 @@
 **Status:** live.
 **Team:** designed and built mainly by Daniel Alarcón. Fernando Irún worked on being found: the search and AI-assistant layer, and the first version of the service, trade and question pages.
 
+<p>
+  <img src="../assets/legium-studio/home.png" width="520" alt="Home page: do what only you can do, Legium does the rest">
+  <img src="../assets/legium-studio/home-mobile.png" width="150" alt="The home page on a phone">
+</p>
+
+<p>
+  <img src="../assets/legium-studio/how-we-work.png" width="520" alt="How we work, in four steps">
+</p>
+
+<sub>The public site as it was on 22 December 2026.</sub>
+
 ## The problem
 
 A new studio has no reputation yet. The owner of a small business who lands on the site has one question, "is this for someone like me?", and about ten seconds of patience. Before that, they have to find the site at all, more and more often by asking an AI assistant instead of a search engine.

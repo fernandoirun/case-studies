@@ -6,6 +6,23 @@
 **Status:** in production. The diagram tool has run since July 2026 and the full web app since September 2026.
 **Team:** built and led by Daniel Alarcón. Fernando Irún on maintenance quoting, documentation and the commercial side.
 
+<p>
+  <img src="../assets/maxwell/sketch-to-plan.png" width="530" alt="On the right, a single-line diagram sketched by hand; on the left, the clean drawing the app made from it">
+  <img src="../assets/maxwell/diagram-review-mobile.png" width="150" alt="Reviewing a diagram from a phone: approve it or ask for a correction">
+</p>
+
+<p>
+  <img src="../assets/maxwell/official-form.png" width="345" alt="An official design report filled in by the app, with the list of what is done and what is missing">
+  <img src="../assets/maxwell/building.png" width="345" alt="A building under yearly maintenance: next inspection date, homes, panels and price">
+</p>
+
+<p>
+  <img src="../assets/maxwell/quotes.png" width="345" alt="Quotes in progress, with their status and the next call to make">
+  <img src="../assets/maxwell/assistant.png" width="345" alt="The assistant open next to the list of jobs">
+</p>
+
+<sub>The real application on a local copy, with an invented company (“Instalaciones Ejemplo”) and invented clients, jobs and amounts. The tax number on the form is covered.</sub>
+
 ## The problem
 
 Behind every electrical job there is an office doing the same things again and again:

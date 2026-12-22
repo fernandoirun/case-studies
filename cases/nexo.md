@@ -6,6 +6,13 @@
 **Status:** in daily use.
 **Team:** designed and built mainly by Daniel Alarcón. Fernando Irún built two features, one of them not merged yet, and later fixes to the app lock and the voice demos.
 
+<p>
+  <img src="../assets/nexo/project.png" width="345" alt="A client project and its eight stages">
+  <img src="../assets/nexo/site-check.png" width="345" alt="The checklist a website goes through before review">
+</p>
+
+<sub>The real application on a local copy filled with invented clients and projects.</sub>
+
 ## The problem
 
 A small studio with several clients loses things in the gaps: a decision made on a call, a client email that needs an answer, what each of us did yesterday. We wanted one place that holds every client project and follows the same method each time.
@@ -22,6 +29,10 @@ A small studio with several clients loses things in the gaps: a decision made on
 ## What I built
 
 ### Daily summary
+
+<p>
+  <img src="../assets/nexo/daily-summary.png" width="700" alt="The daily summary: what was done today and what is suggested for tomorrow, most urgent first">
+</p>
 
 One screen that answers "where are we?": what was done today across projects, what is waiting on someone, and suggested next steps for tomorrow, including client follow-ups from the CRM. Backend, page and tests. Nobody fills it in: it is built from what the app already records. Past days keep a snapshot of what was pending then. A later feature, the live team activity feed, reuses part of it.
 

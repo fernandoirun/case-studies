@@ -6,6 +6,13 @@
 **Estado:** en uso diario.
 **Equipo:** diseñado y construido sobre todo por Daniel Alarcón. Fernando Irún construyó dos funciones, una de ellas aún sin unir a la versión principal, y después arreglos en el bloqueo de la aplicación y en las demos de voz.
 
+<p>
+  <img src="../assets/nexo/project.png" width="345" alt="El proyecto de un cliente y sus ocho fases">
+  <img src="../assets/nexo/site-check.png" width="345" alt="La lista de comprobaciones de una web antes de la revisión">
+</p>
+
+<sub>La aplicación de verdad en una copia local, con clientes y proyectos inventados.</sub>
+
 ## El problema
 
 Un estudio pequeño con varios clientes pierde cosas en los huecos: una decisión tomada en una llamada, un correo de un cliente que necesita respuesta, lo que hizo cada uno ayer. Queríamos un único sitio que reuniera todos los proyectos de clientes y siguiera el mismo método cada vez.
@@ -22,6 +29,10 @@ Un estudio pequeño con varios clientes pierde cosas en los huecos: una decisió
 ## Lo que construí
 
 ### Resumen diario
+
+<p>
+  <img src="../assets/nexo/daily-summary.png" width="700" alt="El resumen del día: lo que se ha hecho hoy y lo que se propone para mañana, lo más urgente primero">
+</p>
 
 Una pantalla que responde a «¿cómo vamos?»: qué se ha hecho hoy en los distintos proyectos, qué está esperando a alguien y los siguientes pasos sugeridos para mañana, incluidos los seguimientos de clientes del CRM. Backend, página y pruebas. Nadie lo rellena: se construye con lo que la aplicación ya registra. Los días pasados guardan una foto de lo que había pendiente entonces. Una función posterior, la actividad del equipo en directo, reutiliza una parte.
 
