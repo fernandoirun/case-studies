@@ -6,13 +6,11 @@ Proyectos reales de [Legium](https://legium.studio), el estudio de automatizaci�
 
 Cada caso cuenta el problema, lo que construimos, cómo está montado, qué hice yo y qué hizo Daniel, y qué podemos decir (y qué no) sobre los resultados.
 
-| Caso | Sector | Estado | Mi papel |
-|---|---|---|---|
-| [Ángela Díaz Estética](cases/angela-diaz-estetica.es.md) | Centro de belleza y medicina estética | Entregada, todavía en desarrollo | Codesarrollo: asistente, WhatsApp, respuestas habladas, versiones |
-| [Maxwell](cases/maxwell.es.md) | Instaladora eléctrica, oficina técnica | En uso desde julio de 2026 | Presupuestos de mantenimiento, documentación y parte comercial |
-| [Mesa de compras de un departamento de instituto de FP](cases/purchasing-desk.es.md) | Instituto de FP | En uso | Proyecto de Legium; hice los primeros flujos de automatización |
-| [Nexo, el back office propio de Legium](cases/nexo.es.md) | Herramienta interna | En uso diario | Resumen diario, respuestas de correo preparadas (aún sin unir) y arreglos del bloqueo y de las demos de voz |
-| [legium.studio](cases/legium-studio.es.md) | Web pública | Publicada | Visibilidad en buscadores y asistentes de IA, primera versión de las páginas por oficio |
+- **[Ángela Díaz Estética](cases/angela-diaz-estetica.es.md)**. Centro de belleza y medicina estética. Entregada, todavía en desarrollo. La hacemos juntos Daniel y yo. *Mi parte:* el asistente, WhatsApp, las respuestas habladas y las versiones.
+- **[Maxwell](cases/maxwell.es.md)**. Instaladora eléctrica, oficina técnica. En uso desde julio de 2026. *Mi parte:* presupuestos de mantenimiento, documentación y parte comercial.
+- **[Mesa de compras de un departamento de instituto de FP](cases/purchasing-desk.es.md)**. Instituto de FP. En uso. *Mi parte:* los primeros flujos de automatización.
+- **[Nexo, el back office propio de Legium](cases/nexo.es.md)**. Herramienta interna. En uso diario. *Mi parte:* resumen diario, respuestas de correo preparadas (aún sin unir) y arreglos del bloqueo y de las demos de voz.
+- **[legium.studio](cases/legium-studio.es.md)**. Web pública. Publicada. *Mi parte:* visibilidad en buscadores y asistentes de IA, primera versión de las páginas por oficio.
 
 <p>
   <a href="cases/maxwell.es.md"><img src="assets/maxwell/sketch-to-plan.png" align="top" width="345" alt="Maxwell: un boceto de muestra convertido en un plano eléctrico limpio"></a>
@@ -41,7 +39,7 @@ El trabajo para clientes es privado, así que estos son los repositorios públic
 
 - [husk](https://github.com/fernandoirun/husk): un núcleo de agente mínimo con sandbox, límites de seguridad y registro de auditoría.
 - [husksec](https://github.com/fernandoirun/husksec): una capa de seguridad sobre husk en la que el alcance es la frontera de la autorización.
-- [approval-inbox-agent](https://github.com/fernandoirun/approval-inbox-agent): el patrón «el agente prepara, una persona aprueba» de los casos de abajo, como una demo pequeña y con pruebas.
+- [approval-inbox-agent](https://github.com/fernandoirun/approval-inbox-agent): el patrón «el agente prepara, una persona aprueba» de estos casos, como una demo pequeña y con pruebas.
 
 ## El patrón detrás de cada caso
 
