@@ -2,20 +2,20 @@
 
 # Case studies
 
-Real projects from [Legium](https://legium.studio), the automation studio I co-founded with [Daniel Alarcón](https://github.com/DAJA24). We take the repetitive work a small business does every week and build the software that does it, with a person always in charge of the final decision.
+Real projects from [Legium](https://legium.studio), the automation studio I co-founded with [Daniel Alarcón](https://github.com/DAJA24). We take the repetitive work a small business does every week and build the software that prepares it, with a person deciding on everything that matters.
 
 Each case covers the problem, what we built, how it is put together, what I did and what Daniel did, and what we can and cannot yet say about results.
 
 | Case | Sector | Status | My role |
 |---|---|---|---|
-| [Ángela Díaz Estética](cases/angela-diaz-estetica.md) | Beauty and aesthetic medicine clinic | In use, still in development | Co-developer: assistant, WhatsApp, voice replies, releases |
-| [Maxwell](cases/maxwell.md) | Electrical installer, technical office | In production since July 2026 | Maintenance quoting, documentation and commercial side |
+| [Ángela Díaz Estética](cases/angela-diaz-estetica.md) | Beauty and aesthetic medicine centre | Delivered, still in development | Co-developer: assistant, WhatsApp, voice replies, releases |
+| [Maxwell](cases/maxwell.md) | Electrical installer, technical office | In use since July 2026 | Maintenance quoting, documentation and commercial side |
 | [Purchasing desk for a school department](cases/purchasing-desk.md) | Vocational school | In use | Legium project; I built early automation flows |
 | [Nexo, Legium's own back office](cases/nexo.md) | Internal tool | In daily use | Daily summary, prepared email replies (not merged yet), fixes to the app lock and voice demos |
 | [legium.studio](cases/legium-studio.md) | Public website | Live | Search and AI-assistant visibility, first version of the trade pages |
 
 <p>
-  <a href="cases/maxwell.md"><img src="assets/maxwell/sketch-to-plan.png" align="top" width="345" alt="Maxwell: a hand sketch turned into a clean electrical diagram"></a>
+  <a href="cases/maxwell.md"><img src="assets/maxwell/sketch-to-plan.png" align="top" width="345" alt="Maxwell: a sample sketch turned into a clean electrical diagram"></a>
   <a href="cases/purchasing-desk.md"><img src="assets/purchasing-desk/orders.png" align="top" width="295" alt="Purchasing desk: every purchase with its seven steps"></a>
 </p>
 
@@ -24,6 +24,8 @@ Each case covers the problem, what we built, how it is put together, what I did 
   <a href="cases/legium-studio.md"><img src="assets/legium-studio/home.png" align="top" width="295" alt="legium.studio: the home page"></a>
   <a href="cases/angela-diaz-estetica.md"><img src="assets/angela-diaz-estetica/today-mobile.png" align="top" width="86" alt="Ángela Díaz Estética: the day on a phone"></a>
 </p>
+
+**Videos:** [six of the beauty centre](cases/angela-diaz-estetica.md#see-it-working) and [four of the electrical installer](cases/maxwell.md#see-it-working), each under 35 seconds. No sound needed. **How the agents are designed:** [How I build AI agents](https://github.com/fernandoirun/how-i-build-ai-agents).
 
 ## What you will not find here
 
@@ -44,8 +46,8 @@ The client work is private, so these are the public repositories that show how I
 ## The pattern behind every case
 
 1. **Sit with the people who do the work.** The first deliverable is a written map of how the week actually goes.
-2. **Automate the repeated part, keep the judgement human.** The assistant prepares; a person confirms, and can undo.
-3. **Treat everything from outside as untrusted.** Emails, photos and documents are data for the model, never instructions to it.
+2. **Automate the repeated part, keep the judgement human.** The assistant prepares; a person confirms, and can undo. Only small things may run without asking, and only if that person turns it on.
+3. **Treat everything from outside as untrusted.** We handle emails, photos and documents as data, not instructions, and design for the day the model gets fooled.
 4. **Ship small versions.** Each release has a number and a "what's new" the client can read.
 
 Contact: [LinkedIn](https://www.linkedin.com/in/fernando-irun-de-fez) · legium@legium.studio

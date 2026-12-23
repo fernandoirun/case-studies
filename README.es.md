@@ -2,20 +2,20 @@
 
 # Casos de estudio
 
-Proyectos reales de [Legium](https://legium.studio), el estudio de automatización que cofundé con [Daniel Alarcón](https://github.com/DAJA24). Cogemos el trabajo repetitivo que una pyme hace cada semana y construimos el software que lo hace, siempre con una persona al mando de la decisión final.
+Proyectos reales de [Legium](https://legium.studio), el estudio de automatización que cofundé con [Daniel Alarcón](https://github.com/DAJA24). Cogemos el trabajo repetitivo que una pyme hace cada semana y construimos el software que lo deja preparado, con una persona que decide todo lo que importa.
 
 Cada caso cuenta el problema, lo que construimos, cómo está montado, qué hice yo y qué hizo Daniel, y qué podemos decir (y qué no) sobre los resultados.
 
 | Caso | Sector | Estado | Mi papel |
 |---|---|---|---|
-| [Ángela Díaz Estética](cases/angela-diaz-estetica.es.md) | Clínica de belleza y medicina estética | En uso, todavía en desarrollo | Codesarrollo: asistente, WhatsApp, respuestas habladas, versiones |
-| [Maxwell](cases/maxwell.es.md) | Instalador eléctrico, oficina técnica | En producción desde julio de 2026 | Presupuestos de mantenimiento, documentación y parte comercial |
+| [Ángela Díaz Estética](cases/angela-diaz-estetica.es.md) | Centro de belleza y medicina estética | Entregada, todavía en desarrollo | Codesarrollo: asistente, WhatsApp, respuestas habladas, versiones |
+| [Maxwell](cases/maxwell.es.md) | Instaladora eléctrica, oficina técnica | En uso desde julio de 2026 | Presupuestos de mantenimiento, documentación y parte comercial |
 | [Mesa de compras de un departamento de instituto de FP](cases/purchasing-desk.es.md) | Instituto de FP | En uso | Proyecto de Legium; hice los primeros flujos de automatización |
 | [Nexo, el back office propio de Legium](cases/nexo.es.md) | Herramienta interna | En uso diario | Resumen diario, respuestas de correo preparadas (aún sin unir) y arreglos del bloqueo y de las demos de voz |
 | [legium.studio](cases/legium-studio.es.md) | Web pública | Publicada | Visibilidad en buscadores y asistentes de IA, primera versión de las páginas por oficio |
 
 <p>
-  <a href="cases/maxwell.es.md"><img src="assets/maxwell/sketch-to-plan.png" align="top" width="345" alt="Maxwell: un boceto a mano convertido en un plano eléctrico limpio"></a>
+  <a href="cases/maxwell.es.md"><img src="assets/maxwell/sketch-to-plan.png" align="top" width="345" alt="Maxwell: un boceto de muestra convertido en un plano eléctrico limpio"></a>
   <a href="cases/purchasing-desk.es.md"><img src="assets/purchasing-desk/orders.png" align="top" width="295" alt="Mesa de compras: cada compra con sus siete pasos"></a>
 </p>
 
@@ -24,6 +24,8 @@ Cada caso cuenta el problema, lo que construimos, cómo está montado, qué hice
   <a href="cases/legium-studio.es.md"><img src="assets/legium-studio/home.png" align="top" width="295" alt="legium.studio: la portada"></a>
   <a href="cases/angela-diaz-estetica.es.md"><img src="assets/angela-diaz-estetica/today-mobile.png" align="top" width="86" alt="Ángela Díaz Estética: el día en el móvil"></a>
 </p>
+
+**Vídeos:** [seis del centro de estética](cases/angela-diaz-estetica.es.md#míralo-funcionando) y [cuatro de la instaladora eléctrica](cases/maxwell.es.md#míralo-funcionando), de menos de 35 segundos y sin necesidad de sonido. **Cómo están pensados los agentes:** [Cómo construyo agentes de IA](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/README.es.md).
 
 ## Lo que no vas a encontrar aquí
 
@@ -44,8 +46,8 @@ El trabajo para clientes es privado, así que estos son los repositorios públic
 ## El patrón detrás de cada caso
 
 1. **Sentarse con quien hace el trabajo.** El primer entregable es un mapa escrito de cómo es de verdad la semana.
-2. **Automatizar lo que se repite y dejar el criterio en manos de una persona.** El asistente prepara; una persona confirma y puede deshacer.
-3. **Tratar todo lo que viene de fuera como no fiable.** Correos, fotos y documentos son datos para el modelo, nunca instrucciones.
+2. **Automatizar lo que se repite y dejar el criterio en manos de una persona.** El asistente prepara; una persona confirma y puede deshacer. Solo lo pequeño puede ir sin preguntar, y solo si esa persona lo activa.
+3. **Tratar todo lo que viene de fuera como no fiable.** Tratamos los correos, las fotos y los documentos como datos, no como órdenes, y diseñamos para el día en que engañen al modelo.
 4. **Entregar versiones pequeñas.** Cada versión lleva un número y unas «Novedades» que el cliente puede leer.
 
 Contacto: [LinkedIn](https://www.linkedin.com/in/fernando-irun-de-fez) · legium@legium.studio

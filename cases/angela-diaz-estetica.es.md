@@ -3,7 +3,7 @@
 # Ángela Díaz Estética: del papel a una aplicación
 
 **Cliente:** Ángela Díaz · Belleza y Medicina Estética, un centro de belleza y medicina estética cerca de Madrid.  
-**Estado:** el centro ya la usa, y sigue en desarrollo. La versión 1.0 se entregó el 24 de noviembre de 2026; la versión 1.7 es del 16 de diciembre de 2026.  
+**Estado:** ya está en manos del centro, y sigue en desarrollo. La versión 1.0 se entregó el 24 de noviembre de 2026; la versión 1.7 es del 16 de diciembre de 2026.  
 **Equipo:** Fernando Irún y Daniel Alarcón (Legium).
 
 <p>
@@ -19,6 +19,53 @@
 </p>
 
 <sub>Pantallas de una copia local con personas, citas e importes inventados. En la captura del asistente la respuesta del modelo es una respuesta fija de prueba; validar la acción, confirmarla y deshacerla es el comportamiento real de la aplicación.</sub>
+
+## Míralo funcionando
+
+Seis vídeos de menos de 35 segundos. No hace falta sonido.
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>Pídeselo</b><br>Se lo pide a su manera, el asistente avisa de un choque, ella cambia la hora y confirma.<br><br>
+
+https://github.com/user-attachments/assets/7000e079-575c-454d-9e92-0ddd0a165a05
+
+</td>
+<td width="50%" valign="top"><b>El programa decide</b><br>Alguien confirma una cita imposible. La frenan las reglas, no la IA.<br><br>
+
+https://github.com/user-attachments/assets/f01917fb-0e3e-4444-af3e-d50a760acdcf
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>Un engaño que no cuela</b><br>Una orden escondida en un mensaje y un falso técnico.<br><br>
+
+https://github.com/user-attachments/assets/88895d1e-74fd-4db6-b622-ffb5ff6c4c19
+
+</td>
+<td width="50%" valign="top"><b>Del papel a la ficha</b><br>Una foto de la ficha de papel. El asistente la pasa a limpio y ella la confirma.<br><br>
+
+https://github.com/user-attachments/assets/9cc66739-2439-4b02-bed6-96abe5f74aed
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>A quién escribir</b><br>La lista del día, con cada WhatsApp ya escrito.<br><br>
+
+https://github.com/user-attachments/assets/d6f7264c-e00b-4b62-b19f-8644398aafc6
+
+</td>
+<td width="50%" valign="top"><b>El centro en el móvil</b><br>El día, la agenda y las clientas.<br><br>
+
+https://github.com/user-attachments/assets/afdac0c9-ebf9-4b2c-afe3-d444c5b22760
+
+</td>
+</tr>
+</table>
+
+<sub>La aplicación real en una copia local, con personas, citas e importes inventados. Donde habla el asistente, las palabras son de un modelo de IA real, que contesta a la petición exacta que prepara la aplicación. Grabamos las respuestas aparte y las reproducimos en la aplicación.</sub>
+
+Cómo está pensado este asistente, con sus habilidades, su seguridad y sus pruebas, está contado paso a paso en **[Cómo construyo agentes de IA](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/README.es.md)**.
 
 ## El problema
 
@@ -42,16 +89,20 @@ Una aplicación web instalable, pensada para el móvil del equipo, con un asiste
 
 ### WhatsApp, de dos maneras
 
-El centro ya vivía en WhatsApp Business, así que la aplicación trabaja con él y no a su alrededor.
+El centro ya vivía en WhatsApp Business, así que la aplicación se apoya en él en vez de intentar sustituirlo.
 
-1. **Un toque, enviado por una persona (ya en la aplicación).** La aplicación redacta el mensaje a partir de plantillas que el centro puede editar y abre WhatsApp con él listo. La dueña lo lee y pulsa enviar. Los envíos masivos salen por tandas.
+1. **Un toque, enviado por una persona (ya en la aplicación).** La aplicación redacta el mensaje a partir de plantillas que el centro puede editar y abre WhatsApp con él listo. La dueña lo lee y pulsa enviar. Los envíos masivos salen por tandas y dejan fuera a quien ha dicho que no quiere mensajes; los comerciales dicen además cómo dejar de recibirlos.
 2. **La API oficial de WhatsApp Business (construida, apagada).** Las plantillas y los webhooks mediante la Cloud API de Meta están implementados. De momento solo se han probado contra una simulación del servicio de Meta, no contra el real.
 
 ### Voz y fotos
 
 - La voz se transcribe en el propio servidor de la aplicación, no en un servicio externo, y el audio se borra después.
-- Angi puede contestar en voz alta. En producción está pensado para usar un servicio de voz en la nube en una región de la UE. Los mensajes marcados o detectados como de salud se sustituyen por una frase fija antes de llegar a él. El texto del asistente lo procesa un modelo de IA externo.
+- Angi puede contestar en voz alta. En producción está pensado para usar un servicio de voz en la nube en una región de la UE. Los mensajes marcados o detectados como de salud se sustituyen por una frase fija antes de llegar a él.
 - A las fotos se les quitan los metadatos de ubicación y de dispositivo antes de guardarlas.
+
+### Qué sale de la aplicación
+
+Para contestar, el asistente envía a un modelo de IA externo el texto y, si se le manda una, la foto. Recibe solo lo que puede ver quien pregunta. El resto de la aplicación funciona sin él.
 
 ## Cómo está montado
 
@@ -76,36 +127,39 @@ El centro ya vivía en WhatsApp Business, así que la aplicación trabaja con é
 ```
 
 - **Stack:** Python y FastAPI, SQLite, React con TypeScript como aplicación instalable, modelos Claude (uno más grande para la conversación y uno pequeño para mensajes cortos), empaquetado con Docker.
-- **El asistente nunca escribe directamente en la base de datos.** Solo puede proponer acciones de una lista cerrada de 66 tipos. El servidor valida cada una con los permisos de quien habla. Por defecto, cada una se confirma con un toque. Nueve tipos pequeños, como crear una cita o una etiqueta, pueden hacerse sin preguntar si la persona lo activa. Mover o anular citas, cambiar los datos de una clienta, la salud y el dinero siempre preguntan antes. Lo aplicado se puede deshacer durante un tiempo limitado, salvo un aviso a soporte.
-- **Un escudo contra la manipulación.** El texto que aparece dentro de una foto o de un mensaje de un cliente se trata como datos. Las pruebas automáticas cubren la parte del escudo que vive en el servidor. Aparte, una batería de 33 ataques se lanza a mano contra el modelo real; los 33 se superaron en preproducción el 9 de diciembre de 2026. Lo tratamos como una prueba rápida, no como una garantía.
-- **Dos entornos.** Una copia de preproducción con datos inventados, donde se prueba cada cambio antes de que lo vea el centro.
-- **Pruebas:** unas 950 pruebas automáticas, que cubren permisos, dinero que no debe contarse dos veces y ataques al asistente.
+- **El asistente nunca escribe directamente en la base de datos.** Solo puede proponer acciones de una lista cerrada de 66 tipos. El servidor valida cada una con los permisos de quien habla. Por defecto, cada una se confirma con un toque. Nueve tipos pequeños, como crear una cita o una etiqueta, pueden hacerse sin preguntar si la persona lo activa. Mover o anular citas, cambiar los datos de una clienta y todo lo que toque salud o dinero se confirma siempre. Casi todo lo aplicado se puede deshacer durante un tiempo limitado. Las excepciones son un aviso a soporte y lo que ya ha seguido adelante, como una cita nueva que ya se ha cobrado.
+- **Un escudo contra la manipulación.** El texto que aparece dentro de una foto o de un apunte guardado se trata como datos. Las pruebas automáticas cubren la parte del escudo que vive en el servidor. Aparte, una batería de peticiones, algo más de la mitad ataques, se lanza a mano contra el modelo real. En la última pasada anotada, en la copia de pruebas el 9 de diciembre de 2026, una semana antes de la versión 1.7, salieron bien 48 de 49; en la que falló no se escapó nada. Lo tratamos como una prueba rápida, no como una garantía.
+- **Dos entornos.** Cada cambio se prueba en una copia aparte antes de que lo vea el centro.
+- **Pruebas:** 1.191 pruebas automáticas en la versión 1.7, que cubren permisos, dinero que no debe contarse dos veces y ataques al asistente.
+- **¿Ayudaron las habilidades nuevas?** Comparamos la versión nueva del asistente con la anterior en 17 peticiones del día a día, fuera de la aplicación, una pasada cada una, puntuadas a ciegas por otro modelo de IA: 51 sobre 54 la nueva y 44 sobre 54 la anterior. Nueve peticiones sacaron la nota máxima con las dos. Es una evaluación interna pequeña, no una referencia externa.
 
 ## Quién hizo qué
 
-**Fernando Irún** (308 de los 540 commits de todas las ramas; 152 de 291 en la rama de producción, contando fusiones):
-- El nuevo prompt de Angi, su sistema de habilidades y el escudo contra la manipulación. La versión de producción tiene 13 habilidades; otras 17 se añadieron en preproducción el 9 de diciembre.
+**Fernando Irún:**
+- Las instrucciones actuales de Angi, su sistema de habilidades y el escudo contra la manipulación, sobre la base de Daniel, que ya trataba los datos de fuera como información. La versión que tiene el centro lleva 13 habilidades; la copia de pruebas, 32.
 - Que Angi sepa en qué pantalla estás, y la navegación tipo «llévame a…».
 - Los envíos masivos y el canal de WhatsApp, con tutoriales dentro de la aplicación.
 - Los vales de cumpleaños y de tarjeta de sellos, las deudas, los gastos, la lista de espera y el catálogo de servicios. También amplié la caja y las tarjetas regalo, que empezó Daniel.
-- Las respuestas habladas de Angi, el modo manos libres y la exportación a Excel. Rellenar una ficha de tratamiento a partir de una foto está en preproducción.
-- Un registro de actividad que delata cualquier cambio: cada línea va firmada y encadenada a la anterior, y la cadena se comprueba cada noche.
-- La regla de que la cuenta de administración de Legium no puede ver datos de salud, con una prueba que lo comprueba.
+- Las respuestas habladas de Angi, el modo manos libres y la exportación a Excel. Rellenar una ficha de tratamiento a partir de una foto sigue en la copia de pruebas.
+- Un registro de actividad pensado para que se note si alguien lo toca: cada línea va firmada y encadenada a la anterior.
+- La regla de que, dentro de la aplicación, la cuenta de mantenimiento no puede abrir los apuntes de salud, con una prueba que lo comprueba.
 - Los números de versión y las «Novedades» dentro de la aplicación en las versiones de la 1.1 a la 1.7. Las versiones llevan trabajo de los dos.
 
 **Daniel Alarcón:**
 - La primera versión, con el primer asistente, y el diseño general.
 - La primera versión de la caja, las tarjetas regalo y los bonos de sesiones, y el motor que pasa la voz a texto.
 - La arquitectura de seguridad y la protección de datos (notas de salud y chat cifrados).
-- El despliegue, el entorno de preproducción, la monitorización y las alertas.
+- El despliegue, la copia de pruebas, la monitorización y las alertas.
 - El diseño visual, la integración con Instagram y el panel de mejoras.
+
+Para quien lea código: 152 de los 291 commits de la rama de producción son míos, contando fusiones.
 
 ## Resultados
 
 Lo que podemos afirmar hoy:
 
 - La versión 1.0 se entregó al centro el 24 de noviembre de 2026. Después salieron siete versiones más, con fecha del 1 al 16 de diciembre, algunas a partir de peticiones de la propia dueña.
-- En preproducción comparamos el asistente con y sin las habilidades nuevas en 17 peticiones del día a día, una pasada cada una, puntuadas a ciegas por otro modelo de IA: 51 sobre 54 con ellas y 44 sobre 54 sin ellas. Nueve peticiones sacaron la nota máxima de las dos formas. Es una evaluación interna pequeña, no una referencia externa.
+- La agenda, las fichas y los números del mes, que estaban en papel, ya se pueden llevar desde el móvil. La lista de a quién escribir sale con cada mensaje redactado.
 
 Lo que todavía no podemos afirmar: horas ahorradas, clientes recuperados ni cuánto lo usa el equipo. Publicaremos cifras cuando haya un trimestre completo de uso real detrás.
 

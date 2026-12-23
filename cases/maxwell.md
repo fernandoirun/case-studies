@@ -3,11 +3,11 @@
 # Maxwell: an electrical installer's technical office
 
 **Client:** MAXWELL, S.L., a family electrical installation company in Madrid, working since 1974. Legium's first client.  
-**Status:** in production. The diagram tool has run since July 2026 and the full web app since September 2026.  
+**Status:** in use. The diagram tool has run since July 2026 and the full web app since September 2026.  
 **Team:** built and led by Daniel Alarcón. Fernando Irún on maintenance quoting, documentation and the commercial side.
 
 <p>
-  <img src="../assets/maxwell/sketch-to-plan.png" align="top" width="530" alt="On the right, a single-line diagram sketched by hand; on the left, the clean drawing the app made from it">
+  <img src="../assets/maxwell/sketch-to-plan.png" align="top" width="530" alt="On the right, a sample sketch of a single-line diagram, in the style of the ones made on site; on the left, the clean drawing">
   <img src="../assets/maxwell/diagram-review-mobile.png" align="top" width="150" alt="Reviewing a diagram from a phone: approve it or ask for a correction">
 </p>
 
@@ -21,14 +21,49 @@
   <img src="../assets/maxwell/assistant.png" align="top" width="345" alt="The assistant open next to the list of jobs">
 </p>
 
-<sub>The real application on a local copy, with an invented company (“Instalaciones Ejemplo”) and invented clients, jobs and amounts. The tax number on the form is covered.</sub>
+<sub>The real application on a local copy, with an invented company (“Instalaciones Ejemplo”) and invented clients, jobs and amounts. The sketch is a sample made for the demo. The tax number on the form is covered.</sub>
+
+## See it working
+
+Four videos of under 35 seconds. No sound needed.
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>From sketch to drawing</b><br>A sketch goes in, a clean diagram comes out, and every doubt is flagged.<br><br>
+
+https://github.com/user-attachments/assets/04d386de-d31b-4504-8f9e-cb839e2be62e
+
+</td>
+<td width="50%" valign="top"><b>From voice note to quote</b><br>A voice note from the site becomes a draft quote, with the prices to check.<br><br>
+
+https://github.com/user-attachments/assets/9cf15592-19df-42c2-a9a7-26fd37ce7b48
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>The official forms</b><br>Filled in by the program, saying where each figure comes from.<br><br>
+
+https://github.com/user-attachments/assets/7a2e4450-7431-43cd-b082-edae1cdd2b91
+
+</td>
+<td width="50%" valign="top"><b>Yearly inspections</b><br>What is due, point by point, and the logbook, which the program puts together from what is written down during the visit.<br><br>
+
+https://github.com/user-attachments/assets/c829db66-779b-4713-917b-e6aa80f38109
+
+</td>
+</tr>
+</table>
+
+<sub>The real app on a local copy, with an invented company, people and jobs. The sketch is a sample made for the demo, in the style of the ones that come from site. No AI model runs live in these videos: the screens and the documents come from the real app, and the AI's part was prepared beforehand. They show how people work with it, not how long it takes or how often it is right.</sub>
+
+What the AI does here and what the program does is explained in **[How I build AI agents](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/docs/en/1-anatomy.md)**.
 
 ## The problem
 
 Behind every electrical job there is an office doing the same things again and again:
 
 - A quote typed up from notes and price lists.
-- Legalisation paperwork for each installation (technical design reports and installation certificates).
+- Certification paperwork for each installation (technical design reports and installation certificates).
 - Single-line diagrams sketched by hand on site, then redrawn cleanly, one by one.
 - Yearly low-voltage maintenance visits that someone has to remember.
 
@@ -39,7 +74,7 @@ It is skilled work wrapped in hours of retyping.
 "Obras Maxwell", a web app for the whole office.
 
 - **Jobs, quotes and clients** in one place, with the documents and photos of each job.
-- **Procedures and legalisation**: the paperwork for each installation, prepared from the job's data.
+- **Procedures and certification**: the paperwork for each installation, prepared from the job's data.
 - **Yearly maintenance** for low-voltage installations, with its own calendar.
 - **Roles**: Management, Office and Site each see what they need.
 - **An assistant** that does office tasks at the press of a button and corrects diagrams.
@@ -56,20 +91,19 @@ It is skilled work wrapped in hours of retyping.
  │ jobs · quotes ·      │      │ runs the assistant's   │
  │ paperwork · roles    │      │ tasks                  │
  └──────────▲───────────┘      └───────────┬────────────┘
-            │                              │ closed network
+            │                              │ restricted access
             │ diagram records              ▼
-            │                  access proxy ──► language model
+            │                  access control ──► language model
  ┌──────────┴───────────┐
  │ diagram bot          │
- │ separate service on  │──► PDF + DXF ──► a person reviews it
- │ the same server      │
+ │ separate service     │──► PDF + DXF ──► a person reviews it
  └──────────────────────┘
 ```
 
-- **Stack:** Python, a diagram engine built on PyMuPDF, Docker Compose on a single server, Claude as the main model with a second engine that can be selected from the admin screen.
-- **The web app's assistant runs in a closed network.** It reaches the internet only through a proxy that decides access site by site, web searches pass through a filter for personal data, and the model starts with a restricted list of tools.
+- **Stack:** Python, our own diagram engine, Docker, and Claude as the main model.
+- **The assistant is designed to reach out as little as possible.** Its internet access goes through a control, searches are checked first for personal data, and the model starts with a restricted list of tools. None of those layers is enough on its own.
 - **Tests:** 3,056 automated tests as of November 2026, plus a 25-case regression set for the diagram engine.
-- **An internal audit** in September 2026 covered security, function, look and ease of use. Its 40 findings were fixed, and security work continues.
+- **Internal reviews** of security, function, look and ease of use. What they find is fixed and tested again.
 - **The diagram bot recovers on its own.** If a job fails because of infrastructure, it waits in a queue, and a small, cheap request checks that the service is back before an expensive one is made.
 
 ## Who did what
@@ -80,7 +114,7 @@ It is skilled work wrapped in hours of retyping.
 - Joined once the project was under way, first learning the client's process and the codebase.
 - Helped develop and document the quoting side for low-voltage maintenance contracts, including a prototype that works out the yearly price from the floors, electrical panels and homes in a building.
 - Followed the planned reform of Spain's low-voltage regulation (REBT). The draft would require maintenance contracts for more buildings; it is not in force yet.
-- The commercial proposal to offer the yearly-maintenance module to other installers: plan and one-page offer.
+- The commercial side of the yearly maintenance module: plan and one-page offer.
 
 ## Results
 
@@ -95,5 +129,5 @@ What we cannot state yet: total hours saved per week. We have not measured it, s
 ## What I learned
 
 - **The first client teaches the method.** How we interview, map the week and ship in small versions was shaped by this project.
-- **Domain format matters more than model quality.** The diagrams were accepted because they look exactly like the company's own drawings.
+- **Format matters as much as the model.** The diagrams follow the style of the company's own drawings, so the office can review them without learning anything new.
 - **Being the second person on a project is a skill.** Reading the code and the client before proposing changes saved us from fixing what was not broken.

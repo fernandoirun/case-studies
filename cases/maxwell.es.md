@@ -1,13 +1,13 @@
 **[Read in English](maxwell.md)** · [Todos los casos](../README.es.md)
 
-# Maxwell: la oficina técnica de un instalador eléctrico
+# Maxwell: la oficina técnica de una instaladora eléctrica
 
 **Cliente:** MAXWELL, S.L., una empresa familiar de instalaciones eléctricas de Madrid, en activo desde 1974. Primer cliente de Legium.  
-**Estado:** en producción. La herramienta de esquemas funciona desde julio de 2026 y la aplicación web completa desde septiembre de 2026.  
+**Estado:** en uso. La herramienta de esquemas funciona desde julio de 2026 y la aplicación web completa desde septiembre de 2026.  
 **Equipo:** construida y dirigida por Daniel Alarcón. Fernando Irún en los presupuestos de mantenimiento, la documentación y la parte comercial.
 
 <p>
-  <img src="../assets/maxwell/sketch-to-plan.png" align="top" width="530" alt="A la derecha, un esquema unifilar dibujado a mano; a la izquierda, el plano limpio que hizo la aplicación">
+  <img src="../assets/maxwell/sketch-to-plan.png" align="top" width="530" alt="A la derecha, un boceto de muestra de un esquema unifilar, al estilo de los de obra; a la izquierda, el plano limpio">
   <img src="../assets/maxwell/diagram-review-mobile.png" align="top" width="150" alt="Revisar un plano desde el móvil: darlo por bueno o pedir una corrección">
 </p>
 
@@ -21,7 +21,42 @@
   <img src="../assets/maxwell/assistant.png" align="top" width="345" alt="El asistente abierto junto a la lista de obras">
 </p>
 
-<sub>La aplicación de verdad en una copia local, con una empresa inventada («Instalaciones Ejemplo») y clientes, obras e importes inventados. El NIF del formulario está tapado.</sub>
+<sub>La aplicación de verdad en una copia local, con una empresa inventada («Instalaciones Ejemplo») y clientes, obras e importes inventados. El NIF del formulario está tapado. El boceto es una muestra hecha para la demo.</sub>
+
+## Míralo funcionando
+
+Cuatro vídeos de menos de 35 segundos. No hace falta sonido.
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>Del boceto al plano</b><br>Entra un boceto, sale el esquema en limpio y cada duda queda señalada.<br><br>
+
+https://github.com/user-attachments/assets/2b013f45-2bd3-4f8e-8273-c377749ee9ec
+
+</td>
+<td width="50%" valign="top"><b>De la nota de voz al presupuesto</b><br>Un audio desde la obra se convierte en un borrador, con los precios que hay que repasar.<br><br>
+
+https://github.com/user-attachments/assets/ecabf5b5-8522-4aec-b173-584c0bf7bd7e
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>Los impresos oficiales</b><br>Los rellena el programa, y dice de dónde sale cada dato.<br><br>
+
+https://github.com/user-attachments/assets/277e5a6e-7f57-478d-81d7-78510d3e6a30
+
+</td>
+<td width="50%" valign="top"><b>Las revisiones anuales</b><br>Qué toca, punto por punto, y el libro de registro, que el programa prepara con lo que se apunta en la visita.<br><br>
+
+https://github.com/user-attachments/assets/8a514195-5317-409a-b130-81855171109c
+
+</td>
+</tr>
+</table>
+
+<sub>La aplicación real en una copia local, con empresa, personas y obras inventadas. El boceto es una muestra hecha para la demo, al estilo de los que llegan de obra. En estos vídeos no hay ningún modelo de IA trabajando en directo: las pantallas y los documentos son los de la aplicación real, y la parte de la IA estaba preparada de antes. Enseñan cómo se trabaja, no cuánto tarda ni cuánto acierta.</sub>
+
+Qué hace aquí la IA y qué hace el programa está explicado en **[Cómo construyo agentes de IA](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/docs/es/1-anatomia.md)**.
 
 ## El problema
 
@@ -56,31 +91,30 @@ Es un trabajo cualificado envuelto en horas de reescribir.
  │ obras · presupuestos │      │ ejecuta las tareas     │
  │ trámites · roles     │      │ del asistente          │
  └──────────▲───────────┘      └───────────┬────────────┘
-            │                              │ red cerrada
+            │                              │ acceso limitado
             │ registro de esquemas         ▼
-            │                  proxy de acceso ──► modelo de lenguaje
+            │                  control de acceso ──► modelo de lenguaje
  ┌──────────┴───────────┐
  │ bot de esquemas      │
- │ servicio aparte en   │──► PDF + DXF ──► lo revisa una persona
- │ el mismo servidor    │
+ │ servicio aparte      │──► PDF + DXF ──► lo revisa una persona
  └──────────────────────┘
 ```
 
-- **Stack:** Python, un motor de diagramas construido sobre PyMuPDF, Docker Compose en un único servidor, Claude como modelo principal con un segundo motor que se puede elegir desde la pantalla de administración.
-- **El asistente de la aplicación web funciona en una red cerrada.** Solo sale a internet por un proxy que decide el acceso sitio a sitio, las búsquedas web pasan por un filtro de datos personales y el modelo arranca con una lista limitada de herramientas.
+- **Stack:** Python, un motor de diagramas propio, Docker y Claude como modelo principal.
+- **El asistente está pensado para salir lo menos posible.** Su acceso a internet pasa por un control, las búsquedas se revisan antes por si llevan datos personales y el modelo arranca con una lista limitada de herramientas. Ninguna de esas capas basta sola.
 - **Pruebas:** 3.056 pruebas automáticas a noviembre de 2026, más un conjunto de regresión de 25 casos para el motor de diagramas.
-- **Una auditoría interna** en septiembre de 2026 revisó seguridad, funcionamiento, aspecto y facilidad de uso. Sus 40 hallazgos se corrigieron, y el trabajo de seguridad continúa.
-- **El bot de esquemas se recupera solo.** Si un trabajo falla por la infraestructura, espera en una cola, y una petición pequeña y barata comprueba que el servicio ha vuelto antes de lanzar una cara.
+- **Revisiones internas** de seguridad, funcionamiento, aspecto y facilidad de uso. Lo que sale se corrige y se vuelve a probar.
+- **El bot de esquemas se recupera solo.** Si un trabajo falla por la infraestructura, espera en una cola, y una petición pequeña y barata comprueba que el servicio ha vuelto antes de que se lance otra más cara.
 
 ## Quién hizo qué
 
 **Daniel Alarcón** diseñó y construyó la aplicación: la aplicación web, el motor de diagramas, la infraestructura y el trabajo de seguridad.
 
 **Fernando Irún:**
-- Se incorporó con el proyecto ya en marcha, aprendiendo primero el proceso del cliente y el código.
+- Me incorporé con el proyecto ya en marcha, y empecé por aprender el proceso del cliente y el código.
 - Ayudé a desarrollar y documentar la parte de presupuestos para los contratos de mantenimiento de baja tensión, con un prototipo que calcula el precio anual según las plantas, los cuadros eléctricos y las viviendas del edificio.
 - Seguí la reforma prevista del Reglamento Electrotécnico para Baja Tensión (REBT). El borrador exigiría contrato de mantenimiento a más edificios; todavía no está en vigor.
-- La propuesta comercial para ofrecer el módulo de mantenimiento anual a otros instaladores: plan y oferta de una página.
+- Preparé la parte comercial del módulo de mantenimiento anual: plan y oferta de una página.
 
 ## Resultados
 
@@ -95,5 +129,5 @@ Lo que todavía no podemos afirmar: el total de horas ahorradas por semana. No l
 ## Lo que aprendí
 
 - **El primer cliente enseña el método.** Este proyecto dio forma a cómo entrevistamos, cómo mapeamos la semana y cómo entregamos en versiones pequeñas.
-- **El formato del sector importa más que la calidad del modelo.** Los esquemas se aceptaron porque se parecen exactamente a los dibujos de la propia empresa.
+- **El formato cuenta tanto como el modelo.** Los esquemas siguen el estilo de los dibujos de la empresa, y así la oficina los revisa sin aprender nada nuevo.
 - **Ser la segunda persona en un proyecto es una habilidad.** Leer el código y al cliente antes de proponer cambios nos evitó arreglar lo que no estaba roto.
