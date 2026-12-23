@@ -25,34 +25,35 @@
 
 ## See it working
 
-Four videos of under 35 seconds. No sound needed.
+Four videos of under 35 seconds. No sound needed. Press a title to open its video.
 
-<table>
-<tr>
-<td width="50%" valign="top"><b>From sketch to drawing</b><br>A sketch goes in, a clean diagram comes out, and every doubt is flagged.<br><br>
+**From sketch to drawing.** A sketch goes in, a clean diagram comes out, and every doubt is flagged.
 
 https://github.com/user-attachments/assets/04d386de-d31b-4504-8f9e-cb839e2be62e
 
-</td>
-<td width="50%" valign="top"><b>From voice note to quote</b><br>A voice note from the site becomes a draft quote, with the prices to check.<br><br>
+<details>
+<summary><b>From voice note to quote.</b> A voice note from the site becomes a draft quote, with the prices to check.</summary>
+<br>
 
 https://github.com/user-attachments/assets/9cf15592-19df-42c2-a9a7-26fd37ce7b48
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><b>The official forms</b><br>Filled in by the program, saying where each figure comes from.<br><br>
+</details>
+
+<details>
+<summary><b>The official forms.</b> Filled in by the program, saying where each figure comes from.</summary>
+<br>
 
 https://github.com/user-attachments/assets/7a2e4450-7431-43cd-b082-edae1cdd2b91
 
-</td>
-<td width="50%" valign="top"><b>Yearly inspections</b><br>What is due, point by point, and the logbook, which the program puts together from what is written down during the visit.<br><br>
+</details>
+
+<details>
+<summary><b>Yearly inspections.</b> What is due, point by point, and the logbook, which the program puts together from what is written down during the visit.</summary>
+<br>
 
 https://github.com/user-attachments/assets/c829db66-779b-4713-917b-e6aa80f38109
 
-</td>
-</tr>
-</table>
+</details>
 
 <sub>The real app on a local copy, with an invented company, people and jobs. The sketch is a sample made for the demo, in the style of the ones that come from site. No AI model runs live in these videos: the screens and the documents come from the real app, and the AI's part was prepared beforehand. They show how people work with it, not how long it takes or how often it is right.</sub>
 

@@ -25,34 +25,35 @@
 
 ## Míralo funcionando
 
-Cuatro vídeos de menos de 35 segundos. No hace falta sonido.
+Cuatro vídeos de menos de 35 segundos. No hace falta sonido. Pulsa un título para abrir su vídeo.
 
-<table>
-<tr>
-<td width="50%" valign="top"><b>Del boceto al plano</b><br>Entra un boceto, sale el esquema en limpio y cada duda queda señalada.<br><br>
+**Del boceto al plano.** Entra un boceto, sale el esquema en limpio y cada duda queda señalada.
 
 https://github.com/user-attachments/assets/2b013f45-2bd3-4f8e-8273-c377749ee9ec
 
-</td>
-<td width="50%" valign="top"><b>De la nota de voz al presupuesto</b><br>Un audio desde la obra se convierte en un borrador, con los precios que hay que repasar.<br><br>
+<details>
+<summary><b>De la nota de voz al presupuesto.</b> Un audio desde la obra se convierte en un borrador, con los precios que hay que repasar.</summary>
+<br>
 
 https://github.com/user-attachments/assets/ecabf5b5-8522-4aec-b173-584c0bf7bd7e
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><b>Los impresos oficiales</b><br>Los rellena el programa, y dice de dónde sale cada dato.<br><br>
+</details>
+
+<details>
+<summary><b>Los impresos oficiales.</b> Los rellena el programa, y dice de dónde sale cada dato.</summary>
+<br>
 
 https://github.com/user-attachments/assets/277e5a6e-7f57-478d-81d7-78510d3e6a30
 
-</td>
-<td width="50%" valign="top"><b>Las revisiones anuales</b><br>Qué toca, punto por punto, y el libro de registro, que el programa prepara con lo que se apunta en la visita.<br><br>
+</details>
+
+<details>
+<summary><b>Las revisiones anuales.</b> Qué toca, punto por punto, y el libro de registro, que el programa prepara con lo que se apunta en la visita.</summary>
+<br>
 
 https://github.com/user-attachments/assets/8a514195-5317-409a-b130-81855171109c
 
-</td>
-</tr>
-</table>
+</details>
 
 <sub>La aplicación real en una copia local, con empresa, personas y obras inventadas. El boceto es una muestra hecha para la demo, al estilo de los que llegan de obra. En estos vídeos no hay ningún modelo de IA trabajando en directo: las pantallas y los documentos son los de la aplicación real, y la parte de la IA estaba preparada de antes. Enseñan cómo se trabaja, no cuánto tarda ni cuánto acierta.</sub>
 

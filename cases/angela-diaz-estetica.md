@@ -22,46 +22,51 @@
 
 ## See it working
 
-Six videos of under 35 seconds. No sound needed.
+Six videos of under 35 seconds. No sound needed. Press a title to open its video.
 
-<table>
-<tr>
-<td width="50%" valign="top"><b>Just ask</b><br>She asks in her own words, the assistant warns of a clash, she picks another time and confirms.<br><br>
+**Just ask.** She asks in her own words, the assistant warns of a clash, she picks another time and confirms.
 
 https://github.com/user-attachments/assets/54afb69f-d9da-4563-99f3-ce93bbec668b
 
-</td>
-<td width="50%" valign="top"><b>The program decides</b><br>Someone confirms an impossible appointment. The rules stop it, not the AI.<br><br>
+<details>
+<summary><b>The program decides.</b> Someone confirms an impossible appointment. The rules stop it, not the AI.</summary>
+<br>
 
 https://github.com/user-attachments/assets/20920fa3-b780-4b3b-91f2-e2102fcbca2e
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><b>A trick that does not work</b><br>An instruction hidden in a message, and a fake technician.<br><br>
+</details>
+
+<details>
+<summary><b>A trick that does not work.</b> An instruction hidden in a message, and a fake technician.</summary>
+<br>
 
 https://github.com/user-attachments/assets/01f33c5a-8e6c-4a89-8240-4850df000877
 
-</td>
-<td width="50%" valign="top"><b>From paper to client card</b><br>A photo of a paper card. The assistant fills in the client card and she confirms it.<br><br>
+</details>
+
+<details>
+<summary><b>From paper to client card.</b> A photo of a paper card. The assistant fills in the client card and she confirms it.</summary>
+<br>
 
 https://github.com/user-attachments/assets/1d79d213-c220-41ff-ac3a-3a3abb7cde57
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><b>Who to write to</b><br>The day's list, with each WhatsApp already written.<br><br>
+</details>
+
+<details>
+<summary><b>Who to write to.</b> The day's list, with each WhatsApp already written.</summary>
+<br>
 
 https://github.com/user-attachments/assets/5a4fd1bb-58f1-4e65-8467-68c0574b5cfd
 
-</td>
-<td width="50%" valign="top"><b>The centre on a phone</b><br>The day, the diary and the clients.<br><br>
+</details>
+
+<details>
+<summary><b>The centre on a phone.</b> The day, the diary and the clients.</summary>
+<br>
 
 https://github.com/user-attachments/assets/bae591da-c814-4c02-88e8-9b652ab914d8
 
-</td>
-</tr>
-</table>
+</details>
 
 <sub>The real app on a local copy, with invented people, appointments and amounts. Where the assistant speaks, the words are a real AI model's, answering the exact request the app builds. We recorded the replies separately and played them back in the app.</sub>
 
@@ -128,7 +133,7 @@ To answer, the assistant sends text, and the photo if there is one, to an extern
 
 - **Stack:** Python and FastAPI, SQLite, React with TypeScript as an installable app, Claude models (a larger one for conversation, a small one for short messages), packaged with Docker.
 - **The assistant never writes to the database directly.** It can only propose actions from a closed list of 66 types. The server validates each one with the permissions of the person speaking. By default each is confirmed with one tap. Nine small types, such as creating an appointment or a label, can run without asking if the person turns that on. Moving or cancelling appointments, editing a client's data, and anything to do with health or money always needs confirming. Almost everything applied can be undone for a limited time. The exceptions are a notice to support and anything that has moved on since, such as a new appointment that has already been paid for.
-- **A shield against manipulation.** Text inside a photo or a stored note is treated as data. Automated tests cover the server side of the shield. A separate set of requests, a little over half of them attacks, is run by hand against the real model. In the last run on record, in pre-production on 9 December 2026, a week before version 1.7, 48 of 49 passed; the one that failed leaked nothing. We treat that as a smoke test, not a guarantee.
+- **A shield against manipulation.** Text inside a photo or a stored note is treated as data. Automated tests cover the server side of the shield. A separate set of requests, a little over half of them attacks, is run by hand against the real model. In the last run on record, on the test copy on 9 December 2026, a week before version 1.7, 48 of 49 passed; the one that failed leaked nothing. We treat that as a smoke test, not a guarantee.
 - **Two environments.** Every change is tried on a separate copy before the centre sees it.
 - **Tests:** 1,191 automated tests in version 1.7, covering permissions, money that must not be counted twice, and attacks on the assistant.
 - **Did the new skills help?** We compared the new version of the assistant with the previous one on 17 everyday requests, outside the app, one pass each, graded blind by another AI model: 51 out of 54 for the new one, 44 out of 54 for the previous one. Nine requests scored full marks with both. It is a small internal evaluation, not an external benchmark.
@@ -149,7 +154,7 @@ To answer, the assistant sends text, and the photo if there is one, to an extern
 - The first version, including the first assistant, and the overall design.
 - The first version of the till, the gift cards and the prepaid session packs, and the speech-to-text engine.
 - The security architecture and data protection (encrypted health notes and chat).
-- Deployment, the pre-production environment, monitoring and alerts.
+- Deployment, the test copy, monitoring and alerts.
 - Visual design, the Instagram integration, the improvement panel.
 
 For those who read code: 152 of the 291 commits on the production branch are mine, merges included.

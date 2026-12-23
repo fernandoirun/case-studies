@@ -22,46 +22,51 @@
 
 ## Míralo funcionando
 
-Seis vídeos de menos de 35 segundos. No hace falta sonido.
+Seis vídeos de menos de 35 segundos. No hace falta sonido. Pulsa un título para abrir su vídeo.
 
-<table>
-<tr>
-<td width="50%" valign="top"><b>Pídeselo</b><br>Se lo pide a su manera, el asistente avisa de un choque, ella cambia la hora y confirma.<br><br>
+**Pídeselo.** Se lo pide a su manera, el asistente avisa de un choque, ella cambia la hora y confirma.
 
 https://github.com/user-attachments/assets/7000e079-575c-454d-9e92-0ddd0a165a05
 
-</td>
-<td width="50%" valign="top"><b>El programa decide</b><br>Alguien confirma una cita imposible. La frenan las reglas, no la IA.<br><br>
+<details>
+<summary><b>El programa decide.</b> Alguien confirma una cita imposible. La frenan las reglas, no la IA.</summary>
+<br>
 
 https://github.com/user-attachments/assets/f01917fb-0e3e-4444-af3e-d50a760acdcf
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><b>Un engaño que no cuela</b><br>Una orden escondida en un mensaje y un falso técnico.<br><br>
+</details>
+
+<details>
+<summary><b>Un engaño que no cuela.</b> Una orden escondida en un mensaje y un falso técnico.</summary>
+<br>
 
 https://github.com/user-attachments/assets/88895d1e-74fd-4db6-b622-ffb5ff6c4c19
 
-</td>
-<td width="50%" valign="top"><b>Del papel a la ficha</b><br>Una foto de la ficha de papel. El asistente la pasa a limpio y ella la confirma.<br><br>
+</details>
+
+<details>
+<summary><b>Del papel a la ficha.</b> Una foto de la ficha de papel. El asistente la pasa a limpio y ella la confirma.</summary>
+<br>
 
 https://github.com/user-attachments/assets/9cc66739-2439-4b02-bed6-96abe5f74aed
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><b>A quién escribir</b><br>La lista del día, con cada WhatsApp ya escrito.<br><br>
+</details>
+
+<details>
+<summary><b>A quién escribir.</b> La lista del día, con cada WhatsApp ya escrito.</summary>
+<br>
 
 https://github.com/user-attachments/assets/d6f7264c-e00b-4b62-b19f-8644398aafc6
 
-</td>
-<td width="50%" valign="top"><b>El centro en el móvil</b><br>El día, la agenda y las clientas.<br><br>
+</details>
+
+<details>
+<summary><b>El centro en el móvil.</b> El día, la agenda y las clientas.</summary>
+<br>
 
 https://github.com/user-attachments/assets/afdac0c9-ebf9-4b2c-afe3-d444c5b22760
 
-</td>
-</tr>
-</table>
+</details>
 
 <sub>La aplicación real en una copia local, con personas, citas e importes inventados. Donde habla el asistente, las palabras son de un modelo de IA real, que contesta a la petición exacta que prepara la aplicación. Grabamos las respuestas aparte y las reproducimos en la aplicación.</sub>
 
