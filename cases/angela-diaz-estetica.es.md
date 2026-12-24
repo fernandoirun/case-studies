@@ -3,7 +3,7 @@
 # Ángela Díaz Estética: del papel a una aplicación
 
 **Cliente:** Ángela Díaz · Belleza y Medicina Estética, un centro de belleza y medicina estética cerca de Madrid.  
-**Estado:** ya está en manos del centro, y sigue en desarrollo. La versión 1.0 se entregó el 24 de noviembre de 2026; la versión 1.7 es del 16 de diciembre de 2026.  
+**Estado:** en marcha. El centro ya trabaja con ella a diario, y la seguimos desarrollando. La versión 1.0 se entregó el 24 de noviembre de 2026; la versión 1.7 es del 16 de diciembre de 2026.  
 **Equipo:** Fernando Irún y Daniel Alarcón (Legium).
 
 <p>
@@ -151,10 +151,10 @@ Para quien lea código: 152 de los 291 commits de la rama de producción son mí
 
 Lo que podemos afirmar hoy:
 
+- **El centro ya trabaja con la aplicación a diario, y está dando buen resultado.** La agenda, las fichas y los números del mes, que estaban en papel, se llevan ahora desde el móvil. La lista de a quién escribir sale con cada mensaje redactado.
 - La versión 1.0 se entregó al centro el 24 de noviembre de 2026. Después salieron siete versiones más, con fecha del 1 al 16 de diciembre, algunas a partir de peticiones de la propia dueña.
-- La agenda, las fichas y los números del mes, que estaban en papel, ya se pueden llevar desde el móvil. La lista de a quién escribir sale con cada mensaje redactado.
 
-Lo que todavía no podemos afirmar: horas ahorradas, clientes recuperados ni cuánto lo usa el equipo. Publicaremos cifras cuando haya un trimestre completo de uso real detrás.
+Lo que todavía no podemos afirmar: cuántas horas ahorra ni cuántos clientes recupera. No lo hemos medido. Publicaremos cifras cuando haya un trimestre completo de uso detrás.
 
 ## Lo que aprendí
 

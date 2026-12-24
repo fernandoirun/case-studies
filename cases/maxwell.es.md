@@ -3,7 +3,7 @@
 # Maxwell: la oficina técnica de una instaladora eléctrica
 
 **Cliente:** MAXWELL, S.L., una empresa familiar de instalaciones eléctricas de Madrid, en activo desde 1974. Primer cliente de Legium.  
-**Estado:** en uso. La herramienta de esquemas funciona desde julio de 2026 y la aplicación web completa desde septiembre de 2026.  
+**Estado:** en marcha y en uso por la oficina. La herramienta de esquemas funciona desde julio de 2026 y la aplicación web completa desde septiembre de 2026.  
 **Equipo:** construida y dirigida por Daniel Alarcón. Fernando Irún en los presupuestos de mantenimiento, la documentación y la parte comercial.
 
 <p>
@@ -110,7 +110,7 @@ Es un trabajo cualificado envuelto en horas de reescribir.
 
 Lo que podemos afirmar hoy:
 
-- La oficina usa la aplicación, y recibe mejoras casi todas las semanas. Tomó el relevo de nuestra propia versión anterior para Windows, congelada en septiembre de 2026.
+- **La oficina trabaja con la aplicación, y está dando buen resultado.** Recibe mejoras casi todas las semanas, y tomó el relevo de nuestra propia versión anterior para Windows, congelada en septiembre de 2026.
 - Un boceto a mano se convierte en un esquema limpio en minutos (unos tres cuando lo medimos, con un modelo anterior), revisado por una persona.
 - En móvil, las páginas cargaban cerca de un 24 % más rápido tras la optimización de noviembre de 2026, según nuestra propia medición.
 

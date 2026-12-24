@@ -3,7 +3,7 @@
 # Maxwell: an electrical installer's technical office
 
 **Client:** MAXWELL, S.L., a family electrical installation company in Madrid, working since 1974. Legium's first client.  
-**Status:** in use. The diagram tool has run since July 2026 and the full web app since September 2026.  
+**Status:** live and in use by the office. The diagram tool has run since July 2026 and the full web app since September 2026.  
 **Team:** built and led by Daniel Alarcón. Fernando Irún on maintenance quoting, documentation and the commercial side.
 
 <p>
@@ -110,7 +110,7 @@ It is skilled work wrapped in hours of retyping.
 
 What we can state today:
 
-- The office uses the app, and it gets improvements most weeks. It took over from our own earlier Windows version, frozen in September 2026.
+- **The office works with the app, and it is going well.** It gets improvements most weeks, and it took over from our own earlier Windows version, frozen in September 2026.
 - A hand sketch becomes a clean diagram in minutes (about three when measured, with an earlier model), reviewed by a person.
 - On mobile, pages loaded about 24% faster after the November 2026 optimisation, by our own measurement.
 

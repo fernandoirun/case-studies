@@ -2,11 +2,11 @@
 
 # Casos de estudio
 
-Proyectos reales de [Legium](https://legium.studio), el estudio de automatización que cofundé con [Daniel Alarcón](https://github.com/DAJA24). Cogemos el trabajo repetitivo que una pyme hace cada semana y construimos el software que lo deja preparado, con una persona que decide todo lo que importa. **[Qué es Legium y cómo trabajamos](cases/legium.es.md)**.
+Proyectos reales de [Legium](https://legium.studio), el estudio de automatización que fundé con [Daniel Alarcón](https://github.com/DAJA24). Cogemos el trabajo repetitivo que una pyme hace cada semana y construimos el software que lo deja preparado, con una persona que decide todo lo que importa. **[Qué es Legium y cómo trabajamos](cases/legium.es.md)**.
 
 Cada caso cuenta el problema, lo que construimos, cómo está montado (con un dibujo en las aplicaciones), qué hice yo y qué hizo Daniel, y qué podemos decir (y qué no) sobre los resultados.
 
-- **[Ángela Díaz Estética](cases/angela-diaz-estetica.es.md)**. Centro de belleza y medicina estética. Entregada, todavía en desarrollo. La hacemos juntos Daniel y yo. *Mi parte:* el asistente, WhatsApp, las respuestas habladas y las versiones.
+- **[Ángela Díaz Estética](cases/angela-diaz-estetica.es.md)**. Centro de belleza y medicina estética. En uso a diario, y la seguimos desarrollando. La hacemos juntos Daniel y yo. *Mi parte:* el asistente, WhatsApp, las respuestas habladas y las versiones.
 - **[Maxwell](cases/maxwell.es.md)**. Instaladora eléctrica, oficina técnica. En uso desde julio de 2026. *Mi parte:* presupuestos de mantenimiento, documentación y parte comercial.
 - **[Mesa de compras de un departamento de instituto de FP](cases/purchasing-desk.es.md)**. Instituto de FP. En uso. *Mi parte:* algunos de los primeros flujos de automatización.
 - **[Nexo, el back office propio de Legium](cases/nexo.es.md)**. Herramienta interna. En uso diario. *Mi parte:* resumen diario, respuestas de correo preparadas (aún sin unir) y arreglos del bloqueo y de las demos de voz.

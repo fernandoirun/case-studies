@@ -3,7 +3,7 @@
 # Ángela Díaz Estética: from paper to an app
 
 **Client:** Ángela Díaz · Belleza y Medicina Estética, a beauty and aesthetic medicine centre near Madrid.  
-**Status:** in the centre's hands, and still in development. Version 1.0 was delivered on 24 November 2026; version 1.7 is dated 16 December 2026.  
+**Status:** live. The centre already works with it every day, and we keep developing it. Version 1.0 was delivered on 24 November 2026; version 1.7 is dated 16 December 2026.  
 **Team:** Fernando Irún and Daniel Alarcón (Legium).
 
 <p>
@@ -151,10 +151,10 @@ For those who read code: 152 of the 291 commits on the production branch are min
 
 What we can state today:
 
+- **The centre already works with the app every day, and it is going well.** The diary, the client cards and the month's numbers, which used to live on paper, are now handled from a phone. The list of who to write to comes with each message already drafted.
 - Version 1.0 was delivered to the centre on 24 November 2026. Seven more releases followed, dated 1 to 16 December, some of them built from the owner's own requests.
-- The diary, the client cards and the month's numbers, which used to live on paper, can now be handled from a phone. The list of who to write to comes with each message already drafted.
 
-What we cannot state yet: hours saved, clients recovered or how much the team uses it. We will publish figures once there is a full quarter of real use behind them.
+What we cannot state yet: how many hours it saves or how many clients it brings back. We have not measured it. We will publish figures once there is a full quarter of use behind them.
 
 ## What I learned
 

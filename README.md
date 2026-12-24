@@ -2,11 +2,11 @@
 
 # Case studies
 
-Real projects from [Legium](https://legium.studio), the automation studio I co-founded with [Daniel Alarcón](https://github.com/DAJA24). We take the repetitive work a small business does every week and build the software that prepares it, with a person deciding on everything that matters. **[What Legium is and how we work](cases/legium.md)**.
+Real projects from [Legium](https://legium.studio), the automation studio I founded with [Daniel Alarcón](https://github.com/DAJA24). We take the repetitive work a small business does every week and build the software that prepares it, with a person deciding on everything that matters. **[What Legium is and how we work](cases/legium.md)**.
 
 Each case covers the problem, what we built, how it is put together (with a diagram for the apps), what I did and what Daniel did, and what we can and cannot yet say about results.
 
-- **[Ángela Díaz Estética](cases/angela-diaz-estetica.md)**. Beauty and aesthetic medicine centre. Delivered, still in development. Built together with Daniel. *My part:* the assistant, WhatsApp, spoken replies and releases.
+- **[Ángela Díaz Estética](cases/angela-diaz-estetica.md)**. Beauty and aesthetic medicine centre. In daily use, and we keep developing it. Built together with Daniel. *My part:* the assistant, WhatsApp, spoken replies and releases.
 - **[Maxwell](cases/maxwell.md)**. Electrical installer, technical office. In use since July 2026. *My part:* maintenance quoting, documentation and commercial side.
 - **[Purchasing desk for a school department](cases/purchasing-desk.md)**. Vocational school. In use. *My part:* some of the early automation flows.
 - **[Nexo, Legium's own back office](cases/nexo.md)**. Internal tool. In daily use. *My part:* daily summary, prepared email replies (not merged yet), fixes to the app lock and voice demos.
