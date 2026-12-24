@@ -53,15 +53,12 @@ The fingerprint and face sign-in, the app lock and the voice demos already exist
 
 ## How it is put together
 
-```
- phone / desktop (installable web app, two-factor sign-in)
-        │
-        ▼
- API ──► database with full-text search (daily backups)
-  │
-  ├──► assistant (tools scoped per question, answers cite sources)
-  └──► notifications
-```
+<picture>
+  <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/nexo-en-dark.png">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/nexo-en-dark-mobile.png">
+  <source media="(max-width: 600px)" srcset="../assets/diagrams/nexo-en-light-mobile.png">
+  <img src="../assets/diagrams/nexo-en-light.png" alt="Daniel and Fernando sign in with two factors to a web app. An API serves projects, decisions, tasks and clients from a database with full-text search and daily backups. The assistant uses only the tools it needs, asks an AI model to write the answer and cites its sources. A daily summary and the notifications say what is waiting for someone.">
+</picture>
 
 - **Stack:** Python and FastAPI, SQLite, React with TypeScript, Claude models for the assistant, Gemini Live for the live voice demos, Docker.
 - **Tests:** more than 1,700 backend test functions across the whole project (counted in the code, December 2026).

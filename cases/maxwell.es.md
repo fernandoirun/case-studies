@@ -83,23 +83,12 @@ Es un trabajo cualificado envuelto en horas de reescribir.
 
 ## Cómo está montado
 
-```
- aplicación web (Dirección · Oficina · Obra)
-        │
-        ▼
- ┌──────────────────────┐      ┌────────────────────────┐
- │ web                  │◄────►│ worker                 │
- │ obras · presupuestos │      │ ejecuta las tareas     │
- │ trámites · roles     │      │ del asistente          │
- └──────────▲───────────┘      └───────────┬────────────┘
-            │                              │ acceso limitado
-            │ registro de esquemas         ▼
-            │                  control de acceso ──► modelo de lenguaje
- ┌──────────┴───────────┐
- │ bot de esquemas      │
- │ servicio aparte      │──► PDF + DXF ──► lo revisa una persona
- └──────────────────────┘
-```
+<picture>
+  <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/maxwell-es-dark.png">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/maxwell-es-dark-mobile.png">
+  <source media="(max-width: 600px)" srcset="../assets/diagrams/maxwell-es-light-mobile.png">
+  <img src="../assets/diagrams/maxwell-es-light.png" alt="Un boceto, una foto o una nota de voz llega desde la obra a la aplicación web. El asistente trabaja aparte, detrás de un control de acceso con una lista limitada de herramientas. Los bocetos van a un servicio propio: el modelo de IA los lee y el motor de planos dibuja la geometría exacta. Una persona repasa las dudas y aprueba, y sale el plano en PDF y DXF.">
+</picture>
 
 - **Stack:** Python, un motor de diagramas propio, Docker y Claude como modelo principal.
 - **El asistente está pensado para salir lo menos posible.** Su acceso a internet pasa por un control, las búsquedas se revisan antes por si llevan datos personales y el modelo arranca con una lista limitada de herramientas. Ninguna de esas capas basta sola.

@@ -83,23 +83,12 @@ It is skilled work wrapped in hours of retyping.
 
 ## How it is put together
 
-```
- web app (Management · Office · Site)
-        │
-        ▼
- ┌──────────────────────┐      ┌────────────────────────┐
- │ web                  │◄────►│ worker                 │
- │ jobs · quotes ·      │      │ runs the assistant's   │
- │ paperwork · roles    │      │ tasks                  │
- └──────────▲───────────┘      └───────────┬────────────┘
-            │                              │ restricted access
-            │ diagram records              ▼
-            │                  access control ──► language model
- ┌──────────┴───────────┐
- │ diagram bot          │
- │ separate service     │──► PDF + DXF ──► a person reviews it
- └──────────────────────┘
-```
+<picture>
+  <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/maxwell-en-dark.png">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/maxwell-en-dark-mobile.png">
+  <source media="(max-width: 600px)" srcset="../assets/diagrams/maxwell-en-light-mobile.png">
+  <img src="../assets/diagrams/maxwell-en-light.png" alt="A sketch, a photo or a voice note arrives from the site in the web app. The assistant works apart, behind an access control with a limited list of tools. Sketches go to a service of their own: the AI model reads them and the diagram engine draws the exact geometry. A person settles the doubts and approves, and the diagram goes out in PDF and DXF.">
+</picture>
 
 - **Stack:** Python, our own diagram engine, Docker, and Claude as the main model.
 - **The assistant is designed to reach out as little as possible.** Its internet access goes through a control, searches are checked first for personal data, and the model starts with a restricted list of tools. None of those layers is enough on its own.

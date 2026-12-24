@@ -44,15 +44,12 @@ Una mesa de correo con un asistente.
 
 ## Cómo está montado
 
-```
- buzón ──► clasificar ──► ¿qué compra? ¿qué paso?
-                               │
-                               ▼
-                 borrador de respuesta / hoja de pedido / fila de la hoja de cálculo
-                               │
-                               ▼
-                 quien lleva la jefatura revisa y envía
-```
+<picture>
+  <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/purchasing-es-dark.png">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/purchasing-es-dark-mobile.png">
+  <source media="(max-width: 600px)" srcset="../assets/diagrams/purchasing-es-light-mobile.png">
+  <img src="../assets/diagrams/purchasing-es-light.png" alt="Llega un correo al buzón. El modelo lo clasifica: qué compra y qué paso. La hoja del curso tiene un código por artículo. El modelo prepara un borrador de correo o una hoja de pedido. Jefatura lo lee y pulsa Enviar. El programa comprueba que es el mismo borrador que se ha leído y sale el correo.">
+</picture>
 
 - **Stack:** Python con su propio servidor web pequeño, Claude como modelo, Whisper para el dictado y copias de seguridad nocturnas.
 - **Historia:** empezó como una cadena de flujos de n8n con un chatbot y su núcleo pasó a una aplicación web en Python cuando el proceso estuvo claro.

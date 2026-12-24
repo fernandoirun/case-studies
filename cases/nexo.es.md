@@ -53,15 +53,12 @@ La entrada con huella o cara, el bloqueo y las demos de voz ya existían, y las 
 
 ## Cómo está montado
 
-```
- móvil / escritorio (aplicación web instalable, acceso con doble factor)
-        │
-        ▼
- API ──► base de datos con búsqueda de texto completo (copias diarias)
-  │
-  ├──► asistente (herramientas acotadas por pregunta, las respuestas citan fuentes)
-  └──► notificaciones
-```
+<picture>
+  <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/nexo-es-dark.png">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/nexo-es-dark-mobile.png">
+  <source media="(max-width: 600px)" srcset="../assets/diagrams/nexo-es-light-mobile.png">
+  <img src="../assets/diagrams/nexo-es-light.png" alt="Daniel y Fernando entran con doble factor en una aplicación web. Una API sirve proyectos, decisiones, tareas y clientes desde una base de datos con búsqueda de texto y copias diarias. El asistente usa solo las herramientas que necesita, le pide a un modelo de IA que redacte la respuesta y cita de dónde sale. Un resumen diario y los avisos dicen qué espera a alguien.">
+</picture>
 
 - **Stack:** Python y FastAPI, SQLite, React con TypeScript, modelos Claude para el asistente, Gemini Live para las demos de voz en directo, Docker.
 - **Pruebas:** más de 1.700 funciones de prueba de backend en todo el proyecto (contadas en el código, diciembre de 2026).

@@ -111,27 +111,15 @@ To answer, the assistant sends text, and the photo if there is one, to an extern
 
 ## How it is put together
 
-```
- phone (installable web app)
-        │
-        ▼
- ┌────────────────────────────────────────────┐
- │ API                                         │
- │  one permissions gate: who sees what        │
- │  diary · clients · till · numbers           │
- │                                             │
- │  Angi ──► proposes an action from a         │
- │           closed list ──► person confirms   │
- │                           (and can undo)    │
- └───────┬───────────────────────┬─────────────┘
-         │                       │
-   database (health        language model
-   notes encrypted)        (daily cap; the app
-                           keeps working by hand
-                           if the model is down)
-```
+<picture>
+  <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/angela-en-dark.png">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/angela-en-dark-mobile.png">
+  <source media="(max-width: 600px)" srcset="../assets/diagrams/angela-en-light-mobile.png">
+  <img src="../assets/diagrams/angela-en-light.png" alt="The team talks, types or sends a photo. One gate checks who sees what. The assistant, Angi, gathers just enough to ask an AI model outside the app, which only proposes. The proposal is checked against a closed list of 66 actions, by default a person confirms it with one tap, it reaches the centre's data and it is written in a chained log.">
+</picture>
 
 - **Stack:** Python and FastAPI, SQLite, React with TypeScript as an installable app, Claude models (a larger one for conversation, a small one for short messages), packaged with Docker.
+- **If the model does not answer, the app still works by hand.** And its use has a daily cap.
 - **The assistant never writes to the database directly.** It can only propose actions from a closed list of 66 types. The server validates each one with the permissions of the person speaking. By default each is confirmed with one tap. Nine small types, such as creating an appointment or a label, can run without asking if the person turns that on. Moving or cancelling appointments, editing a client's data, and anything to do with health or money always needs confirming. Almost everything applied can be undone for a limited time. The exceptions are a notice to support and anything that has moved on since, such as a new appointment that has already been paid for.
 - **A shield against manipulation.** Text inside a photo or a stored note is treated as data. Automated tests cover the server side of the shield. A separate set of requests, a little over half of them attacks, is run by hand against the real model. In the last run on record, on the test copy on 9 December 2026, a week before version 1.7, 48 of 49 passed; the one that failed leaked nothing. We treat that as a smoke test, not a guarantee.
 - **Two environments.** Every change is tried on a separate copy before the centre sees it.

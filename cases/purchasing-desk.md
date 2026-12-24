@@ -44,15 +44,12 @@ A mail desk with an assistant.
 
 ## How it is put together
 
-```
- mailbox ──► classify ──► which purchase? which step?
-                               │
-                               ▼
-                 draft reply / order sheet / spreadsheet row
-                               │
-                               ▼
-                 the department head reviews and sends
-```
+<picture>
+  <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/purchasing-en-dark.png">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/purchasing-en-dark-mobile.png">
+  <source media="(max-width: 600px)" srcset="../assets/diagrams/purchasing-en-light-mobile.png">
+  <img src="../assets/diagrams/purchasing-en-light.png" alt="An email arrives in the mailbox. The model sorts it: which purchase, which step. The year's sheet keeps one code per item. The model prepares an email draft or an order sheet. The department head reads it and presses Send. The program checks it is the same draft that was read and the email goes out.">
+</picture>
 
 - **Stack:** Python with its own small web server, Claude as the model, Whisper for dictation, nightly backups.
 - **History:** it started as a chain of n8n flows with a chat bot, and its core moved to a Python web app once the process was clear.

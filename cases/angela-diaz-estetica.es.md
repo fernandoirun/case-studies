@@ -111,27 +111,15 @@ Para contestar, el asistente envía a un modelo de IA externo el texto y, si se 
 
 ## Cómo está montado
 
-```
- móvil (aplicación web instalable)
-        │
-        ▼
- ┌─────────────────────────────────────────────┐
- │ API                                         │
- │  una sola puerta de permisos: quién ve qué  │
- │  agenda · clientes · caja · números         │
- │                                             │
- │  Angi ──► propone una acción de una lista   │
- │           cerrada ──► una persona confirma  │
- │                       (y puede deshacer)    │
- └───────┬───────────────────────┬─────────────┘
-         │                       │
-   base de datos           modelo de lenguaje
-   (notas de salud         (con tope diario; la app
-   cifradas)               sigue funcionando a mano
-                           si el modelo no responde)
-```
+<picture>
+  <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/angela-es-dark.png">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/angela-es-dark-mobile.png">
+  <source media="(max-width: 600px)" srcset="../assets/diagrams/angela-es-light-mobile.png">
+  <img src="../assets/diagrams/angela-es-light.png" alt="El equipo habla, escribe o manda una foto. Una sola puerta comprueba quién ve qué. El asistente, Angi, junta lo justo para preguntar a un modelo de IA que está fuera de la aplicación y solo propone. La propuesta se comprueba con una lista cerrada de 66 acciones, por defecto una persona la confirma con un toque, llega a los datos del centro y queda en un registro encadenado.">
+</picture>
 
 - **Stack:** Python y FastAPI, SQLite, React con TypeScript como aplicación instalable, modelos Claude (uno más grande para la conversación y uno pequeño para mensajes cortos), empaquetado con Docker.
+- **Si el modelo no responde, la aplicación sigue funcionando a mano.** Y su uso tiene un tope diario.
 - **El asistente nunca escribe directamente en la base de datos.** Solo puede proponer acciones de una lista cerrada de 66 tipos. El servidor valida cada una con los permisos de quien habla. Por defecto, cada una se confirma con un toque. Nueve tipos pequeños, como crear una cita o una etiqueta, pueden hacerse sin preguntar si la persona lo activa. Mover o anular citas, cambiar los datos de una clienta y todo lo que toque salud o dinero se confirma siempre. Casi todo lo aplicado se puede deshacer durante un tiempo limitado. Las excepciones son un aviso a soporte y lo que ya ha seguido adelante, como una cita nueva que ya se ha cobrado.
 - **Un escudo contra la manipulación.** El texto que aparece dentro de una foto o de un apunte guardado se trata como datos. Las pruebas automáticas cubren la parte del escudo que vive en el servidor. Aparte, una batería de peticiones, algo más de la mitad ataques, se lanza a mano contra el modelo real. En la última pasada anotada, en la copia de pruebas el 9 de diciembre de 2026, una semana antes de la versión 1.7, salieron bien 48 de 49; en la que falló no se escapó nada. Lo tratamos como una prueba rápida, no como una garantía.
 - **Dos entornos.** Cada cambio se prueba en una copia aparte antes de que lo vea el centro.

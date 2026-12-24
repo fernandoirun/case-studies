@@ -2,13 +2,13 @@
 
 # Case studies
 
-Real projects from [Legium](https://legium.studio), the automation studio I co-founded with [Daniel Alarcón](https://github.com/DAJA24). We take the repetitive work a small business does every week and build the software that prepares it, with a person deciding on everything that matters.
+Real projects from [Legium](https://legium.studio), the automation studio I co-founded with [Daniel Alarcón](https://github.com/DAJA24). We take the repetitive work a small business does every week and build the software that prepares it, with a person deciding on everything that matters. **[What Legium is and how we work](cases/legium.md)**.
 
-Each case covers the problem, what we built, how it is put together, what I did and what Daniel did, and what we can and cannot yet say about results.
+Each case covers the problem, what we built, how it is put together (with a diagram for the apps), what I did and what Daniel did, and what we can and cannot yet say about results.
 
 - **[Ángela Díaz Estética](cases/angela-diaz-estetica.md)**. Beauty and aesthetic medicine centre. Delivered, still in development. Built together with Daniel. *My part:* the assistant, WhatsApp, spoken replies and releases.
 - **[Maxwell](cases/maxwell.md)**. Electrical installer, technical office. In use since July 2026. *My part:* maintenance quoting, documentation and commercial side.
-- **[Purchasing desk for a school department](cases/purchasing-desk.md)**. Vocational school. In use. *My part:* the first automation flows.
+- **[Purchasing desk for a school department](cases/purchasing-desk.md)**. Vocational school. In use. *My part:* some of the early automation flows.
 - **[Nexo, Legium's own back office](cases/nexo.md)**. Internal tool. In daily use. *My part:* daily summary, prepared email replies (not merged yet), fixes to the app lock and voice demos.
 - **[legium.studio](cases/legium-studio.md)**. Public website. Live. *My part:* search and AI-assistant visibility, first version of the trade pages.
 
@@ -39,6 +39,7 @@ The client work is private, so these are the public repositories that show how I
 
 - [husk](https://github.com/fernandoirun/husk): a minimal agent kernel with a sandbox, safety caps and an audit trail.
 - [husksec](https://github.com/fernandoirun/husksec): a security layer on husk where scope is the authorisation boundary.
+- [self-hosted-automation-stack](https://github.com/fernandoirun/self-hosted-automation-stack): the same pattern built as a whole service, with n8n, Postgres, backups and alerts. One command brings it up.
 - [approval-inbox-agent](https://github.com/fernandoirun/approval-inbox-agent): the "agent prepares, a person approves" pattern from these cases, as a small tested demo.
 
 ## The pattern behind every case
