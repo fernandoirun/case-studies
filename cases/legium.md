@@ -1,16 +1,16 @@
 **[Leer en español](legium.es.md)** · [All cases](../README.md)
 
-# Legium: what it is and how we work
+# Legium: how we work
 
 [Legium](https://legium.studio) is an automation studio in Madrid. Two people, [Daniel Alarcón](https://github.com/DAJA24) and [Fernando Irún](https://github.com/fernandoirun), since 2026.
 
-**We take on the work nobody wants to do**, so the company can spend its time on its business and its customers. We do it with custom software. The quote that gets copied out at nine in the evening. The list of who to call back. The email with the invoice that has to go to three people.
+We take on the work nobody wants to do, so that the company has more time for its business and its customers. We do it with custom software, for things like quotes that have to be copied out in the evening, the list of who to call back or the email with the invoice that has to go to three people.
 
-## Who it is for
+## Clients
 
-A small business where the paperwork falls on somebody who has another job: the installer, the beauty centre, the person who runs a department. They don't need to know about technology. They need to tell us how their week goes.
+We work with small businesses where the paperwork falls on somebody who has another job: the installer, the beauty centre, the person who runs a department. They don't need to know about technology. We ask them to tell us how their week goes.
 
-## How an engagement works
+## Steps and price
 
 <picture>
   <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/legium-en-dark.png">
@@ -23,14 +23,14 @@ A small business where the paperwork falls on somebody who has another job: the 
 - The price is fixed before we start. Half at the start, half on delivery.
 - If a better AI comes out later, we test it with your work and, if it suits you, we swap it in.
 
-## What we don't give up
+## Rules
 
-1. **A person decides.** The assistant prepares. Sending, ordering, charging or touching health data waits for somebody to say yes.
-2. **If the AI fails, the work goes on.** The application still works by hand.
-3. **What comes from outside is data, not orders.** An email or a photo can contain a trap. We assume one will get through some day, so the assistant can't do anything important without permission.
-4. **We say what we don't know.** If something has not been measured, the case says so.
+1. The assistant only prepares things. Sending, ordering, charging or touching health data waits for a person to say yes.
+2. The application still works by hand if the AI fails.
+3. We don't trust what comes from outside. An email or a photo can contain a false instruction, and sooner or later one will get through, so the assistant can't do anything important without permission.
+4. If we don't know something or haven't measured it, the case says so.
 
-How that turns into software: [How I build AI agents](https://github.com/fernandoirun/how-i-build-ai-agents).
+The guide [How I build AI agents](https://github.com/fernandoirun/how-i-build-ai-agents) explains how we do this in the software.
 
 ## Who does what
 
@@ -40,9 +40,9 @@ How that turns into software: [How I build AI agents](https://github.com/fernand
 
 We build the beauty centre's app together.
 
-Each case says it in detail, because "we did it" explains nothing to whoever wants to know what each of us can do.
+Each case explains in detail who did what.
 
-## What we have done
+## Projects
 
 - **[Ángela Díaz Estética](angela-diaz-estetica.md)**. A beauty centre that ran on paper.
 - **[Maxwell](maxwell.md)**. An electrical installer's technical office.
@@ -50,4 +50,4 @@ Each case says it in detail, because "we did it" explains nothing to whoever wan
 - **[Nexo](nexo.md)**. The software for our own office, which we use every day.
 - **[legium.studio](legium-studio.md)**. The public website.
 
-**Does something here sound like your week?** To ask for a visit, write to legium@legium.studio, or start with the [ten questions before you let an agent in](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/docs/en/5-for-companies.md).
+If something like this happens in your company, write to legium@legium.studio to ask for a visit, or start with the [ten questions before you let an agent in](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/docs/en/5-for-companies.md).

@@ -2,7 +2,7 @@
 
 # Nexo: Legium's own back office
 
-**Client:** ourselves. Nexo is the internal app Legium runs on.  
+**Client:** Legium. Nexo is our own internal app.  
 **Status:** in daily use.  
 **Team:** designed and built mainly by Daniel Alarcón. Fernando Irún built two features, one of them not merged yet, and later fixes to the app lock and the voice demos.
 
@@ -15,18 +15,18 @@
 
 ## The problem
 
-A small studio with several clients loses things in the gaps: a decision made on a call, a client email that needs an answer, what each of us did yesterday. We wanted one place that holds every client project and follows the same method each time.
+In a small studio with several clients it is easy to lose track of decisions made on a call, client emails that need an answer or what each of us did the day before. We wanted one place that holds every client project and follows the same method each time.
 
-## What it does
+## Features
 
-- **Projects per client**, each with stages and checks, following Legium's method.
-- **Capture from the phone**: a note, a voice memo, a photo or a document goes straight into the right project. Voice is transcribed on our own server.
-- **Decisions, tasks and incidents**, with changes that need a person's authorisation.
-- **A security standard**: a written minimum that client systems are reviewed against.
-- **An internal assistant** that answers questions about a project and cites where each answer comes from.
-- **Clients and inbox** (a small CRM).
+- Projects per client, each with stages and checks, following Legium's method.
+- Capture from the phone: a note, a voice memo, a photo or a document goes straight into the right project. Voice is transcribed on our own server.
+- Decisions, tasks and incidents, with changes that need a person's authorisation.
+- A security standard, which is a written minimum that client systems are reviewed against.
+- An internal assistant that answers questions about a project and cites where each answer comes from.
+- Clients and inbox (a small CRM).
 
-## What I built
+## My part
 
 ### Daily summary
 
@@ -34,7 +34,7 @@ A small studio with several clients loses things in the gaps: a decision made on
   <img src="../assets/nexo/daily-summary.png" align="top" width="700" alt="The daily summary: what was done today and what is suggested for tomorrow, most urgent first">
 </p>
 
-One screen that answers "where are we?": what was done today across projects, what is waiting on someone, and suggested next steps for tomorrow, including client follow-ups from the CRM. Backend, page and tests. Nobody fills it in: it is built from what the app already records. Past days keep a snapshot of what was pending then. A later feature, the live team activity feed, reuses part of it.
+A screen with what was done today across projects, what is waiting on someone, and suggested next steps for tomorrow, including client follow-ups from the CRM. I did the backend, the page and the tests. It uses what the app already records, so we don't have to fill it in. Past days keep a snapshot of what was pending then. A later feature, the live team activity feed, reuses part of it.
 
 ### Email replies prepared by the assistant
 
@@ -48,8 +48,8 @@ The same idea, rebuilt from scratch as a public demo you can run: [approval-inbo
 
 The fingerprint and face sign-in, the app lock and the voice demos already existed, and Daniel built the demos. In December 2026 I worked on two problems:
 
-- **The lock interrupted running work.** For accounts that turn the lock on, coming back after a short absence asks for fingerprint, face or a code again, but work already running can continue for a limited time. The server enforces the limits, not only the screen.
-- **The voice agent sometimes went quiet.** In 2 of 12 test calls to one role in a demo, the model ended its turn without speaking or acting. The server now detects that and prompts it to answer, with a limit. In that demo, if the agent says "noted" without saving, the server saves the answer itself. Both cases have tests.
+- The lock interrupted running work. For accounts that turn the lock on, coming back after a short absence asks for fingerprint, face or a code again, but work already running can continue for a limited time. The server enforces these limits too.
+- The voice agent sometimes went quiet. In 2 of 12 test calls to one role in a demo, the model ended its turn without speaking or acting. The server now detects that and prompts it to answer, with a limit. In that demo, if the agent says "noted" without saving, the server saves the answer itself. Both cases have tests.
 
 ## How it is put together
 
@@ -67,9 +67,10 @@ The fingerprint and face sign-in, the app lock and the voice demos already exist
 
 **Daniel Alarcón** is the main author: the architecture, the method, the assistant, the publishing pipeline and most of the features.
 
-**Fernando Irún:** the daily summary, the prepared email replies (not merged yet) and the lock and voice fixes, with their documentation. 10 of the 1,121 commits in the main version carry my name. It is a small part of a large project, and it is the part described in detail above.
+**Fernando Irún:** the daily summary, the prepared email replies (not merged yet) and the lock and voice fixes, with their documentation. 10 of the 1,121 commits in the main version carry my name. It is a small part of a large project, the one described above.
 
-## What I learned
+## Conclusions
 
-- **Build your own tools with the same rules you sell.** Human approval before anything is sent applies to us too.
-- **Contributing to someone else's large codebase is its own discipline.** Read first, follow the existing patterns, bring tests.
+Nexo follows the same rule as the tools we make for clients: a person has to approve before anything is sent.
+
+To contribute to a large codebase written by someone else, first you have to read it, and then follow the patterns that are already there and add tests.

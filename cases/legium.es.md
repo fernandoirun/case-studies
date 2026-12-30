@@ -1,16 +1,16 @@
 **[Read in English](legium.md)** · [Todos los casos](../README.es.md)
 
-# Legium: qué es y cómo trabajamos
+# Legium: cómo trabajamos
 
 [Legium](https://legium.studio) es un estudio de automatización de Madrid. Somos dos, [Daniel Alarcón](https://github.com/DAJA24) y [Fernando Irún](https://github.com/fernandoirun), desde 2026.
 
-**Nos encargamos de lo que nadie quiere hacer**, para que la empresa dedique su tiempo al negocio y a sus clientes. Lo hacemos con programas a medida. El presupuesto que se pasa a limpio a las nueve de la noche. La lista de a quién hay que volver a llamar. El correo con la factura que tiene que llegar a tres personas.
+Nos encargamos de lo que nadie quiere hacer, y así la empresa tiene más tiempo para el negocio y para sus clientes. Lo hacemos con programas a medida, para cosas como los presupuestos que se pasan a limpio por la noche, la lista de a quién hay que volver a llamar o el correo con la factura que tiene que llegar a tres personas.
 
-## Para quién es
+## Clientes
 
-Para un negocio pequeño donde el papeleo le cae a alguien que tiene otro trabajo: quien instala, quien lleva el centro de estética, quien lleva un departamento. No hace falta saber de tecnología. Hace falta contarnos cómo es la semana.
+Trabajamos con negocios pequeños donde el papeleo le cae a alguien que ya tiene otro trabajo: el instalador, la dueña del centro de estética, el que lleva un departamento. No hace falta que sepan de tecnología, nosotros les pedimos que nos cuenten cómo es su semana.
 
-## Cómo es un encargo
+## Pasos y precio
 
 <picture>
   <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/legium-es-dark.png">
@@ -23,14 +23,14 @@ Para un negocio pequeño donde el papeleo le cae a alguien que tiene otro trabaj
 - El precio se cierra antes de empezar. La mitad al empezar y la otra mitad al entregar.
 - Si más adelante sale una IA mejor, la probamos con tu trabajo y, si te conviene, la cambiamos.
 
-## A lo que no renunciamos
+## Normas
 
-1. **Decide una persona.** El asistente prepara. Enviar, pedir, cobrar o tocar datos de salud espera a que alguien diga que sí.
-2. **Si la IA falla, el trabajo sigue.** La aplicación funciona también a mano.
-3. **Lo que llega de fuera son datos, no órdenes.** Un correo o una foto pueden traer una trampa. Damos por hecho que alguna colará, y por eso el asistente no puede hacer nada importante sin permiso.
-4. **Decimos lo que no sabemos.** Si algo no se ha medido, la ficha lo dice.
+1. El asistente solo prepara. Para enviar, pedir, cobrar o tocar datos de salud hace falta que una persona diga que sí.
+2. Si la IA falla, la aplicación se puede seguir usando a mano.
+3. No nos fiamos de lo que llega de fuera. Un correo o una foto pueden traer una orden falsa, y tarde o temprano alguna colará, así que el asistente no puede hacer nada importante sin permiso.
+4. Si no sabemos algo o no lo hemos medido, la ficha lo dice.
 
-Cómo se convierte eso en programa: [Cómo construyo agentes de IA](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/README.es.md).
+En la guía [Cómo construyo agentes de IA](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/README.es.md) explico cómo llevamos esto a los programas.
 
 ## Quién hace qué
 
@@ -40,9 +40,9 @@ Cómo se convierte eso en programa: [Cómo construyo agentes de IA](https://gith
 
 La aplicación del centro de estética la hacemos juntos.
 
-Cada ficha lo cuenta en detalle, porque «lo hicimos» no le explica nada a quien quiere saber qué sabe hacer cada uno.
+Cada ficha explica en detalle quién hizo qué.
 
-## Lo que hemos hecho
+## Proyectos
 
 - **[Ángela Díaz Estética](angela-diaz-estetica.es.md)**. Un centro de estética que trabajaba en papel.
 - **[Maxwell](maxwell.es.md)**. La oficina técnica de una instaladora eléctrica.
@@ -50,4 +50,4 @@ Cada ficha lo cuenta en detalle, porque «lo hicimos» no le explica nada a quie
 - **[Nexo](nexo.es.md)**. El programa de nuestra propia oficina, que usamos a diario.
 - **[legium.studio](legium-studio.es.md)**. La web pública.
 
-**¿Te suena algo de esto a tu semana?** Para pedir una visita, escribe a legium@legium.studio, o empieza por las [diez preguntas antes de meter un agente](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/docs/es/5-para-empresas.md).
+Si en tu empresa pasa algo parecido, escribe a legium@legium.studio para pedir una visita, o empieza por las [diez preguntas antes de meter un agente](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/docs/es/5-para-empresas.md).

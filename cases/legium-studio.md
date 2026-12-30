@@ -19,25 +19,25 @@
 
 ## The problem
 
-A new studio has no reputation yet. The owner of a small business who lands on the site has one question, "is this for someone like me?", and about ten seconds of patience. Before that, they have to find the site at all, more and more often by asking an AI assistant instead of a search engine.
+A new studio has no reputation yet. The owner of a small business who lands on the site wants to know quickly if it's for someone like them. And first they have to find it, more and more often by asking an AI assistant instead of a search engine.
 
-## What it is
+## The site
 
-A static site with a single goal: ask for a visit.
+A static site, made so that people ask for a visit.
 
-- Small animated scenes that show the work being done instead of describing it.
-- Plain language, no jargon, written for the person who runs the business.
-- No framework and no npm. Small Python scripts generate the service, trade and question pages, assemble the published folder and check it before release.
+- Small animated scenes that show the work being done.
+- The text is in plain language, written for the person who runs the business.
+- It uses no framework and no npm. Small Python scripts generate the service, trade and question pages, assemble the published folder and check it before release.
 
-## What I did
+## My part
 
-- **Structured data** (JSON-LD) on every page listed in the sitemap, generated from one company file, so search engines understand what Legium is, where it works and what it offers.
-- **`/llms.txt`**: a plain summary of the site for AI assistants, so that when someone asks one about automation for small businesses in Madrid, it has accurate material to quote.
-- **Sitemap dates and an IndexNow script**, run by hand after a release, to tell search engines what changed. Telling them does not mean they index it quickly.
-- **"What we do" and "Questions" pages**, answering what owners actually ask before they call.
-- **19 pages, 10 by trade and 9 by question** (renovations, plumbing, clinics, workshops, restaurants and more). I wrote the first version and its sources. Daniel then reworked them: an animated example in each header, less repetition, and interactive comparisons. Where we have no project in a trade, the page says it can be done, not that we do it.
-- **The beauty-centre page**, added separately on 10 December 2026.
-- **A repeatable check of how we are described**: 12 fixed questions asked by hand to search engines and AI assistants in a logged-out browser. The first were asked before the search pages went live, and part of the list was repeated two days later. Failures are written down too.
+- Structured data (JSON-LD) on every page listed in the sitemap, generated from one company file, so search engines understand what Legium is, where it works and what it offers.
+- `/llms.txt`, a plain summary of the site for AI assistants, so that when someone asks one about automation for small businesses in Madrid, it has accurate material to quote.
+- Sitemap dates and an IndexNow script, run by hand after a release, to tell search engines what changed. They may still take a while to index it.
+- The "What we do" and "Questions" pages, which answer what owners ask before they call.
+- 19 pages, 10 by trade and 9 by question (renovations, plumbing, clinics, workshops, restaurants and more). I wrote the first version and its sources. Daniel then reworked them: an animated example in each header, less repetition, and interactive comparisons. Where we have no project in a trade, the page only says that it can be done.
+- The beauty-centre page, added separately on 10 December 2026.
+- A repeatable check of how search engines and AI assistants describe us, with 12 fixed questions asked by hand in a logged-out browser. The first were asked before the search pages went live, and part of the list was repeated two days later. We write down the failures too.
 
 ## How it is put together
 
@@ -51,9 +51,10 @@ A static site with a single goal: ask for a visit.
 
 ## Results
 
-The pages are live. It is too early to publish traffic or enquiry figures, so there are none here.
+The pages are live, but it is too early to give traffic or enquiry figures.
 
-## What I learned
+## Conclusions
 
-- **Write for the question, not the keyword.** Each trade page starts from what that owner says on the phone.
-- **AI assistants are a new front door, and it opens slowly.** Describing yourself clearly to a model is needed, but it is not enough. That is why we check by hand how we are described and write down the failures too.
+The question an owner asks matters more than the keyword, so each trade page starts from what that owner says on the phone.
+
+Showing up in AI assistants takes time. It helps to describe yourself clearly to a model, but that isn't enough, so we also check by hand how they describe us.

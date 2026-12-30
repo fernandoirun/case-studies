@@ -1,6 +1,6 @@
 **[Leer en español](angela-diaz-estetica.es.md)** · [All cases](../README.md)
 
-# Ángela Díaz Estética: from paper to an app
+# Ángela Díaz Estética: an app for a beauty centre
 
 **Client:** Ángela Díaz · Belleza y Medicina Estética, a beauty and aesthetic medicine centre near Madrid.  
 **Status:** live. The centre already works with it every day, and we keep developing it. Version 1.0 was delivered on 24 November 2026; version 1.7 is dated 16 December 2026.  
@@ -24,12 +24,12 @@
 
 Six videos of under 35 seconds. No sound needed. Press a title to open its video.
 
-**Just ask.** She asks in her own words, the assistant warns of a clash, she picks another time and confirms.
+She asks in her own words, the assistant warns of a clash, she picks another time and confirms.
 
 https://github.com/user-attachments/assets/54afb69f-d9da-4563-99f3-ce93bbec668b
 
 <details>
-<summary><b>The program decides.</b> Someone confirms an impossible appointment. The rules stop it, not the AI.</summary>
+<summary>Someone confirms an impossible appointment and the program's rules stop it.</summary>
 <br>
 
 https://github.com/user-attachments/assets/20920fa3-b780-4b3b-91f2-e2102fcbca2e
@@ -37,7 +37,7 @@ https://github.com/user-attachments/assets/20920fa3-b780-4b3b-91f2-e2102fcbca2e
 </details>
 
 <details>
-<summary><b>A trick that does not work.</b> An instruction hidden in a message, and a fake technician.</summary>
+<summary>Two attempts to fool it: an instruction hidden in a message, and a fake technician.</summary>
 <br>
 
 https://github.com/user-attachments/assets/01f33c5a-8e6c-4a89-8240-4850df000877
@@ -45,7 +45,7 @@ https://github.com/user-attachments/assets/01f33c5a-8e6c-4a89-8240-4850df000877
 </details>
 
 <details>
-<summary><b>From paper to client card.</b> A photo of a paper card. The assistant fills in the client card and she confirms it.</summary>
+<summary>The assistant fills in a client card from a photo of the paper one, and she confirms it.</summary>
 <br>
 
 https://github.com/user-attachments/assets/1d79d213-c220-41ff-ac3a-3a3abb7cde57
@@ -53,7 +53,7 @@ https://github.com/user-attachments/assets/1d79d213-c220-41ff-ac3a-3a3abb7cde57
 </details>
 
 <details>
-<summary><b>Who to write to.</b> The day's list, with each WhatsApp already written.</summary>
+<summary>The day's list of clients to write to, with each WhatsApp already written.</summary>
 <br>
 
 https://github.com/user-attachments/assets/5a4fd1bb-58f1-4e65-8467-68c0574b5cfd
@@ -61,7 +61,7 @@ https://github.com/user-attachments/assets/5a4fd1bb-58f1-4e65-8467-68c0574b5cfd
 </details>
 
 <details>
-<summary><b>The centre on a phone.</b> The day, the diary and the clients.</summary>
+<summary>The day, the diary and the clients on a phone.</summary>
 <br>
 
 https://github.com/user-attachments/assets/bae591da-c814-4c02-88e8-9b652ab914d8
@@ -70,7 +70,7 @@ https://github.com/user-attachments/assets/bae591da-c814-4c02-88e8-9b652ab914d8
 
 <sub>The real app on a local copy, with invented people, appointments and amounts. Where the assistant speaks, the words are a real AI model's, answering the exact request the app builds. We recorded the replies separately and played them back in the app.</sub>
 
-How this assistant is designed, with its skills, its security and its tests, is explained step by step in **[How I build AI agents](https://github.com/fernandoirun/how-i-build-ai-agents)**.
+I explain how this assistant is designed, with its skills, its security and its tests, in **[How I build AI agents](https://github.com/fernandoirun/how-i-build-ai-agents)**.
 
 ## The problem
 
@@ -79,25 +79,25 @@ When we started, the centre ran on paper: the diary, the client cards and everyt
 - Finding a free slot or a client's history meant searching by hand.
 - Clients who said "I'll call you" to book their next session mostly never did, and nobody had the time to chase them.
 - There was no quick way to see how the month had gone.
-- The owner is at her best face to face with clients. Every minute on admin is a minute away from that.
+- Admin work took the owner away from her clients, and being with them is what she does best.
 
-## What we built
+## The app
 
 An installable web app designed for the team's phones, with an assistant called Angi.
 
-- **Diary** per person and per treatment room, with blocks, closed days, a waiting list and clash warnings.
-- **Client cards** with tags and treatment history. Health notes are encrypted.
-- **Till**, prepaid session packs, vouchers, gift cards, debts and expenses. The till, the debts list and the waiting list are built but switched off in the default production setup, to start with fewer screens.
-- **"The numbers"**: income and clients per period, how full the diary is, clients who came back, and a PDF report.
-- **Follow-up**: two lists, "due to come back" and "said they'd call". Each entry comes with a WhatsApp message already written. The app does not prepare two "come back" reminders for the same client within seven days.
-- **Angi, the assistant.** You can type, talk or send a photo. "Move Marta to Thursday at five", or a photo of a paper client card, becomes a prepared action.
+- A diary per person and per treatment room, with blocks, closed days, a waiting list and clash warnings.
+- Client cards with tags and treatment history. Health notes are encrypted.
+- Till, prepaid session packs, vouchers, gift cards, debts and expenses. The till, the debts list and the waiting list are built but switched off in the default production setup, to start with fewer screens.
+- A page called "The numbers", with income and clients per period, how full the diary is, clients who came back, and a PDF report.
+- Two follow-up lists, "due to come back" and "said they'd call". Each entry comes with a WhatsApp message already written. The app does not prepare two "come back" reminders for the same client within seven days.
+- With Angi you can type, talk or send a photo. "Move Marta to Thursday at five", or a photo of a paper client card, becomes a prepared action.
 
-### WhatsApp, two ways
+### WhatsApp
 
-The centre already lived on WhatsApp Business, so the app works with it rather than around it.
+The centre already worked with WhatsApp Business, so the app relies on it instead of trying to replace it. There are two ways of sending:
 
-1. **One tap, sent by a person (in the app now).** The app writes the message from templates the centre can edit and opens WhatsApp with it ready. The owner reads it and presses send. Broadcasts go out in batches and leave out anyone who has said no to messages; the commercial ones also say how to stop receiving them.
-2. **The official WhatsApp Business API (built, switched off).** Templates and webhooks through Meta's Cloud API are implemented. So far they have been tested only against a simulated version of Meta's service, not the real one.
+1. One tap, sent by a person (in the app now). The app writes the message from templates the centre can edit and opens WhatsApp with it ready. The owner reads it and presses send. Broadcasts go out in batches and leave out anyone who has said no to messages; the commercial ones also say how to stop receiving them.
+2. The official WhatsApp Business API (built, switched off). Templates and webhooks through Meta's Cloud API are implemented, but so far they have been tested only against a simulated version of Meta's service.
 
 ### Voice and photos
 
@@ -105,7 +105,7 @@ The centre already lived on WhatsApp Business, so the app works with it rather t
 - Angi can answer out loud. In production this is designed to use a cloud speech service in an EU region. Messages marked or detected as health-related are replaced by a fixed phrase before they reach it.
 - Photos are stripped of location and device metadata before they are stored.
 
-### What leaves the app
+### Data that leaves the app
 
 To answer, the assistant sends text, and the photo if there is one, to an external AI model. It only gets what the person asking is allowed to see. The rest of the app works without it.
 
@@ -119,12 +119,12 @@ To answer, the assistant sends text, and the photo if there is one, to an extern
 </picture>
 
 - **Stack:** Python and FastAPI, SQLite, React with TypeScript as an installable app, Claude models (a larger one for conversation, a small one for short messages), packaged with Docker.
-- **If the model does not answer, the app still works by hand.** And its use has a daily cap.
-- **The assistant never writes to the database directly.** It can only propose actions from a closed list of 66 types. The server validates each one with the permissions of the person speaking. By default each is confirmed with one tap. Nine small types, such as creating an appointment or a label, can run without asking if the person turns that on. Moving or cancelling appointments, editing a client's data, and anything to do with health or money always needs confirming. Almost everything applied can be undone for a limited time. The exceptions are a notice to support and anything that has moved on since, such as a new appointment that has already been paid for.
-- **A shield against manipulation.** Text inside a photo or a stored note is treated as data. Automated tests cover the server side of the shield. A separate set of requests, a little over half of them attacks, is run by hand against the real model. In the last run on record, on the test copy on 9 December 2026, a week before version 1.7, 48 of 49 passed; the one that failed leaked nothing. We treat that as a smoke test, not a guarantee.
-- **Two environments.** Every change is tried on a separate copy before the centre sees it.
+- If the model does not answer, the app still works by hand. Its use also has a daily cap.
+- The assistant never writes to the database directly. It can only propose actions from a closed list of 66 types, and the server validates each one with the permissions of the person speaking. By default each is confirmed with one tap. Nine small types, such as creating an appointment or a label, can run without asking if the person turns that on. Moving or cancelling appointments, editing a client's data, and anything to do with health or money always needs confirming. Almost everything applied can be undone for a limited time. The exceptions are a notice to support and anything that has moved on since, such as a new appointment that has already been paid for.
+- The shield against manipulation treats text inside a photo or a stored note as data. Automated tests cover the server side of it. A separate set of requests, a little over half of them attacks, is run by hand against the real model. In the last run on record, on the test copy on 9 December 2026, a week before version 1.7, 48 of 49 passed; the one that failed leaked nothing. We only use it as a smoke test, and it can't prove that the assistant is safe.
+- Every change is tried on a separate copy before the centre sees it.
 - **Tests:** 1,191 automated tests in version 1.7, covering permissions, money that must not be counted twice, and attacks on the assistant.
-- **Did the new skills help?** We compared the new version of the assistant with the previous one on 17 everyday requests, outside the app, one pass each, graded blind by another AI model: 51 out of 54 for the new one, 44 out of 54 for the previous one. Nine requests scored full marks with both. It is a small internal evaluation, not an external benchmark.
+- To see if the new skills helped, we compared the new version of the assistant with the previous one on 17 everyday requests, outside the app, one pass each, graded blind by another AI model. The new one got 51 out of 54 and the previous one 44 out of 54. Nine requests scored full marks with both. It is only a small internal evaluation.
 
 ## Who did what
 
@@ -149,15 +149,16 @@ For those who read code: 152 of the 291 commits on the production branch are min
 
 ## Results
 
-What we can state today:
+The centre already works with the app every day, and it is going well. The diary, the client cards and the month's numbers used to live on paper and are now handled from a phone. The list of who to write to comes with each message already drafted.
 
-- **The centre already works with the app every day, and it is going well.** The diary, the client cards and the month's numbers, which used to live on paper, are now handled from a phone. The list of who to write to comes with each message already drafted.
-- Version 1.0 was delivered to the centre on 24 November 2026. Seven more releases followed, dated 1 to 16 December, some of them built from the owner's own requests.
+Version 1.0 was delivered to the centre on 24 November 2026. Seven more releases followed, dated 1 to 16 December, some of them built from the owner's own requests.
 
-What we cannot state yet: how many hours it saves or how many clients it brings back. We have not measured it. We will publish figures once there is a full quarter of use behind them.
+We have not measured yet how many hours it saves or how many clients it brings back. We will publish figures once there is a full quarter of use.
 
-## What I learned
+## Conclusions
 
-- **Whatever an assistant does has to be reversible.** Confirming before and undoing after is what makes it reasonable to let a model prepare changes to a diary.
-- **Meet people where they already are.** Opening WhatsApp with the message already written needs no new habit and no approval from Meta.
-- **Health data changes every decision.** What gets logged, what gets read aloud and what the model is allowed to see were design questions before they were code.
+I learned that it is reasonable to let a model prepare changes to a diary when a person confirms them first and can undo them afterwards.
+
+It also helps to use what the team already has. The app opens WhatsApp with the message already written, so they don't have to learn anything new or wait for Meta's approval.
+
+Health data affects every decision. We had to decide what gets logged, what gets read aloud and what the model is allowed to see before writing the code for it.

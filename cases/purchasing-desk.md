@@ -30,17 +30,17 @@ A department head buys the materials every teacher needs for class, on top of te
 6. The delivery note is checked against the order.
 7. The material reaches the teacher who asked for it.
 
-Dozens of these run in parallel through one inbox. The usual failure is simple: three weeks later a box arrives and nobody remembers who it was for.
+Dozens of these run in parallel through one inbox. The usual problem is that a box arrives three weeks later and nobody remembers who it was for.
 
-## What we built
+## The app
 
 A mail desk with an assistant.
 
-- **The inbox, sorted.** Each email is classified by which purchase and which step it belongs to.
-- **Drafts first, sent by a person.** The assistant prepares the reply or the quote request as a real draft in the mailbox. It goes out only when the department head presses Send, and the app first checks that it is exactly the draft they read.
-- **Order sheets filled in** from the request and the chosen offer.
-- **One spreadsheet per school year** where every item carries a code (request and line), so each box can be traced back to the teacher who asked.
-- **Dictation** for notes and replies.
+- Each email in the inbox is classified by which purchase and which step it belongs to.
+- The assistant prepares the reply or the quote request as a real draft in the mailbox. It goes out only when the department head presses Send, and the app first checks that it is exactly the draft they read.
+- Order sheets are filled in from the request and the chosen offer.
+- There is one spreadsheet per school year where every item carries a code (request and line), so each box can be traced back to the teacher who asked.
+- Notes and replies can be dictated.
 
 ## How it is put together
 
@@ -52,10 +52,10 @@ A mail desk with an assistant.
 </picture>
 
 - **Stack:** Python with its own small web server, Claude as the model, Whisper for dictation, nightly backups.
-- **History:** it started as a chain of n8n flows with a chat bot, and its core moved to a Python web app once the process was clear.
-- **Guardrail:** the assistant writes drafts and fills in documents. Sending is always a button pressed by a person.
-- **Checked against planted instructions.** In October 2026 one prompt-injection test was run on the real mail triage, and it did not follow the planted instructions. One test is not proof of immunity.
-- **The user can ask for changes to the app.** The assistant works on a separate copy and the change waits for approval. Protected parts, such as sending mail, need Daniel.
+- It started as a chain of n8n flows with a chat bot, and its core moved to a Python web app once the process was clear.
+- The assistant only writes drafts and fills in documents. A person always does the sending.
+- In October 2026 one prompt-injection test was run on the real mail triage, and it did not follow the planted instructions. It was only one test, so it doesn't prove that the app is immune.
+- The user can ask for changes to the app. The assistant works on a separate copy and the change waits for approval. Protected parts, such as sending mail, need Daniel.
 
 ## Who did what
 
@@ -65,9 +65,10 @@ A mail desk with an assistant.
 
 ## Results
 
-It is in use. We have not measured time saved, so we do not quote a figure.
+It is in use, but we have not measured how much time it saves.
 
-## What I learned
+## Conclusions
 
-- **Start with flows, finish with code.** Visual automation tools are a fast way to discover the process. Once it is known, a small purpose-built app is easier to trust and maintain.
-- **Traceability is the feature.** The code on every line of the spreadsheet matters more to the user than anything the model writes.
+The n8n flows helped us understand the process. Visual automation tools are quick for that, and once the process is known, a small app made for it is easier to trust and maintain.
+
+For the user, the code on every line of the spreadsheet matters more than anything the model writes.

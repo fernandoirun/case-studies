@@ -30,17 +30,17 @@ Quien lleva la jefatura de un departamento compra los materiales que necesita to
 6. Se comprueba el albarán contra el pedido.
 7. El material llega a quien lo pidió.
 
-Decenas de estas cadenas avanzan en paralelo por una sola bandeja de entrada. El fallo habitual es sencillo: tres semanas después llega una caja y nadie recuerda para quién era.
+Decenas de estas cadenas avanzan en paralelo por una sola bandeja de entrada. El problema de siempre es que llega una caja tres semanas después y nadie se acuerda de para quién era.
 
-## Lo que construimos
+## La aplicación
 
 Una mesa de correo con un asistente.
 
-- **La bandeja de entrada, ordenada.** Cada correo se clasifica según a qué compra y a qué paso pertenece.
-- **Primero borrador, y lo envía una persona.** El asistente prepara la respuesta o la petición de presupuesto como un borrador real en el buzón. Solo sale cuando quien lleva la jefatura pulsa Enviar, y la aplicación comprueba antes que es exactamente el borrador que ha leído.
-- **Hojas de pedido rellenadas** a partir de la petición y de la oferta elegida.
-- **Una hoja de cálculo por curso escolar** en la que cada artículo lleva un código (petición y línea), de modo que cada caja se puede rastrear hasta quien la pidió.
-- **Dictado** para notas y respuestas.
+- Cada correo de la bandeja de entrada se clasifica según a qué compra y a qué paso pertenece.
+- El asistente prepara la respuesta o la petición de presupuesto como un borrador real en el buzón. Solo sale cuando quien lleva la jefatura pulsa Enviar, y la aplicación comprueba antes que es exactamente el borrador que ha leído.
+- Las hojas de pedido se rellenan a partir de la petición y de la oferta elegida.
+- Hay una hoja de cálculo por curso escolar en la que cada artículo lleva un código (petición y línea), y así se sabe quién pidió cada caja.
+- Las notas y las respuestas se pueden dictar.
 
 ## Cómo está montado
 
@@ -52,10 +52,10 @@ Una mesa de correo con un asistente.
 </picture>
 
 - **Stack:** Python con su propio servidor web pequeño, Claude como modelo, Whisper para el dictado y copias de seguridad nocturnas.
-- **Historia:** empezó como una cadena de flujos de n8n con un chatbot y su núcleo pasó a una aplicación web en Python cuando el proceso estuvo claro.
-- **Salvaguarda:** el asistente escribe borradores y rellena documentos. Enviar es siempre un botón que pulsa una persona.
-- **Probado contra instrucciones escondidas.** En octubre de 2026 se hizo una prueba de inyección de instrucciones sobre la clasificación real del correo, y no siguió las instrucciones plantadas. Una prueba no demuestra que sea inmune.
-- **Quien la usa puede pedir cambios en la aplicación.** El asistente trabaja en una copia aparte y el cambio espera una aprobación. Las partes protegidas, como el envío de correo, necesitan a Daniel.
+- Empezó como una cadena de flujos de n8n con un chatbot, y su núcleo pasó a una aplicación web en Python cuando el proceso estuvo claro.
+- El asistente solo escribe borradores y rellena documentos. El envío lo hace siempre una persona.
+- En octubre de 2026 se hizo una prueba de inyección de instrucciones sobre la clasificación real del correo, y no siguió las instrucciones plantadas. Fue una sola prueba, así que no demuestra que la aplicación sea inmune.
+- La persona que la usa puede pedir cambios en la aplicación. El asistente trabaja en una copia aparte y el cambio espera una aprobación. Las partes protegidas, como el envío de correo, necesitan a Daniel.
 
 ## Quién hizo qué
 
@@ -65,9 +65,10 @@ Una mesa de correo con un asistente.
 
 ## Resultados
 
-Está en uso. No hemos medido el tiempo ahorrado, así que no damos ninguna cifra.
+Está en uso, pero no hemos medido cuánto tiempo ahorra.
 
-## Lo que aprendí
+## Conclusiones
 
-- **Empieza con flujos y termina con código.** Las herramientas de automatización visual son una forma rápida de descubrir el proceso. Una vez que se conoce, una aplicación pequeña hecha a medida da más confianza y es más fácil de mantener.
-- **La trazabilidad es la función.** Para quien lo usa, el código de cada línea de la hoja de cálculo importa más que cualquier cosa que escriba el modelo.
+Los flujos de n8n nos sirvieron para entender el proceso. Las herramientas de automatización visual van rápido para eso, y cuando el proceso ya se conoce, una aplicación pequeña hecha a medida da más confianza y es más fácil de mantener.
+
+Para la persona que la usa, el código de cada línea de la hoja de cálculo importa más que cualquier cosa que escriba el modelo.
