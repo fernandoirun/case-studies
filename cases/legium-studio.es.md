@@ -2,9 +2,7 @@
 
 # legium.studio: la web pública
 
-**Sitio:** [legium.studio](https://legium.studio)  
-**Estado:** publicada.  
-**Equipo:** diseñada y construida sobre todo por Daniel Alarcón. Fernando Irún trabajó en que la encuentren: la capa de buscadores y asistentes de IA, y la primera versión de las páginas de servicios, por oficio y por pregunta.
+La web de Legium, [legium.studio](https://legium.studio), es sobre todo de Daniel Alarcón. Suyos son el diseño, las escenas animadas, el script de publicación con sus comprobaciones, el formulario de contacto y la mayor parte del código. Yo, Fernando Irún, trabajé en que la encuentren.
 
 <p>
   <img src="../assets/legium-studio/home.png" align="top" width="520" alt="Portada: haz lo que solo tú sabes hacer, Legium hace lo demás">
@@ -15,46 +13,18 @@
   <img src="../assets/legium-studio/how-we-work.png" align="top" width="520" alt="Cómo trabajamos, en cuatro pasos">
 </p>
 
-<sub>La web pública tal como estaba el 22 de diciembre de 2026.</sub>
+<sub>La web tal como estaba el 22 de diciembre de 2026.</sub>
 
-## El problema
+Está escrita en lenguaje llano para el dueño de un negocio, que quiere saber enseguida si es para alguien como él, y las escenas animadas enseñan el trabajo en marcha.
 
-Un estudio nuevo todavía no tiene reputación. El dueño de una pequeña empresa que llega a la web quiere saber enseguida si es para alguien como él. Y antes tiene que encontrarla, cada vez más a menudo preguntando a un asistente de IA en lugar de a un buscador.
+## Lo que hice yo
 
-## La web
+Cada vez más gente le pregunta a un asistente de IA en vez de a un buscador. Para ellos hay un `/llms.txt`, un resumen de la web en texto plano. Las páginas del sitemap llevan datos estructurados (JSON-LD), que salen todos de una única ficha de empresa, y después de publicar se lanza un script de IndexNow para avisar a los buscadores de lo que ha cambiado, aunque pueden tardar en indexarlo.
 
-Una web estática, hecha para que quien entre pida una visita.
+También hice la primera versión de 19 páginas, 10 por oficio y 9 por pregunta, sobre la plantilla de Daniel. Las de oficio parten de lo que ese dueño dice por teléfono, y donde no tenemos ningún proyecto la página solo dice que se puede hacer. Después Daniel las rehízo en parte, con un ejemplo animado en la cabecera y comparaciones interactivas. Mías son también la primera versión de «Qué hacemos» y de «Preguntas» y la página de centros de belleza.
 
-- Pequeñas escenas animadas en las que se ve el trabajo en marcha.
-- El texto está en lenguaje llano, escrito para la persona que lleva el negocio.
-- No usa ningún framework ni npm. Unos scripts pequeños en Python generan las páginas de servicios, por oficio y por pregunta, montan la carpeta que se publica y la revisan antes de salir.
+Para ver cómo nos describen los asistentes y los buscadores hay 12 preguntas fijas, que se hacen en un navegador sin sesión. De momento solo se han repetido algunas. Los fallos también se apuntan. De tráfico es demasiado pronto para dar cifras.
 
-## Mi parte
+## Por dentro
 
-- Datos estructurados (JSON-LD) en todas las páginas del sitemap, generados desde una única ficha de empresa, para que los buscadores entiendan qué es Legium, dónde trabaja y qué ofrece.
-- `/llms.txt`, un resumen en texto plano de la web para asistentes de IA. Así, si alguien les pregunta por automatización para pequeñas empresas en Madrid, tienen material preciso que citar.
-- Fechas del sitemap y un script de IndexNow, que se lanza a mano tras publicar, para avisar a los buscadores de lo que ha cambiado. Aun así pueden tardar en indexarlo.
-- Las páginas «Qué hacemos» y «Preguntas», que responden a lo que los dueños preguntan antes de llamar.
-- 19 páginas, 10 por oficio y 9 por pregunta (reformas, fontanería, clínicas, talleres, restaurantes y más). Yo hice la primera versión y sus fuentes. Después Daniel las rehízo en parte: un ejemplo animado en cada cabecera, menos repetición y comparaciones interactivas. Donde no tenemos ningún proyecto en ese oficio, la página solo dice que se puede hacer.
-- La página de centros de belleza, añadida aparte el 10 de diciembre de 2026.
-- Una comprobación repetible de cómo nos describen los buscadores y los asistentes de IA, con 12 preguntas fijas hechas a mano en un navegador sin sesión. Las primeras se hicieron antes de publicar las páginas para buscadores, y parte de la lista se repitió dos días después. También apuntamos los fallos.
-
-## Cómo está montado
-
-- **Stack:** HTML, CSS y JavaScript sin librerías, scripts en Python solo con la librería estándar, el contenido de las páginas en JSON, alojado en Cloudflare Pages.
-
-## Quién hizo qué
-
-**Daniel Alarcón:** el diseño, las escenas animadas, el script de publicación con sus comprobaciones, el formulario de contacto, la segunda vuelta de las páginas por oficio y por pregunta, y la mayor parte del código de la web.
-
-**Fernando Irún:** la capa de buscadores y asistentes de IA (datos estructurados, llms.txt, fechas del sitemap, IndexNow) y la primera versión de las páginas de servicios, por oficio y por pregunta, sobre la plantilla de Daniel.
-
-## Resultados
-
-Las páginas están publicadas, pero es demasiado pronto para dar cifras de tráfico o de consultas.
-
-## Conclusiones
-
-La pregunta que hace un dueño importa más que la palabra clave, y por eso cada página de oficio parte de lo que ese dueño dice por teléfono.
-
-Aparecer en los asistentes de IA lleva tiempo. Ayuda explicarse con claridad, pero no es suficiente, así que además comprobamos a mano cómo nos describen.
+HTML, CSS y JavaScript sin librerías, en Cloudflare Pages. El contenido está en JSON, y unos scripts de Python generan las páginas y las revisan antes de publicar.

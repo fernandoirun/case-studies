@@ -2,9 +2,9 @@
 
 # Ángela Díaz Estética: la aplicación de un centro de estética
 
-**Cliente:** Ángela Díaz · Belleza y Medicina Estética, un centro de belleza y medicina estética cerca de Madrid.  
-**Estado:** en marcha. El centro ya trabaja con ella a diario, y la seguimos desarrollando. La versión 1.0 se entregó el 24 de noviembre de 2026; la versión 1.7 es del 16 de diciembre de 2026.  
-**Equipo:** Fernando Irún y Daniel Alarcón (Legium).
+Ángela Díaz · Belleza y Medicina Estética es un centro cerca de Madrid que tenía en papel la agenda, las fichas y los números del mes. Ahora lo lleva desde el móvil, con una aplicación que le hacemos en [Legium](legium.es.md) Daniel Alarcón y yo, Fernando Irún, y con un asistente que se llama Angi. El centro la usa a diario y la seguimos desarrollando.
+
+La versión 1.0 se entregó el 24 de noviembre de 2026. Después de la 1.0 han salido siete versiones más, algunas por cosas que pidió la dueña.
 
 <p>
   <img src="../assets/angela-diaz-estetica/today-mobile.png" width="230" alt="Pantalla «Hoy»: las próximas citas y lo que hay que hacer">
@@ -18,13 +18,11 @@
   <img src="../assets/angela-diaz-estetica/agenda-week-desktop.png" width="700" alt="Agenda de la semana en el ordenador">
 </p>
 
-<sub>Pantallas de una copia local con personas, citas e importes inventados. En la captura del asistente la respuesta del modelo es una respuesta fija de prueba; validar la acción, confirmarla y deshacerla es el comportamiento real de la aplicación.</sub>
+<sub>Capturas de una copia local, con personas, citas e importes inventados. En la del asistente, lo que contesta el modelo es una respuesta fija de prueba.</sub>
 
 ## Míralo funcionando
 
-Seis vídeos de menos de 35 segundos. No hace falta sonido. Pulsa un título para abrir su vídeo.
-
-Se lo pide a su manera, el asistente avisa de un choque, ella cambia la hora y confirma.
+Son seis vídeos de menos de 35 segundos y no hace falta sonido. En el primero ella se lo pide a su manera, el asistente avisa de que choca con otra cita, y ella cambia la hora y confirma.
 
 https://github.com/user-attachments/assets/7000e079-575c-454d-9e92-0ddd0a165a05
 
@@ -45,7 +43,7 @@ https://github.com/user-attachments/assets/88895d1e-74fd-4db6-b622-ffb5ff6c4c19
 </details>
 
 <details>
-<summary>El asistente pasa a limpio la foto de una ficha de papel y ella la confirma.</summary>
+<summary>Una ficha de papel, pasada a limpio desde una foto.</summary>
 <br>
 
 https://github.com/user-attachments/assets/9cc66739-2439-4b02-bed6-96abe5f74aed
@@ -53,7 +51,7 @@ https://github.com/user-attachments/assets/9cc66739-2439-4b02-bed6-96abe5f74aed
 </details>
 
 <details>
-<summary>La lista del día con las clientas a las que hay que escribir, y cada WhatsApp ya escrito.</summary>
+<summary>A quién hay que escribir hoy, con cada WhatsApp ya escrito.</summary>
 <br>
 
 https://github.com/user-attachments/assets/d6f7264c-e00b-4b62-b19f-8644398aafc6
@@ -68,97 +66,54 @@ https://github.com/user-attachments/assets/afdac0c9-ebf9-4b2c-afe3-d444c5b22760
 
 </details>
 
-<sub>La aplicación real en una copia local, con personas, citas e importes inventados. Donde habla el asistente, las palabras son de un modelo de IA real, que contesta a la petición exacta que prepara la aplicación. Grabamos las respuestas aparte y las reproducimos en la aplicación.</sub>
+<sub>La aplicación real en una copia local, con todo inventado. Las respuestas son de un modelo de IA de verdad, grabadas aparte.</sub>
 
-Cómo está pensado este asistente, con sus habilidades, su seguridad y sus pruebas, lo cuento en **[Cómo construyo agentes de IA](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/README.es.md)**.
+## La agenda y el «ya te llamo»
 
-## El problema
+Antes, para encontrar un hueco o el historial de una clienta, había que buscar a mano. Ahora hay una agenda por persona y por cabina, que avisa si dos citas se pisan, y cada clienta tiene su ficha con los apuntes de salud cifrados. También lleva los bonos, los vales, los gastos y los números del mes. La caja, las deudas y la lista de espera están hechas pero apagadas, para empezar con menos pantallas.
 
-Cuando empezamos, el centro funcionaba en papel: la agenda, las fichas de clientes y todo lo que había entre medias.
+Las clientas que decían «ya te llamo» para reservar la siguiente sesión normalmente no llamaban, y nadie tenía tiempo de ir detrás. Ahora salen en una lista, con el WhatsApp escrito, y hay otra con las que ya tendrían que volver. El mensaje se abre en el WhatsApp Business que el centro ya usaba, y la dueña lo lee y pulsa enviar. Si es para mucha gente, se salta a quien no quiere mensajes. Las horas que ahorra todo esto todavía no las hemos medido.
 
-- Encontrar un hueco libre o el historial de una clienta o un cliente obligaba a buscar a mano.
-- Quienes decían «ya te llamo» para reservar su siguiente sesión, en su mayoría no llamaban, y nadie tenía tiempo de ir detrás.
-- No había una forma rápida de ver cómo había ido el mes.
-- La gestión le quitaba tiempo a la dueña para estar con las clientas, que es lo que mejor se le da.
+## Angi
 
-## La aplicación
+Es la piña con gafas de las capturas. Le escribes, le hablas o le mandas una foto, y con «pasa a Marta al jueves a las cinco» te deja el cambio preparado para que lo confirmes con un toque. Casi todo se puede deshacer un rato. Alguna cosa pequeña, como crear una cita, la puede hacer sin preguntar si lo activas, pero mover o anular citas, cambiar los datos de alguien o tocar dinero o salud se confirma siempre.
 
-Una aplicación web instalable, pensada para el móvil del equipo, con un asistente llamado Angi.
+Un día se le cerraban los ojos mientras yo usaba la aplicación. Parecía cansada y lo cambiamos. Ahora se duerme si nadie toca nada en tres minutos.
 
-- Agenda por persona y por cabina, con bloqueos, días cerrados, lista de espera y avisos de solapamiento.
-- Fichas de clientes con etiquetas e historial de tratamientos. Las notas de salud están cifradas.
-- Caja, bonos de sesiones, vales, tarjetas regalo, deudas y gastos. La caja, la lista de deudas y la lista de espera están construidas, pero apagadas en la configuración de producción, para empezar con menos pantallas.
-- Una pantalla de «Los números», con ingresos y clientes por periodo, cuánto se llena la agenda, clientes que han vuelto e informe en PDF.
-- Dos listas de seguimiento, «Les toca volver» y «Ya te llamo». Cada entrada trae un mensaje de WhatsApp ya escrito. La aplicación no prepara dos recordatorios de «volver» para la misma persona en siete días.
-- A Angi se le puede escribir, hablar o enviar una foto. «Pasa a Marta al jueves a las cinco», o la foto de una ficha de papel, se convierte en una acción preparada.
+Con la voz dimos más vueltas. Las primeras sonaban a robot, y hacerla en la Raspberry Pi lo descartamos por lo mismo. Estuvimos a punto de usar Azure y una semana después elegí una que se hace justo ahí, en la Raspberry. Si reconoce algo de salud en un mensaje no lo lee en alto, dice una frase fija.
 
-### WhatsApp
+El audio de lo que le dictas no sale del servidor y se borra. El texto y la foto sí salen, porque para contestar usa un modelo de IA de fuera, al que solo le llega lo que puede ver quien pregunta.
 
-El centro ya trabajaba con WhatsApp Business, así que la aplicación se apoya en él en vez de intentar sustituirlo. Hay dos formas de enviar:
+## Quién hizo qué
 
-1. Con un toque, y lo envía una persona (ya en la aplicación). La aplicación redacta el mensaje a partir de plantillas que el centro puede editar y abre WhatsApp con él listo. La dueña lo lee y pulsa enviar. Los envíos masivos salen por tandas y dejan fuera a quien ha dicho que no quiere mensajes; los comerciales dicen además cómo dejar de recibirlos.
-2. Con la API oficial de WhatsApp Business (construida, apagada). Las plantillas y los webhooks mediante la Cloud API de Meta están implementados, pero de momento solo se han probado contra una simulación del servicio de Meta.
+El 16 de diciembre de 2026, 152 de los 291 commits de la rama de producción llevaban mi nombre, contando fusiones.
 
-### Voz y fotos
+**Fernando Irún**
+- Las instrucciones actuales de Angi, sus habilidades y el escudo contra la manipulación, sobre la base de Daniel, que ya trataba los datos de fuera como información.
+- Que Angi sepa en qué pantalla estás y te lleve a otra.
+- Sus respuestas habladas, el modo manos libres y la exportación a Excel.
+- Los envíos masivos y el canal de WhatsApp, con tutoriales.
+- El registro de actividad. Cada línea va firmada y atada a la anterior, y se nota si alguien toca una. Parte de lo que hace falta para comprobarlo se guarda fuera de la base de datos.
+- Los vales de cumpleaños y de tarjeta de sellos, las deudas, los gastos, la lista de espera y el catálogo de servicios. La caja y las tarjetas regalo las empezó Daniel y yo las amplié.
+- Que la cuenta de mantenimiento no pueda abrir los apuntes de salud desde la aplicación.
+- Los números de versión y las «Novedades» de la 1.1 a la 1.7, que llevan trabajo de los dos.
 
-- La voz se transcribe en el propio servidor de la aplicación, no en un servicio externo, y el audio se borra después.
-- Angi puede contestar en voz alta. En producción está pensado para usar un servicio de voz en la nube en una región de la UE. Los mensajes marcados o detectados como de salud se sustituyen por una frase fija antes de llegar a él.
-- A las fotos se les quitan los metadatos de ubicación y de dispositivo antes de guardarlas.
+**Daniel Alarcón**
+- La primera versión, con el primer asistente, y el diseño general.
+- La primera versión de la caja, las tarjetas regalo y los bonos, y el motor que pasa la voz a texto.
+- La arquitectura de seguridad y la protección de datos, con los apuntes de salud y el chat cifrados.
+- El despliegue, la copia de pruebas, la monitorización y las alertas.
+- El diseño visual, la integración con Instagram y el panel de mejoras.
 
-### Datos que salen de la aplicación
-
-Para contestar, el asistente envía a un modelo de IA externo el texto y, si se le manda una, la foto. Recibe solo lo que puede ver quien pregunta. El resto de la aplicación funciona sin él.
-
-## Cómo está montado
+## Por dentro
 
 <picture>
   <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/angela-es-dark.png">
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/angela-es-dark-mobile.png">
   <source media="(max-width: 600px)" srcset="../assets/diagrams/angela-es-light-mobile.png">
-  <img src="../assets/diagrams/angela-es-light.png" alt="El equipo habla, escribe o manda una foto. Una sola puerta comprueba quién ve qué. El asistente, Angi, junta lo justo para preguntar a un modelo de IA que está fuera de la aplicación y solo propone. La propuesta se comprueba con una lista cerrada de 66 acciones, por defecto una persona la confirma con un toque, llega a los datos del centro y queda en un registro encadenado.">
+  <img src="../assets/diagrams/angela-es-light.png" alt="Lo que pide el equipo pasa por los permisos, Angi pregunta a un modelo de IA de fuera, y la propuesta se comprueba y se confirma con un toque antes de llegar a los datos del centro.">
 </picture>
 
-- **Stack:** Python y FastAPI, SQLite, React con TypeScript como aplicación instalable, modelos Claude (uno más grande para la conversación y uno pequeño para mensajes cortos), empaquetado con Docker.
-- Si el modelo no responde, la aplicación sigue funcionando a mano. Su uso tiene además un tope diario.
-- El asistente nunca escribe directamente en la base de datos. Solo puede proponer acciones de una lista cerrada de 66 tipos, y el servidor valida cada una con los permisos de quien habla. Por defecto, cada una se confirma con un toque. Nueve tipos pequeños, como crear una cita o una etiqueta, pueden hacerse sin preguntar si la persona lo activa. Mover o anular citas, cambiar los datos de una clienta y todo lo que toque salud o dinero se confirma siempre. Casi todo lo aplicado se puede deshacer durante un tiempo limitado. Las excepciones son un aviso a soporte y lo que ya ha seguido adelante, como una cita nueva que ya se ha cobrado.
-- El escudo contra la manipulación trata como datos el texto que aparece dentro de una foto o de un apunte guardado. Las pruebas automáticas cubren la parte que vive en el servidor. Aparte, una batería de peticiones, algo más de la mitad ataques, se lanza a mano contra el modelo real. En la última pasada anotada, en la copia de pruebas el 9 de diciembre de 2026, una semana antes de la versión 1.7, salieron bien 48 de 49; en la que falló no se escapó nada. Es solo una prueba rápida, así que no demuestra que el asistente sea seguro.
-- Cada cambio se prueba en una copia aparte antes de que lo vea el centro.
-- **Pruebas:** 1.191 pruebas automáticas en la versión 1.7, que cubren permisos, dinero que no debe contarse dos veces y ataques al asistente.
-- Para ver si las habilidades nuevas ayudaban, comparamos la versión nueva del asistente con la anterior en 17 peticiones del día a día, fuera de la aplicación, una pasada cada una, puntuadas a ciegas por otro modelo de IA. La nueva sacó 51 sobre 54 y la anterior, 44 sobre 54. Nueve peticiones sacaron la nota máxima con las dos. Es solo una evaluación interna pequeña.
+Python con FastAPI, SQLite, React con TypeScript y modelos Claude, en Docker. Angi no escribe en la base de datos, elige de una lista cerrada de acciones y el servidor mira si quien se lo pide tiene permiso. Si el modelo no contesta, la aplicación sigue funcionando.
 
-## Quién hizo qué
-
-**Fernando Irún:**
-- Las instrucciones actuales de Angi, su sistema de habilidades y el escudo contra la manipulación, sobre la base de Daniel, que ya trataba los datos de fuera como información. La versión que tiene el centro lleva 13 habilidades; la copia de pruebas, 32.
-- Que Angi sepa en qué pantalla estás, y la navegación tipo «llévame a…».
-- Los envíos masivos y el canal de WhatsApp, con tutoriales dentro de la aplicación.
-- Los vales de cumpleaños y de tarjeta de sellos, las deudas, los gastos, la lista de espera y el catálogo de servicios. También amplié la caja y las tarjetas regalo, que empezó Daniel.
-- Las respuestas habladas de Angi, el modo manos libres y la exportación a Excel. Rellenar una ficha de tratamiento a partir de una foto sigue en la copia de pruebas.
-- Un registro de actividad pensado para que se note si alguien lo toca: cada línea va firmada y encadenada a la anterior.
-- La regla de que, dentro de la aplicación, la cuenta de mantenimiento no puede abrir los apuntes de salud, con una prueba que lo comprueba.
-- Los números de versión y las «Novedades» dentro de la aplicación en las versiones de la 1.1 a la 1.7. Las versiones llevan trabajo de los dos.
-
-**Daniel Alarcón:**
-- La primera versión, con el primer asistente, y el diseño general.
-- La primera versión de la caja, las tarjetas regalo y los bonos de sesiones, y el motor que pasa la voz a texto.
-- La arquitectura de seguridad y la protección de datos (notas de salud y chat cifrados).
-- El despliegue, la copia de pruebas, la monitorización y las alertas.
-- El diseño visual, la integración con Instagram y el panel de mejoras.
-
-Para quien lea código: 152 de los 291 commits de la rama de producción son míos, contando fusiones.
-
-## Resultados
-
-El centro ya trabaja con la aplicación a diario, y está dando buen resultado. La agenda, las fichas y los números del mes estaban en papel y ahora se llevan desde el móvil. La lista de a quién escribir sale con cada mensaje redactado.
-
-La versión 1.0 se entregó al centro el 24 de noviembre de 2026. Después salieron siete versiones más, con fecha del 1 al 16 de diciembre, algunas a partir de peticiones de la propia dueña.
-
-Todavía no hemos medido cuántas horas ahorra ni cuántos clientes recupera. Publicaremos cifras cuando haya un trimestre completo de uso.
-
-## Conclusiones
-
-He aprendido que es razonable dejar que un modelo prepare cambios en una agenda si una persona los confirma antes y los puede deshacer después.
-
-También ayuda usar lo que el equipo ya tiene. La aplicación abre WhatsApp con el mensaje escrito, así que no tienen que aprender nada nuevo ni esperar la aprobación de Meta.
-
-Los datos de salud influyen en todas las decisiones. Qué se registra, qué se lee en voz alta y qué puede ver el modelo lo tuvimos que decidir antes de programarlo.
+La versión 1.7 tiene 1.191 pruebas automáticas. Aparte hay una prueba rápida contra el modelo real, con 49 peticiones, algo más de la mitad ataques, que sirve para encontrar fallos y no demuestra que sea seguro. El 9 de diciembre de 2026, antes de la versión 1.7 y en la copia de pruebas, salieron bien 48 y en la que falló no se escapó nada. Cómo está pensado lo explico en [Cómo construyo agentes de IA](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/README.es.md).

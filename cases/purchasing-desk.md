@@ -2,9 +2,9 @@
 
 # A purchasing desk for a school department
 
-**Client:** the head of a department at a vocational school. Described here without identifying the person or the school.  
-**Status:** in use.  
-**Team:** built by Daniel Alarcón. Fernando Irún contributed early automation experiments.
+The client is the head of a department at a vocational school (we don't say who or which one). Besides teaching, this person buys the materials for all the teachers, and everything comes in through one inbox. The usual problem is that a box arrives three weeks later and nobody remembers who asked for it.
+
+Daniel Alarcón designed and built the app, and it's in use. I'm Fernando Irún and I only did some of the early n8n flows, when we were still working out how to automate this.
 
 <p>
   <img src="../assets/purchasing-desk/orders.png" align="top" width="540" alt="Every purchase with its seven steps, who asked for it and what comes next">
@@ -16,59 +16,25 @@
   <img src="../assets/purchasing-desk/inbox.png" align="top" width="345" alt="The inbox: what each email asks for and the draft prepared">
 </p>
 
-<sub>The app's real screens, run without its server and fed with invented teachers, suppliers and purchases. The names of the department and the user have been replaced too.</sub>
+<sub>The app's real screens, run without its server and with invented teachers, suppliers and purchases. The names of the department and the user are changed too.</sub>
 
-## The problem
+## The seven steps
 
-A department head buys the materials every teacher needs for class, on top of teaching. Each purchase is a small chain:
+A teacher asks for something by email. Then you request quotes, choose the cheapest valid one, get it approved by the school administrator, place the order, check the delivery note and give the material to the teacher. There are dozens of these at the same time.
 
-1. A teacher asks for material by email.
-2. Quotes are requested from suppliers.
-3. The cheapest valid offer is chosen.
-4. The school administrator approves it.
-5. The order is placed.
-6. The delivery note is checked against the order.
-7. The material reaches the teacher who asked for it.
+The app reads each email and works out which purchase it belongs to and which step it's in. The assistant leaves the reply or the quote request as a draft in the mailbox, and when the department head presses Send the app checks first that it's exactly the draft they read. It fills in the order sheets too, and notes can be dictated. Every item has a code in the spreadsheet of that school year, and with the code you know who asked for each box, which for the user matters more than anything the model writes.
 
-Dozens of these run in parallel through one inbox. The usual problem is that a box arrives three weeks later and nobody remembers who it was for.
+The user can also ask for changes to the app. They're made on a separate copy and wait for approval, and if they touch protected parts, like sending mail, they need Daniel.
 
-## The app
-
-A mail desk with an assistant.
-
-- Each email in the inbox is classified by which purchase and which step it belongs to.
-- The assistant prepares the reply or the quote request as a real draft in the mailbox. It goes out only when the department head presses Send, and the app first checks that it is exactly the draft they read.
-- Order sheets are filled in from the request and the chosen offer.
-- There is one spreadsheet per school year where every item carries a code (request and line), so each box can be traced back to the teacher who asked.
-- Notes and replies can be dictated.
-
-## How it is put together
+## Inside
 
 <picture>
   <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/purchasing-en-dark.png">
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/purchasing-en-dark-mobile.png">
   <source media="(max-width: 600px)" srcset="../assets/diagrams/purchasing-en-light-mobile.png">
-  <img src="../assets/diagrams/purchasing-en-light.png" alt="An email arrives in the mailbox. The model sorts it: which purchase, which step. The year's sheet keeps one code per item. The model prepares an email draft or an order sheet. The department head reads it and presses Send. The program checks it is the same draft that was read and the email goes out.">
+  <img src="../assets/diagrams/purchasing-en-light.png" alt="An email arrives, the model sorts it and prepares a draft or an order sheet, and it goes out when the department head reads it and presses Send.">
 </picture>
 
-- **Stack:** Python with its own small web server, Claude as the model, Whisper for dictation, nightly backups.
-- It started as a chain of n8n flows with a chat bot, and its core moved to a Python web app once the process was clear.
-- The assistant only writes drafts and fills in documents. A person always does the sending.
-- In October 2026 one prompt-injection test was run on the real mail triage, and it did not follow the planted instructions. It was only one test, so it doesn't prove that the app is immune.
-- The user can ask for changes to the app. The assistant works on a separate copy and the change waits for approval. Protected parts, such as sending mail, need Daniel.
+It started as n8n flows with a chat bot. They were quick to make and they helped us understand the process, but a small app is easier to maintain, so the core moved to Python with its own small web server. Claude is the model, Whisper does the dictation and there's a backup every night.
 
-## Who did what
-
-**Daniel Alarcón** designed and built it.
-
-**Fernando Irún** built some of the early n8n flows while we were working out how to automate the process. The application is Daniel's, which is why this case is here as Legium's work rather than mine.
-
-## Results
-
-It is in use, but we have not measured how much time it saves.
-
-## Conclusions
-
-The n8n flows helped us understand the process. Visual automation tools are quick for that, and once the process is known, a small app made for it is easier to trust and maintain.
-
-For the user, the code on every line of the spreadsheet matters more than anything the model writes.
+In October 2026 we tried once to slip instructions into the real mail triage, and it didn't follow them.

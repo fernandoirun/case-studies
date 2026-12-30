@@ -2,9 +2,9 @@
 
 # Maxwell: la oficina técnica de una instaladora eléctrica
 
-**Cliente:** MAXWELL, S.L., una empresa familiar de instalaciones eléctricas de Madrid, en activo desde 1974. Primer cliente de Legium.  
-**Estado:** en marcha y en uso por la oficina. La herramienta de esquemas funciona desde julio de 2026 y la aplicación web completa desde septiembre de 2026.  
-**Equipo:** construida y dirigida por Daniel Alarcón. Fernando Irún en los presupuestos de mantenimiento, la documentación y la parte comercial.
+MAXWELL, S.L. es una empresa familiar de Madrid que hace instalaciones eléctricas desde 1974. Fue el primer cliente de [Legium](legium.es.md), y buena parte de cómo trabajamos sale de aquí, por ejemplo lo de empezar por un mapa de la semana.
+
+La aplicación la diseñó y la construyó Daniel Alarcón (la web, el motor de diagramas, la infraestructura y la seguridad), que es quien dirige el proyecto. Yo, Fernando Irún, llegué con todo en marcha y estoy en los presupuestos de mantenimiento, la documentación y la parte comercial.
 
 <p>
   <img src="../assets/maxwell/sketch-to-plan.png" align="top" width="530" alt="A la derecha, un boceto de muestra de un esquema unifilar, al estilo de los de obra; a la izquierda, el plano limpio">
@@ -21,13 +21,11 @@
   <img src="../assets/maxwell/assistant.png" align="top" width="345" alt="El asistente abierto junto a la lista de obras">
 </p>
 
-<sub>La aplicación de verdad en una copia local, con una empresa inventada («Instalaciones Ejemplo») y clientes, obras e importes inventados. El NIF del formulario está tapado. El boceto es una muestra hecha para la demo.</sub>
+<sub>La aplicación de verdad en una copia local, con una empresa inventada («Instalaciones Ejemplo») y clientes, obras e importes inventados. El boceto es una muestra y el NIF del formulario está tapado.</sub>
 
 ## Míralo funcionando
 
-Cuatro vídeos de menos de 35 segundos. No hace falta sonido. Pulsa un título para abrir su vídeo.
-
-La aplicación pasa un boceto a limpio y señala cada duda.
+Aquí se pasa a limpio un boceto, con las dudas señaladas. Son cuatro vídeos de menos de 35 segundos y no hace falta sonido.
 
 https://github.com/user-attachments/assets/2b013f45-2bd3-4f8e-8273-c377749ee9ec
 
@@ -40,7 +38,7 @@ https://github.com/user-attachments/assets/ecabf5b5-8522-4aec-b173-584c0bf7bd7e
 </details>
 
 <details>
-<summary>El programa rellena los impresos oficiales y dice de dónde sale cada dato.</summary>
+<summary>Los impresos oficiales, rellenos y con el origen de cada dato.</summary>
 <br>
 
 https://github.com/user-attachments/assets/277e5a6e-7f57-478d-81d7-78510d3e6a30
@@ -48,74 +46,40 @@ https://github.com/user-attachments/assets/277e5a6e-7f57-478d-81d7-78510d3e6a30
 </details>
 
 <details>
-<summary>Qué toca en una revisión anual, punto por punto, y el libro de registro, que el programa prepara con lo que se apunta en la visita.</summary>
+<summary>La revisión anual punto por punto, y el libro de registro que sale de lo apuntado en la visita.</summary>
 <br>
 
 https://github.com/user-attachments/assets/8a514195-5317-409a-b130-81855171109c
 
 </details>
 
-<sub>La aplicación real en una copia local, con empresa, personas y obras inventadas. El boceto es una muestra hecha para la demo, al estilo de los que llegan de obra. En estos vídeos no hay ningún modelo de IA trabajando en directo: las pantallas y los documentos son los de la aplicación real, y la parte de la IA estaba preparada de antes, así que no se ve cuánto tarda ni cuánto acierta.</sub>
+<sub>La aplicación real en una copia local, con empresa, personas y obras inventadas. Aquí no hay ninguna IA trabajando en directo. Su parte estaba preparada de antes, y no se ve cuánto tarda ni cuánto acierta.</sub>
 
-En el primer capítulo de **[Cómo construyo agentes de IA](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/docs/es/1-anatomia.md)** explico qué parte de esto hace la IA y cuál hace el programa.
+## De un boceto a un plano
 
-## El problema
+En obra, el esquema unifilar se dibuja a mano, y luego alguien lo tenía que volver a dibujar en limpio, uno a uno. Ahora se le hace una foto y vuelve en PDF y en DXF, con el formato de los cerca de 530 planos oficiales de la empresa y la geometría exacta de sus ficheros CAD. Al final el formato importa tanto como el modelo, porque la oficina revisa un plano como los suyos de siempre.
 
-En la oficina de una instaladora eléctrica, a gente cualificada se le van muchas horas en repetir lo mismo:
+Tardaba unos tres minutos cuando lo medimos, con un modelo anterior. Lo aprueba una persona antes de enviarlo y sigue siendo un borrador hasta que la oficina del cliente lo acepta. Qué parte hace la IA y cuál el programa lo cuento en [el primer capítulo de mi guía](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/docs/es/1-anatomia.md).
 
-- Un presupuesto escrito a partir de notas y listas de precios.
-- Legalizaciones (memorias técnicas de diseño y certificados de instalación) de cada instalación.
-- Esquemas unifilares dibujados a mano en obra y luego redibujados en limpio, uno a uno.
-- Visitas anuales de mantenimiento de baja tensión que alguien tiene que acordarse de hacer.
+La oficina usa la herramienta de esquemas desde julio de 2026 y la aplicación completa desde septiembre, cuando congelamos nuestra versión anterior para Windows. Casi todas las semanas hay mejoras.
 
-## La aplicación
+## El resto de la oficina
 
-«Obras Maxwell», una aplicación web para toda la oficina.
+Las obras, los presupuestos y los clientes están en el mismo sitio, con los documentos y las fotos de cada obra, y con esos datos se preparan las memorias técnicas y los certificados. El mantenimiento anual de baja tensión tiene su calendario, que antes dependía de que alguien se acordara. Dirección, Oficina y Obra ven cada una lo suyo, y hay un asistente que hace tareas de oficina con un botón y corrige esquemas.
 
-- Obras, presupuestos y clientes en un único sitio, con los documentos y las fotos de cada obra.
-- Trámites y legalizaciones, con la documentación de cada instalación preparada a partir de los datos de la obra.
-- Mantenimiento anual de instalaciones de baja tensión, con su propio calendario.
-- Roles de Dirección, Oficina y Obra, para que cada uno vea lo que necesita.
-- Un asistente que hace tareas de oficina con un botón y corrige esquemas.
-- Bocetos pasados a limpio. La foto de un esquema unifilar dibujado a mano vuelve como un dibujo limpio (PDF y DXF). Sigue el formato de los cerca de 530 planos oficiales de la empresa y reutiliza geometría exacta sacada de los ficheros CAD originales. Generar uno tardaba unos tres minutos cuando lo medimos, con un modelo anterior. Una persona lo aprueba antes de enviarlo, y sigue siendo un borrador hasta que la oficina del cliente lo acepta.
+## Mi parte
 
-## Cómo está montado
+Empecé por aprender el proceso del cliente y leer el código, y eso nos evitó tocar cosas que ya funcionaban. Después ayudé a desarrollar y documentar los presupuestos de los contratos de mantenimiento de baja tensión, con un prototipo que calcula el precio anual con las plantas, los cuadros y las viviendas del edificio.
+
+También seguí la reforma del REBT, que todavía no está en vigor y que, según el borrador, exigiría contrato de mantenimiento a más edificios. Y preparé el plan y la oferta de una página del mantenimiento anual.
+
+## Por dentro
 
 <picture>
   <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/maxwell-es-dark.png">
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/maxwell-es-dark-mobile.png">
   <source media="(max-width: 600px)" srcset="../assets/diagrams/maxwell-es-light-mobile.png">
-  <img src="../assets/diagrams/maxwell-es-light.png" alt="Un boceto, una foto o una nota de voz llega desde la obra a la aplicación web. El asistente trabaja aparte, detrás de un control de acceso con una lista limitada de herramientas. Los bocetos van a un servicio propio: el modelo de IA los lee y el motor de planos dibuja la geometría exacta. Una persona repasa las dudas y aprueba, y sale el plano en PDF y DXF.">
+  <img src="../assets/diagrams/maxwell-es-light.png" alt="Un boceto llega desde la obra a la aplicación web, el modelo lo lee, el motor de planos lo dibuja y una persona lo aprueba antes de sacar el PDF y el DXF.">
 </picture>
 
-- **Stack:** Python, un motor de diagramas propio, Docker y Claude como modelo principal.
-- El asistente está pensado para salir lo menos posible. Su acceso a internet pasa por un control, las búsquedas se revisan antes por si llevan datos personales y el modelo arranca con una lista limitada de herramientas. Usamos las tres cosas porque ninguna basta por sí sola.
-- **Pruebas:** 3.056 pruebas automáticas a noviembre de 2026, más un conjunto de regresión de 25 casos para el motor de diagramas.
-- Las revisiones internas miran la seguridad, el funcionamiento, el aspecto y la facilidad de uso. Lo que sale se corrige y se vuelve a probar.
-- El bot de esquemas se recupera solo. Si un trabajo falla por la infraestructura, espera en una cola, y una petición pequeña y barata comprueba que el servicio ha vuelto antes de que se lance otra más cara.
-
-## Quién hizo qué
-
-**Daniel Alarcón** diseñó y construyó la aplicación: la aplicación web, el motor de diagramas, la infraestructura y el trabajo de seguridad.
-
-**Fernando Irún:**
-- Me incorporé con el proyecto ya en marcha, y empecé por aprender el proceso del cliente y el código.
-- Ayudé a desarrollar y documentar la parte de presupuestos para los contratos de mantenimiento de baja tensión, con un prototipo que calcula el precio anual según las plantas, los cuadros eléctricos y las viviendas del edificio.
-- Seguí la reforma prevista del Reglamento Electrotécnico para Baja Tensión (REBT). El borrador exigiría contrato de mantenimiento a más edificios; todavía no está en vigor.
-- Preparé la parte comercial del módulo de mantenimiento anual: plan y oferta de una página.
-
-## Resultados
-
-La oficina trabaja con la aplicación, y está dando buen resultado. Recibe mejoras casi todas las semanas, y tomó el relevo de nuestra propia versión anterior para Windows, congelada en septiembre de 2026.
-
-Un boceto a mano se convierte en un esquema limpio en minutos (unos tres cuando lo medimos, con un modelo anterior), revisado por una persona. En móvil, las páginas cargaban cerca de un 24 % más rápido tras la optimización de noviembre de 2026, según nuestra propia medición.
-
-Todavía no hemos medido cuántas horas ahorra en total a la semana.
-
-## Conclusiones
-
-Maxwell fue nuestro primer cliente, y buena parte de nuestro método sale de este proyecto: las entrevistas, el mapa de la semana y entregar en versiones pequeñas.
-
-El formato de los planos resultó igual de importante que el modelo. Los esquemas siguen el estilo de los dibujos de la empresa, y así la oficina los revisa sin aprender nada nuevo.
-
-Yo llegué con el proyecto ya en marcha, así que primero leí el código y conocí al cliente. Hacerlo antes de proponer cambios nos evitó tocar cosas que ya funcionaban.
+Python, Docker, un motor de diagramas propio y Claude como modelo principal, con 3.056 pruebas automáticas en noviembre de 2026. El asistente sale a internet por un control que revisa antes las búsquedas, por si llevan datos personales, y arranca con una lista corta de herramientas. Si un esquema falla por la infraestructura, espera en una cola hasta que una petición pequeña comprueba que el servicio ha vuelto.

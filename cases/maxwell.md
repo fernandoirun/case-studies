@@ -2,9 +2,9 @@
 
 # Maxwell: an electrical installer's technical office
 
-**Client:** MAXWELL, S.L., a family electrical installation company in Madrid, working since 1974. Legium's first client.  
-**Status:** live and in use by the office. The diagram tool has run since July 2026 and the full web app since September 2026.  
-**Team:** built and led by Daniel Alarcón. Fernando Irún on maintenance quoting, documentation and the commercial side.
+MAXWELL, S.L. is a family company in Madrid that has done electrical installations since 1974, and they were [Legium](legium.md)'s first client. Daniel Alarcón leads the project and he designed and built their application, with the diagram engine, the infrastructure and the security. I'm Fernando Irún. I joined when it was already under way, and I work on maintenance quotes, documentation and the commercial side.
+
+The office has used the diagram tool since July 2026 and the full app since September, when we froze our older Windows version. It gets improvements most weeks.
 
 <p>
   <img src="../assets/maxwell/sketch-to-plan.png" align="top" width="530" alt="On the right, a sample sketch of a single-line diagram, in the style of the ones made on site; on the left, the clean drawing">
@@ -21,13 +21,11 @@
   <img src="../assets/maxwell/assistant.png" align="top" width="345" alt="The assistant open next to the list of jobs">
 </p>
 
-<sub>The real application on a local copy, with an invented company (“Instalaciones Ejemplo”) and invented clients, jobs and amounts. The sketch is a sample made for the demo. The tax number on the form is covered.</sub>
+<sub>The real application on a local copy, with an invented company (“Instalaciones Ejemplo”) and invented clients, jobs and amounts. The sketch is a sample and the tax number on the form is covered.</sub>
 
 ## See it working
 
-Four videos of under 35 seconds. No sound needed. Press a title to open its video.
-
-The app turns a sketch into a clean diagram and flags every doubt.
+A sketch turned into a clean diagram, with every doubt flagged. There are three more below, all under 35 seconds and with no need for sound.
 
 https://github.com/user-attachments/assets/04d386de-d31b-4504-8f9e-cb839e2be62e
 
@@ -40,7 +38,7 @@ https://github.com/user-attachments/assets/9cf15592-19df-42c2-a9a7-26fd37ce7b48
 </details>
 
 <details>
-<summary>The program fills in the official forms and says where each figure comes from.</summary>
+<summary>The official forms, filled in, and where each figure comes from.</summary>
 <br>
 
 https://github.com/user-attachments/assets/7a2e4450-7431-43cd-b082-edae1cdd2b91
@@ -48,74 +46,38 @@ https://github.com/user-attachments/assets/7a2e4450-7431-43cd-b082-edae1cdd2b91
 </details>
 
 <details>
-<summary>What is due in a yearly inspection, point by point, and the logbook, which the program puts together from what is written down during the visit.</summary>
+<summary>The yearly inspection point by point, and the logbook made from the notes of the visit.</summary>
 <br>
 
 https://github.com/user-attachments/assets/c829db66-779b-4713-917b-e6aa80f38109
 
 </details>
 
-<sub>The real app on a local copy, with an invented company, people and jobs. The sketch is a sample made for the demo, in the style of the ones that come from site. No AI model runs live in these videos: the screens and the documents come from the real app, and the AI's part was prepared beforehand, so they don't show how long it takes or how often it is right.</sub>
+<sub>The real app on a local copy, with an invented company, people and jobs. No AI model runs live in these videos. The AI's part was prepared beforehand, and you can't see how long it takes or how often it's right.</sub>
 
-The first chapter of **[How I build AI agents](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/docs/en/1-anatomy.md)** explains which part of this is done by the AI and which by the program.
+## The diagrams
 
-## The problem
+Single-line diagrams are sketched by hand on site, and then somebody had to redraw them, one by one. Now you take a photo of the sketch and you get a clean diagram back, in PDF and DXF. When we measured it, with an earlier model, one took about three minutes. A person approves it before it's sent, and it's a draft until the client's office accepts it.
 
-In an electrical installer's office, skilled people spend a lot of hours doing the same things again and again:
+It follows the format of the company's roughly 530 official drawings and uses exact geometry from their CAD files, and the office can review it like any other of their drawings. I think that matters as much as the model. Which part of this is the AI and which part is the program is in the [first chapter of my guide](https://github.com/fernandoirun/how-i-build-ai-agents/blob/main/docs/en/1-anatomy.md).
 
-- A quote typed up from notes and price lists.
-- Certification paperwork for each installation (technical design reports and installation certificates).
-- Single-line diagrams sketched by hand on site, then redrawn cleanly, one by one.
-- Yearly low-voltage maintenance visits that someone has to remember.
+## The rest of the office
 
-## The app
+Quotes were typed up from notes and price lists, and the yearly maintenance visits depended on somebody remembering them. Now jobs, quotes and clients are in one place with the documents and photos of each job, the certification papers are prepared from that data, and maintenance has its own calendar. Management, Office and Site each see what they need. There's an assistant too, for office tasks and for correcting diagrams.
 
-"Obras Maxwell", a web app for the whole office.
-
-- Jobs, quotes and clients in one place, with the documents and photos of each job.
-- Procedures and certification, with the paperwork for each installation prepared from the job's data.
-- Yearly maintenance for low-voltage installations, with its own calendar.
-- Roles for Management, Office and Site, so that each one sees what it needs.
-- An assistant that does office tasks at the press of a button and corrects diagrams.
-- Sketches turned into diagrams. A photo of a hand-drawn single-line diagram comes back as a clean drawing (PDF and DXF). It follows the format of the company's roughly 530 official drawings and reuses exact geometry taken from the original CAD files. Generating one took about three minutes when we measured it, with an earlier model. A person approves it before it is sent, and it stays a draft until the client's office accepts it.
-
-## How it is put together
+## Inside
 
 <picture>
   <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/maxwell-en-dark.png">
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/maxwell-en-dark-mobile.png">
   <source media="(max-width: 600px)" srcset="../assets/diagrams/maxwell-en-light-mobile.png">
-  <img src="../assets/diagrams/maxwell-en-light.png" alt="A sketch, a photo or a voice note arrives from the site in the web app. The assistant works apart, behind an access control with a limited list of tools. Sketches go to a service of their own: the AI model reads them and the diagram engine draws the exact geometry. A person settles the doubts and approves, and the diagram goes out in PDF and DXF.">
+  <img src="../assets/diagrams/maxwell-en-light.png" alt="A sketch arrives from the site in the web app, the model reads it, the diagram engine draws it and a person approves it before the PDF and DXF go out.">
 </picture>
 
-- **Stack:** Python, our own diagram engine, Docker, and Claude as the main model.
-- The assistant is designed to reach out as little as possible. Its internet access goes through a control, searches are checked first for personal data, and the model starts with a restricted list of tools. We use all three because none of them is enough on its own.
-- **Tests:** 3,056 automated tests as of November 2026, plus a 25-case regression set for the diagram engine.
-- Internal reviews cover security, function, look and ease of use. What they find is fixed and tested again.
-- The diagram bot recovers on its own. If a job fails because of infrastructure, it waits in a queue, and a small, cheap request checks that the service is back before an expensive one is made.
+Python, Docker, our own diagram engine, and Claude as the main model. The assistant only reaches the internet through a control that checks searches for personal data, and it starts with a short list of tools. If a diagram fails because of the infrastructure, it waits in a queue until a small request shows that the service is back. In November 2026 it had 3,056 automated tests.
 
-## Who did what
+## My part
 
-**Daniel Alarcón** designed and built the application: the web app, the diagram engine, the infrastructure and the security work.
+First I learned the client's process and read the code, and that saved us from changing things that worked. Then I helped develop and document the quotes for low-voltage maintenance contracts, including a prototype that works out the yearly price from the floors, electrical panels and homes in a building, and I prepared the plan and the one-page offer for yearly maintenance.
 
-**Fernando Irún:**
-- Joined once the project was under way, first learning the client's process and the codebase.
-- Helped develop and document the quoting side for low-voltage maintenance contracts, including a prototype that works out the yearly price from the floors, electrical panels and homes in a building.
-- Followed the planned reform of Spain's low-voltage regulation (REBT). The draft would require maintenance contracts for more buildings; it is not in force yet.
-- The commercial side of the yearly maintenance module: plan and one-page offer.
-
-## Results
-
-The office works with the app, and it is going well. It gets improvements most weeks, and it took over from our own earlier Windows version, frozen in September 2026.
-
-A hand sketch becomes a clean diagram in minutes (about three when measured, with an earlier model), reviewed by a person. On mobile, pages loaded about 24% faster after the November 2026 optimisation, by our own measurement.
-
-We have not measured yet how many hours a week it saves in total.
-
-## Conclusions
-
-Maxwell was our first client, and a lot of our method comes from this project: the interviews, the map of the week and shipping in small versions.
-
-The format of the drawings turned out to be as important as the model. The diagrams follow the style of the company's own drawings, so the office can review them without learning anything new.
-
-I joined when the project was already under way, so first I read the code and got to know the client. Doing that before proposing changes saved us from changing things that already worked.
+I also followed the planned reform of the Spanish low-voltage regulation (REBT). The draft would require a maintenance contract in more buildings, but it isn't in force yet.

@@ -2,75 +2,44 @@
 
 # Nexo: Legium's own back office
 
-**Client:** Legium. Nexo is our own internal app.  
-**Status:** in daily use.  
-**Team:** designed and built mainly by Daniel Alarcón. Fernando Irún built two features, one of them not merged yet, and later fixes to the app lock and the voice demos.
+We use Nexo every day to run [Legium](legium.md). All our client projects are there, and it helps us not to lose a decision made on a call or an email that needs an answer. You can send a note, a voice memo or a photo from the phone and it goes to the right project, and there's an assistant that answers questions about a project and says where each answer comes from. Some changes wait until a person authorises them.
+
+Daniel Alarcón is the main author. The architecture, the method, the assistant, the publishing pipeline and most of the features are his. I'm Fernando Irún, and I made the daily summary, the email replies (not merged yet) and the lock and voice fixes. On 18 December 2026, 10 of the 1,121 commits in the main version carried my name, not counting the email replies.
 
 <p>
   <img src="../assets/nexo/project.png" align="top" width="345" alt="A client project and its eight stages">
   <img src="../assets/nexo/site-check.png" align="top" width="345" alt="The checklist a website goes through before review">
 </p>
 
-<sub>The real application on a local copy filled with invented clients and projects.</sub>
+<sub>The real application on a local copy, with invented clients and projects.</sub>
 
-## The problem
-
-In a small studio with several clients it is easy to lose track of decisions made on a call, client emails that need an answer or what each of us did the day before. We wanted one place that holds every client project and follows the same method each time.
-
-## Features
-
-- Projects per client, each with stages and checks, following Legium's method.
-- Capture from the phone: a note, a voice memo, a photo or a document goes straight into the right project. Voice is transcribed on our own server.
-- Decisions, tasks and incidents, with changes that need a person's authorisation.
-- A security standard, which is a written minimum that client systems are reviewed against.
-- An internal assistant that answers questions about a project and cites where each answer comes from.
-- Clients and inbox (a small CRM).
-
-## My part
-
-### Daily summary
+## Daily summary
 
 <p>
   <img src="../assets/nexo/daily-summary.png" align="top" width="700" alt="The daily summary: what was done today and what is suggested for tomorrow, most urgent first">
 </p>
 
-A screen with what was done today across projects, what is waiting on someone, and suggested next steps for tomorrow, including client follow-ups from the CRM. I did the backend, the page and the tests. It uses what the app already records, so we don't have to fill it in. Past days keep a snapshot of what was pending then. A later feature, the live team activity feed, reuses part of it.
+What was done today, what is waiting on someone and what is suggested for tomorrow. I did the backend, the page and the tests. It uses what Nexo already records and we don't have to fill anything in, and if you open a past day you see what was pending then.
 
-### Email replies prepared by the assistant
+## Email replies
 
-Nexo is designed to check the mailbox every 15 minutes and read only the emails under one label. For each one the assistant picks one of 23 reply templates, fills it in from the project's context and shows the draft. A person reads it and presses "Yes, send". If a placeholder is still empty, the server refuses to send.
+Nexo is designed to check the mailbox every 15 minutes and read only the emails under one label. The assistant picks one of 23 templates, fills it in from the project and shows the draft, and a person reads it and presses "Yes, send". If a placeholder is still empty, the server refuses to send.
 
-This feature is built, with tests, on its own branch. It is not merged yet: the main version has moved on and the branch needs updating first.
+It's built and tested, but it's still on its own branch. The main version has moved on and we have to update the branch before merging it. I rebuilt the same idea from scratch as a public demo, [approval-inbox-agent](https://github.com/fernandoirun/approval-inbox-agent).
 
-The same idea, rebuilt from scratch as a public demo you can run: [approval-inbox-agent](https://github.com/fernandoirun/approval-inbox-agent).
+## The lock and the voice
 
-### Fixes to the app lock and the voice demos
+In December 2026 the app lock was stopping work that was still running. Now when you come back it asks for your fingerprint, face or a code again, but the running work can go on for a limited time.
 
-The fingerprint and face sign-in, the app lock and the voice demos already existed, and Daniel built the demos. In December 2026 I worked on two problems:
+The voice demos are Daniel's, and in one of them the agent sometimes went quiet. In 2 of 12 test calls to one role, the model ended its turn without speaking or doing anything. The server detects that now and asks it to answer, a limited number of times. It could also say "noted" without saving, and in that case the server saves the answer. Both voice fixes have a test.
 
-- The lock interrupted running work. For accounts that turn the lock on, coming back after a short absence asks for fingerprint, face or a code again, but work already running can continue for a limited time. The server enforces these limits too.
-- The voice agent sometimes went quiet. In 2 of 12 test calls to one role in a demo, the model ended its turn without speaking or acting. The server now detects that and prompts it to answer, with a limit. In that demo, if the agent says "noted" without saving, the server saves the answer itself. Both cases have tests.
-
-## How it is put together
+## Inside
 
 <picture>
   <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/nexo-en-dark.png">
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/nexo-en-dark-mobile.png">
   <source media="(max-width: 600px)" srcset="../assets/diagrams/nexo-en-light-mobile.png">
-  <img src="../assets/diagrams/nexo-en-light.png" alt="Daniel and Fernando sign in with two factors to a web app. An API serves projects, decisions, tasks and clients from a database with full-text search and daily backups. The assistant uses only the tools it needs, asks an AI model to write the answer and cites its sources. A daily summary and the notifications say what is waiting for someone.">
+  <img src="../assets/diagrams/nexo-en-light.png" alt="Daniel and Fernando sign in with two factors to a web app, with an API, a database, an assistant that cites its sources and a daily summary.">
 </picture>
 
-- **Stack:** Python and FastAPI, SQLite, React with TypeScript, Claude models for the assistant, Gemini Live for the live voice demos, Docker.
-- **Tests:** more than 1,700 backend test functions across the whole project (counted in the code, December 2026).
-
-## Who did what
-
-**Daniel Alarcón** is the main author: the architecture, the method, the assistant, the publishing pipeline and most of the features.
-
-**Fernando Irún:** the daily summary, the prepared email replies (not merged yet) and the lock and voice fixes, with their documentation. 10 of the 1,121 commits in the main version carry my name. It is a small part of a large project, the one described above.
-
-## Conclusions
-
-Nexo follows the same rule as the tools we make for clients: a person has to approve before anything is sent.
-
-To contribute to a large codebase written by someone else, first you have to read it, and then follow the patterns that are already there and add tests.
+Python and FastAPI, SQLite, React with TypeScript, Docker. Claude models for the assistant and Gemini Live for the voice demos. The whole project had more than 1,700 backend test functions in December 2026.

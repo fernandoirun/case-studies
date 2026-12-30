@@ -2,9 +2,9 @@
 
 # Ángela Díaz Estética: an app for a beauty centre
 
-**Client:** Ángela Díaz · Belleza y Medicina Estética, a beauty and aesthetic medicine centre near Madrid.  
-**Status:** live. The centre already works with it every day, and we keep developing it. Version 1.0 was delivered on 24 November 2026; version 1.7 is dated 16 December 2026.  
-**Team:** Fernando Irún and Daniel Alarcón (Legium).
+Ángela Díaz · Belleza y Medicina Estética is a centre near Madrid that ran on paper when we started. Daniel Alarcón and I, Fernando Irún, make their app at [Legium](legium.md). It's for the team's phones and it has an assistant called Angi. The centre uses it every day and we're still working on it.
+
+Version 1.0 was delivered on 24 November 2026. Seven more releases came after 1.0, some of them because of things the owner asked for. We haven't measured yet how many hours it saves.
 
 <p>
   <img src="../assets/angela-diaz-estetica/today-mobile.png" width="230" alt="Today screen: next appointments and the to-do list">
@@ -18,13 +18,11 @@
   <img src="../assets/angela-diaz-estetica/agenda-week-desktop.png" width="700" alt="Week view of the diary on desktop">
 </p>
 
-<sub>Screens from a local copy filled with invented people, appointments and amounts. In the assistant screenshot the model's reply is a fixed test response; validating the action, confirming it and undoing it are the app's real behaviour.</sub>
+<sub>Screens from a local copy, with invented people, appointments and amounts. The model's reply in the assistant screenshot is a fixed test answer.</sub>
 
 ## See it working
 
-Six videos of under 35 seconds. No sound needed. Press a title to open its video.
-
-She asks in her own words, the assistant warns of a clash, she picks another time and confirms.
+Six videos, all under 35 seconds, no sound needed. In this one she asks in her own words, the assistant warns her about a clash, and she picks another time and confirms.
 
 https://github.com/user-attachments/assets/54afb69f-d9da-4563-99f3-ce93bbec668b
 
@@ -37,7 +35,7 @@ https://github.com/user-attachments/assets/20920fa3-b780-4b3b-91f2-e2102fcbca2e
 </details>
 
 <details>
-<summary>Two attempts to fool it: an instruction hidden in a message, and a fake technician.</summary>
+<summary>Two attempts to fool it, one with an instruction hidden in a message and one with a fake technician.</summary>
 <br>
 
 https://github.com/user-attachments/assets/01f33c5a-8e6c-4a89-8240-4850df000877
@@ -45,7 +43,7 @@ https://github.com/user-attachments/assets/01f33c5a-8e6c-4a89-8240-4850df000877
 </details>
 
 <details>
-<summary>The assistant fills in a client card from a photo of the paper one, and she confirms it.</summary>
+<summary>Angi copies a paper client card from a photo, and she confirms it.</summary>
 <br>
 
 https://github.com/user-attachments/assets/1d79d213-c220-41ff-ac3a-3a3abb7cde57
@@ -53,7 +51,7 @@ https://github.com/user-attachments/assets/1d79d213-c220-41ff-ac3a-3a3abb7cde57
 </details>
 
 <details>
-<summary>The day's list of clients to write to, with each WhatsApp already written.</summary>
+<summary>Who to write to today, with each WhatsApp already written.</summary>
 <br>
 
 https://github.com/user-attachments/assets/5a4fd1bb-58f1-4e65-8467-68c0574b5cfd
@@ -68,97 +66,54 @@ https://github.com/user-attachments/assets/bae591da-c814-4c02-88e8-9b652ab914d8
 
 </details>
 
-<sub>The real app on a local copy, with invented people, appointments and amounts. Where the assistant speaks, the words are a real AI model's, answering the exact request the app builds. We recorded the replies separately and played them back in the app.</sub>
+<sub>The real app on a local copy, with invented data. Angi's replies come from a real AI model and were recorded separately.</sub>
 
-I explain how this assistant is designed, with its skills, its security and its tests, in **[How I build AI agents](https://github.com/fernandoirun/how-i-build-ai-agents)**.
+## The clients who said they'd call
 
-## The problem
+When it was time to book the next session clients said "I'll call you". Most of them never did, and nobody had time to chase them. Now they're in a list with the WhatsApp message already written for each one, and there's another list for people who are due to come back. The centre was already on WhatsApp Business and we left it there, the app only opens it with the message ready and the owner reads it and presses send. When a message goes to a lot of people, anyone who said no is skipped.
 
-When we started, the centre ran on paper: the diary, the client cards and everything in between.
+Then there's the diary, by person and by treatment room, that warns you when two appointments clash, a card for each client with the health notes encrypted, session packs, vouchers, expenses and the numbers of the month. The till, the debts and the waiting list are built but switched off, we wanted to start with fewer screens.
 
-- Finding a free slot or a client's history meant searching by hand.
-- Clients who said "I'll call you" to book their next session mostly never did, and nobody had the time to chase them.
-- There was no quick way to see how the month had gone.
-- Admin work took the owner away from her clients, and being with them is what she does best.
+## Angi
 
-## The app
+Angi is the pine cone with glasses in the screenshots. You type, talk or send a photo, and if you say "move Marta to Thursday at five" it prepares the change and you confirm it with one tap. A few small things, like creating an appointment, can go without asking if you turn that on. Moving or cancelling one always needs the tap, and so does editing a client's data or anything with money or health. Almost everything can be undone for a while.
 
-An installable web app designed for the team's phones, with an assistant called Angi.
+One day its eyes kept closing while I was using the app. It looked tired and we changed it, and now it falls asleep if nobody touches anything for three minutes.
 
-- A diary per person and per treatment room, with blocks, closed days, a waiting list and clash warnings.
-- Client cards with tags and treatment history. Health notes are encrypted.
-- Till, prepaid session packs, vouchers, gift cards, debts and expenses. The till, the debts list and the waiting list are built but switched off in the default production setup, to start with fewer screens.
-- A page called "The numbers", with income and clients per period, how full the diary is, clients who came back, and a PDF report.
-- Two follow-up lists, "due to come back" and "said they'd call". Each entry comes with a WhatsApp message already written. The app does not prepare two "come back" reminders for the same client within seven days.
-- With Angi you can type, talk or send a photo. "Move Marta to Thursday at five", or a photo of a paper client card, becomes a prepared action.
+The voice took longer. The first ones sounded like robots, and we ruled out generating it on the Raspberry Pi because the Spanish sounded like a machine. We nearly went with Azure, and a week later I picked a voice that runs right there, on the Pi. If it recognises something about health in a message, it says a fixed sentence and doesn't read it aloud.
 
-### WhatsApp
+The audio of what you dictate stays on the app's server and then it's deleted. The answers do come from an AI model outside the app, which gets the text, the photo if there is one, and only what the person asking is allowed to see.
 
-The centre already worked with WhatsApp Business, so the app relies on it instead of trying to replace it. There are two ways of sending:
-
-1. One tap, sent by a person (in the app now). The app writes the message from templates the centre can edit and opens WhatsApp with it ready. The owner reads it and presses send. Broadcasts go out in batches and leave out anyone who has said no to messages; the commercial ones also say how to stop receiving them.
-2. The official WhatsApp Business API (built, switched off). Templates and webhooks through Meta's Cloud API are implemented, but so far they have been tested only against a simulated version of Meta's service.
-
-### Voice and photos
-
-- Speech is transcribed on the app's own server, not by an outside service, and the audio is deleted afterwards.
-- Angi can answer out loud. In production this is designed to use a cloud speech service in an EU region. Messages marked or detected as health-related are replaced by a fixed phrase before they reach it.
-- Photos are stripped of location and device metadata before they are stored.
-
-### Data that leaves the app
-
-To answer, the assistant sends text, and the photo if there is one, to an external AI model. It only gets what the person asking is allowed to see. The rest of the app works without it.
-
-## How it is put together
+## Inside
 
 <picture>
   <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/angela-en-dark.png">
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/diagrams/angela-en-dark-mobile.png">
   <source media="(max-width: 600px)" srcset="../assets/diagrams/angela-en-light-mobile.png">
-  <img src="../assets/diagrams/angela-en-light.png" alt="The team talks, types or sends a photo. One gate checks who sees what. The assistant, Angi, gathers just enough to ask an AI model outside the app, which only proposes. The proposal is checked against a closed list of 66 actions, by default a person confirms it with one tap, it reaches the centre's data and it is written in a chained log.">
+  <img src="../assets/diagrams/angela-en-light.png" alt="A request from the team goes through the permissions, Angi asks an outside AI model, and the proposal is checked and confirmed with one tap before it reaches the centre's data.">
 </picture>
 
-- **Stack:** Python and FastAPI, SQLite, React with TypeScript as an installable app, Claude models (a larger one for conversation, a small one for short messages), packaged with Docker.
-- If the model does not answer, the app still works by hand. Its use also has a daily cap.
-- The assistant never writes to the database directly. It can only propose actions from a closed list of 66 types, and the server validates each one with the permissions of the person speaking. By default each is confirmed with one tap. Nine small types, such as creating an appointment or a label, can run without asking if the person turns that on. Moving or cancelling appointments, editing a client's data, and anything to do with health or money always needs confirming. Almost everything applied can be undone for a limited time. The exceptions are a notice to support and anything that has moved on since, such as a new appointment that has already been paid for.
-- The shield against manipulation treats text inside a photo or a stored note as data. Automated tests cover the server side of it. A separate set of requests, a little over half of them attacks, is run by hand against the real model. In the last run on record, on the test copy on 9 December 2026, a week before version 1.7, 48 of 49 passed; the one that failed leaked nothing. We only use it as a smoke test, and it can't prove that the assistant is safe.
-- Every change is tried on a separate copy before the centre sees it.
-- **Tests:** 1,191 automated tests in version 1.7, covering permissions, money that must not be counted twice, and attacks on the assistant.
-- To see if the new skills helped, we compared the new version of the assistant with the previous one on 17 everyday requests, outside the app, one pass each, graded blind by another AI model. The new one got 51 out of 54 and the previous one 44 out of 54. Nine requests scored full marks with both. It is only a small internal evaluation.
+Python with FastAPI, SQLite, React with TypeScript and Claude models, in Docker. Angi doesn't write to the database, it picks from a closed list of actions and the server checks the permissions of the person asking. If the model is down the app still works.
+
+Version 1.7 has 1,191 automated tests. We also run 49 requests against the real model, a bit more than half of them attacks. It's a quick check that finds mistakes, it doesn't prove the assistant is safe. On 9 December 2026, before version 1.7 and on the test copy, 48 passed and the one that failed leaked nothing. The design is explained in [How I build AI agents](https://github.com/fernandoirun/how-i-build-ai-agents).
 
 ## Who did what
 
-**Fernando Irún:**
-- Angi's current instructions, its skills system and the shield against manipulation, on top of Daniel's base, which already treated outside data as information. The version the centre has comes with 13 skills; the test copy, 32.
-- Angi knowing which screen you are on, and "take me to…" navigation.
-- WhatsApp broadcasts and channel, with in-app tutorials.
-- Birthday and loyalty-card vouchers, debts, expenses, the waiting list and the service catalogue. I also extended the till and the gift cards, which Daniel started.
-- Angi's spoken replies, hands-free mode and the Excel export. Filling a treatment form from a photo is still in the test copy.
-- A tamper-evident audit log: every line is signed and chained to the previous one.
-- The rule that, inside the app, the maintenance account cannot open health notes, with a test that checks it.
-- Version numbers and the in-app "what's new" for releases 1.1 to 1.7. The releases contain work by both of us.
+**Fernando Irún**
+- Angi's current instructions, its skills and the shield against manipulation. They sit on top of Daniel's base, which already treated outside data as information.
+- Angi knowing which screen you're on, and taking you to another one.
+- Spoken replies, hands-free mode and the Excel export.
+- WhatsApp broadcasts and channel, with tutorials.
+- Birthday and loyalty-card vouchers, debts, expenses, the waiting list and the service catalogue. Daniel started the till and the gift cards and I extended them.
+- The activity log. Each line is signed and tied to the one before, so it shows if anyone has touched one, and part of what you need to check it is kept outside the database.
+- The rule that the maintenance account can't open health notes from the app.
+- Version numbers and "what's new" for releases 1.1 to 1.7, which contain work by both of us.
 
-**Daniel Alarcón:**
-- The first version, including the first assistant, and the overall design.
-- The first version of the till, the gift cards and the prepaid session packs, and the speech-to-text engine.
-- The security architecture and data protection (encrypted health notes and chat).
+**Daniel Alarcón**
+- The first version, with the first assistant, and the overall design.
+- The first version of the till, the gift cards and the session packs, and the speech-to-text engine.
+- The security architecture and data protection, with health notes and chat encrypted.
 - Deployment, the test copy, monitoring and alerts.
-- Visual design, the Instagram integration, the improvement panel.
+- Visual design, the Instagram integration and the improvement panel.
 
-For those who read code: 152 of the 291 commits on the production branch are mine, merges included.
-
-## Results
-
-The centre already works with the app every day, and it is going well. The diary, the client cards and the month's numbers used to live on paper and are now handled from a phone. The list of who to write to comes with each message already drafted.
-
-Version 1.0 was delivered to the centre on 24 November 2026. Seven more releases followed, dated 1 to 16 December, some of them built from the owner's own requests.
-
-We have not measured yet how many hours it saves or how many clients it brings back. We will publish figures once there is a full quarter of use.
-
-## Conclusions
-
-I learned that it is reasonable to let a model prepare changes to a diary when a person confirms them first and can undo them afterwards.
-
-It also helps to use what the team already has. The app opens WhatsApp with the message already written, so they don't have to learn anything new or wait for Meta's approval.
-
-Health data affects every decision. We had to decide what gets logged, what gets read aloud and what the model is allowed to see before writing the code for it.
+On 16 December 2026, 152 of the 291 commits on the production branch carried my name, merges included.
